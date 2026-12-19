@@ -4,6 +4,9 @@ import type { ContainerOptions } from './components/Container.js';
 import type { StackOptions } from './components/Stack.js';
 import type { GridOptions, GridItemOptions } from './components/Grid.js';
 import type { ListOptions } from './components/List.js';
+import type { ButtonOptions } from './components/Button.js';
+import type { IconButtonOptions } from './components/IconButton.js';
+import type { CardOptions } from './components/Card.js';
 
 export interface CharacterArt {
   src: string;
@@ -33,9 +36,9 @@ export interface ComponentThemeMap {
   gridItem: GridItemOptions;
   list: ListOptions;
   listItem: { decoration?: ReactNode };
-  button: { decoration?: ReactNode };
-  iconButton: { decoration?: ReactNode };
-  card: { decoration?: ReactNode; characterArt?: CharacterArt | null };
+  button: ButtonOptions;
+  iconButton: IconButtonOptions;
+  card: CardOptions;
   field: { decoration?: ReactNode };
   input: { decoration?: ReactNode };
   textarea: { decoration?: ReactNode };
@@ -62,8 +65,11 @@ export interface Theme {
 
 export const baseTheme = { id: 'base', label: 'Base' } satisfies Theme;
 
+export type ThemeProviderMode = 'surface' | 'embedded';
+
 export interface ThemeProviderProps extends ComponentPropsWithoutRef<'div'> {
   theme?: Theme;
+  mode?: ThemeProviderMode;
   style?: CSSProperties & ThemeTokens;
 }
 
@@ -74,14 +80,14 @@ interface ThemeContextValue {
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
-export function ThemeProvider({ theme = baseTheme, className, style, children, ...props }: ThemeProviderProps) {
+export function ThemeProvider({ theme = baseTheme, mode = 'surface', className, style, children, ...props }: ThemeProviderProps) {
   const [portal, setPortal] = useState<HTMLDivElement | null>(null);
   const value = useMemo(() => ({ theme, portal }), [theme, portal]);
 
   return (
     <ThemeContext.Provider value={value}>
       <div {...props} ref={setPortal} className={className ? `moe-theme ${className}` : 'moe-theme'}
-        data-moe-theme={theme.id} style={{ ...theme.tokens, ...style }}>
+        data-moe-theme={theme.id} data-moe-mode={mode} style={{ ...theme.tokens, ...style }}>
         {children}
       </div>
     </ThemeContext.Provider>

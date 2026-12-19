@@ -1,19 +1,24 @@
-import type { ReactNode } from 'react';
+import type { ElementType, ReactNode } from 'react';
 import { useMoePart, useMoeTheme } from '../theme.js';
-import { Button, type ButtonProps } from './Button.js';
+import { Button, type ButtonOptions, type ButtonProps } from './Button.js';
 
-export interface IconButtonProps extends Omit<ButtonProps, 'children' | 'leading' | 'trailing' | 'aria-label'> {
+export type IconButtonOptions = ButtonOptions;
+
+export type IconButtonProps<T extends ElementType = 'button'> = Omit<ButtonProps<T>, 'as' | 'children' | 'leading' | 'trailing' | 'aria-label'> & {
+  as?: T;
   icon: ReactNode;
   'aria-label': string;
-}
+};
 
-export function IconButton({ icon, variant = 'quiet', decoration, loading, ...props }: IconButtonProps) {
+export function IconButton<T extends ElementType = 'button'>({ icon, variant, size, decoration, loading, ...props }: IconButtonProps<T>) {
   const { theme } = useMoeTheme();
+  const defaults = theme.components?.iconButton;
   const iconPart = useMoePart('icon-button-icon');
-  const ornament = decoration === undefined ? theme.components?.iconButton?.decoration : decoration;
+  const ornament = decoration === undefined ? defaults?.decoration : decoration;
 
   return (
-    <Button {...props} variant={variant} decoration={ornament} loading={loading} data-moe-icon-button="">
+    <Button<T> {...props as ButtonProps<T>} variant={variant ?? defaults?.variant ?? 'quiet'} size={size ?? defaults?.size}
+      decoration={ornament} loading={loading} data-moe-icon-button="">
       {!loading && <span {...iconPart} aria-hidden="true">{icon}</span>}
     </Button>
   );

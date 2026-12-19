@@ -20,6 +20,7 @@
   --moe-font-title: 'Songti TC', 'Noto Serif TC', Georgia, serif;
   --moe-title-weight: 700;
   --moe-card-radius: 1.7rem .35rem 1.7rem .35rem;
+  --moe-card-padding: .8rem;
   --moe-cover-radius: 1.12rem .2rem 1.12rem .2rem;
   --moe-control-radius: .3rem;
   --moe-dialog-radius: 1.9rem .4rem 1.9rem .4rem;
@@ -40,7 +41,7 @@
   border-radius: 0;
   background: transparent;
 }
-[data-moe-owner='observatory-stage'][data-moe-part='button']:hover { --face: #3a5365; background: transparent; }
+[data-moe-owner='observatory-stage'][data-moe-part='button']:hover:not([data-disabled]) { --face: #3a5365; background: transparent; }
 [data-moe-owner='observatory-stage'][data-moe-part='button'][data-variant='quiet'] { border-color: transparent; }
 [data-moe-owner='observatory-stage'][data-moe-part='button'][data-variant='primary'] {
   --edge: #f8dfac;
@@ -50,9 +51,9 @@
   background: transparent;
   color: #25232d;
 }
-[data-moe-owner='observatory-stage'][data-moe-part='button'][data-variant='primary']:hover { --face: #f7dca9; background: transparent; }
+[data-moe-owner='observatory-stage'][data-moe-part='button'][data-variant='primary']:hover:not([data-disabled]) { --face: #f7dca9; background: transparent; }
 [data-moe-owner='observatory-stage'][data-moe-part='button'][data-variant='destructive'] { --edge: #ffb5c2; --face: #9c264b; background: transparent; color: #fff; }
-[data-moe-owner='observatory-stage'][data-moe-part='button'][data-variant='destructive']:hover { --face: #832040; background: transparent; }
+[data-moe-owner='observatory-stage'][data-moe-part='button'][data-variant='destructive']:hover:not([data-disabled]) { --face: #832040; background: transparent; }
 [data-moe-owner='observatory-stage'][data-moe-part='button'][data-moe-icon-button] { padding-inline: .25rem; }
 /* 裝飾可被實例清空或替換，按鈕仍須保有完整可辨識的底色與邊框。 */
 [data-moe-owner='observatory-stage'][data-moe-part='button']:not(:has(> [data-moe-part='button-decoration'] .stage-button-face)) {
@@ -79,9 +80,8 @@
   transform: rotate(45deg);
 }
 
+[data-moe-owner='observatory-stage'][data-moe-part='card']:not([data-variant='flat']) { border: 2px solid #b49c72; }
 [data-moe-owner='observatory-stage'][data-moe-part='card'] {
-  border: 2px solid #b49c72;
-  padding: .8rem;
   background: linear-gradient(145deg, #293f55, #19283b 72%);
 }
 [data-moe-owner='observatory-stage'][data-moe-part='card-decoration'] { z-index: 1; }

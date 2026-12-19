@@ -60,6 +60,8 @@ export const myTheme = {
 <tr><th>操作與狀態</th><td><code>--moe-accent, --moe-on-accent, --moe-tint, --moe-focus, --moe-error, --moe-danger, --moe-on-danger</code></td><td>主要操作、選取、鍵盤焦點及錯誤。回饋元件另有 tone tokens。</td></tr>
 <tr><th>輪廓與裝飾</th><td><code>--moe-border, --moe-soft-border, --moe-ornament, --moe-shadow, --moe-control-radius, --moe-card-radius, --moe-dialog-radius</code></td><td>元件邊框、陰影與角落。</td></tr>
 <tr><th>字型與排版</th><td><code>--moe-font-body, --moe-font-title, --moe-title-weight, --moe-space-*, --moe-container-*</code></td><td>字體、容器、標題及 spacing。</td></tr>
+<tr><th>尺寸與密度</th><td><code>--moe-control-height-*, --moe-button-padding-*, --moe-button-font-size-*, --moe-field-padding-*, --moe-field-font-size-*, --moe-card-padding, --moe-card-section-padding, --moe-card-border, --moe-card-shadow, --moe-badge-radius</code></td><td>統一調整控制項大小、卡片外框與內容留白及標籤外觀。</td></tr>
+<tr><th>Portal</th><td><code>--moe-portal-z-index, --moe-dialog-z-index, --moe-select-z-index, --moe-toast-z-index</code></td><td>在既有網站調整浮層疊層基準與各別元件。</td></tr>
 <tr><th>立繪與動效</th><td><code>--moe-character-art-width, --moe-stage-offset, --moe-motion, --moe-ease</code></td><td>Dialog 立繪寬度、stage 位移與轉場。</td></tr>
 </tbody></table></div><p>完整名稱及預設值見 <a href="./theme.html#props">Theme 的 CSS tokens 表</a>，其接受的值見 ${type('ThemeTokens')}。</p>
 <h3>設定優先順序</h3><p>核心 CSS 使用 <code>@layer moe-base</code> 定義預設值。作者可直接在自己的 CSS 設定 tokens，或透過 <code>Theme.tokens</code> 注入 provider 的 inline style。相同 token 在一般 CSS 與 inline style 同時設定時，inline style 優先。<code>ThemeProvider.style</code> 再覆寫 <code>Theme.tokens</code>；個別元件也可在自己的部位設定較局部的值。</p>
@@ -86,6 +88,7 @@ ${codeBox(`[data-moe-owner='my-theme'][data-moe-part='button'] {
 <section class="doc-section" id="slots"><h2>元件預設值與視覺插槽</h2><p>使用 <code>Theme.components</code> 設定整個主題的元件預設值，支援欄位統一見 ${type('ComponentThemeMap')}。應用端仍可依元件 Props 針對實例調整。</p>
 <div class="table-scroll"><table><thead><tr><th>能力</th><th>設定鍵</th><th>使用方式</th></tr></thead><tbody>
 <tr><th>排版</th><td><code>container, stack, grid, gridItem, list</code></td><td>預設寬度、間距、欄數、清單密度或分隔線等。</td></tr>
+<tr><th>外觀預設值</th><td><code>button, iconButton, card</code></td><td>Button、IconButton 的 variant、size；Card 的 variant、padding。實例優先於 Theme 預設值。</td></tr>
 <tr><th>裝飾</th><td><code>decoration</code></td><td>Button、IconButton、Card、ListItem、Field、Input、Textarea、Select、Checkbox、Switch、Badge、Alert、Toast、Loading、EmptyState。接受 ReactNode。</td></tr>
 <tr><th>角色立繪</th><td><code>characterArt</code></td><td>${component('card','Card')}、${component('list','List')}、${component('dialog','Dialog')}、${component('alert','Alert')}、${component('toast','Toast')}、${component('loading','Loading')}、${component('empty-state','EmptyState')}。</td></tr>
 <tr><th>內部標記</th><td><code>indicator, itemIndicator, checkedIndicator, indeterminateIndicator, thumb, icon</code></td><td>Select、Checkbox、Switch、Badge、Loading、Alert、Toast、EmptyState 提供各自的標記或圖示欄位。</td></tr>
@@ -107,6 +110,22 @@ const myTheme: Theme = {
 <p>Tabs 的 ${type('TabOption')} 會提供給 <code>renderLabel</code>；若 Trigger 已指定 children，會直接使用 children。請確保標籤的文字及可存取名稱清楚。</p>
 ${example(['TemplateOverrides', '預設角色、替換角色與清空', '選擇任一模式，再開啟 Dialog，觀察 List 的立繪、Dialog 的立繪及其位置，以及按鈕裝飾。'])}</section>
 <section class="doc-section" id="scope"><h2>同頁多套 Theme、巢狀 Theme 與 Portal</h2><p>ThemeProvider 會建立自己的 data-moe-theme 容器；Moe UI 元件讀取最近的 ThemeProvider，所以同頁可以載入數個主題。Dialog、Select 與 Toast 的浮層也會掛載在對應的主題範圍，維持正確 tokens、parts 與角色預設值。切換 theme prop 時可保留原本 React 元件的狀態。</p>
+<h3>嵌入既有 React 應用程式</h3><p>在已存在的 Header、Grid 或其他 layout 中使用 <code>ThemeProvider mode="embedded"</code>，讓外層以 display: contents 提供 tokens、context 及 portal，保留既有文字、color-scheme 與排版。使用 <code>--moe-portal-z-index</code> 統一提升浮層疊層，例如與另一個 UI 套件共存時。Button、IconButton 與 Card.ActionArea 的 <code>as</code> 接受自行匯入的路由連結元件，應轉傳 ref、data attributes、ARIA 與事件。</p>${codeBox(`import { Button, Card, ThemeProvider, type Theme } from 'moe-ui';
+import { Link } from 'react-router-dom';
+
+const theme: Theme = { id: 'embedded', label: 'Embedded',
+  tokens: { '--moe-portal-z-index': 1600, '--moe-control-height-sm': '32px' },
+  components: { button: { size: 'sm' }, card: { variant: 'outlined', padding: 'none' } },
+};
+
+function EmbeddedCard() {
+  return <ThemeProvider theme={theme} mode="embedded">
+    <Card><Card.ActionArea as={Link} to="/games">
+      <Card.Body>作品</Card.Body>
+    </Card.ActionArea></Card>
+    <Button as={Link} to="/games">全部作品</Button>
+  </ThemeProvider>;
+}`, 'TSX')}<p>實際嵌入模式及浮層的互動示範見 <a href="./theme.html#ThemeEmbedded">Theme 範例</a>。</p>
 <p>自製 portal 元件可使用 <code>useMoeTheme().portal</code> 取得最近 provider 的 DOM 節點；第一次 render 可能為 null，應等容器掛載後才建立 portal。</p>${codeBox(`import { createPortal } from 'react-dom';
 import { useMoePart, useMoeTheme } from 'moe-ui';
 

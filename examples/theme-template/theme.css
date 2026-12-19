@@ -13,7 +13,7 @@
   background: linear-gradient(140deg, #7257a0, var(--moe-accent));
   box-shadow: inset 0 0 0 2px #ffffff28;
 }
-[data-moe-owner='starlight-template'][data-moe-part='button'][data-variant='primary']:hover:not(:disabled) {
+[data-moe-owner='starlight-template'][data-moe-part='button'][data-variant='primary']:hover:not(:disabled):not([data-disabled]) {
   background: #4f3e79;
 }
 [data-moe-owner='starlight-template'][data-moe-part='button-decoration'] .starlight-button-star {
@@ -24,7 +24,7 @@
   line-height: 1;
 }
 
-[data-moe-owner='starlight-template'][data-moe-part='card'] {
+[data-moe-owner='starlight-template'][data-moe-part='card']:not([data-variant='flat']) {
   border: 1px solid var(--moe-border);
   border-top: 3px double var(--moe-ornament);
 }

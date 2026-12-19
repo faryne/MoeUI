@@ -1,5 +1,5 @@
 @layer moe-base {
-:where(.moe-theme, .moe-theme *) { box-sizing: border-box; }
+:where(.moe-theme:not([data-moe-mode='embedded']), .moe-theme:not([data-moe-mode='embedded']) *, .moe-theme [data-moe-part], .moe-theme [data-moe-part] *) { box-sizing: border-box; }
 .moe-theme [data-moe-part][hidden] { display: none !important; }
 
 .moe-theme [data-moe-visually-hidden='true'] {
@@ -30,14 +30,34 @@
   --moe-font-title: var(--moe-font-body);
   --moe-title-weight: 800;
   --moe-control-radius: .55rem;
+  --moe-control-height-sm: 2.15rem;
+  --moe-control-height-md: 2.65rem;
+  --moe-control-height-lg: 3.15rem;
+  --moe-button-padding-sm: .36rem .65rem;
+  --moe-button-padding-md: .55rem .95rem;
+  --moe-button-padding-lg: .7rem 1.2rem;
+  --moe-button-quiet-padding: .36rem .78rem;
+  --moe-button-font-weight: 700;
+  --moe-button-gap: .3rem;
+  --moe-button-font-size-sm: .78rem;
+  --moe-button-font-size-md: .9rem;
+  --moe-button-font-size-lg: 1rem;
   --moe-card-radius: .9rem;
+  --moe-card-padding: .55rem;
+  --moe-card-section-padding: .65rem;
+  --moe-card-action-gap: .45rem;
+  --moe-card-border: var(--moe-soft-border);
+  --moe-card-shadow: var(--moe-shadow);
   --moe-cover-radius: .42rem;
   --moe-dialog-radius: 1.15rem;
   --moe-character-art-width: 34%;
   --moe-stage-offset: clamp(3.2rem, 6vw, 5rem);
   --moe-motion: 160ms;
   --moe-ease: ease-out;
-  --moe-dialog-z-index: 50;
+  --moe-portal-z-index: 50;
+  --moe-dialog-z-index: var(--moe-portal-z-index);
+  --moe-select-z-index: calc(var(--moe-dialog-z-index) + 1);
+  --moe-toast-z-index: calc(var(--moe-dialog-z-index) + 2);
   background: var(--moe-bg);
   color: var(--moe-ink);
   font: 1rem/1.55 var(--moe-font-body);
@@ -53,15 +73,16 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: .3rem;
+  gap: var(--moe-button-gap);
   min-width: 0;
-  min-height: 2.65rem;
-  padding: .55rem .95rem;
+  min-height: var(--moe-control-height-md);
+  padding: var(--moe-button-padding-md);
   border: 1px solid var(--moe-border);
   border-radius: var(--moe-control-radius);
   background: var(--moe-surface);
   color: var(--moe-ink);
-  font: 700 .9rem/1.25 var(--moe-font-body);
+  font: var(--moe-button-font-weight) var(--moe-button-font-size-md)/1.25 var(--moe-font-body);
+  text-decoration: none;
   letter-spacing: normal;
   text-transform: none;
   cursor: pointer;
@@ -75,8 +96,8 @@
 }
 
 .moe-theme [data-moe-part='button'][data-variant='quiet'] {
-  min-height: 2.15rem;
-  padding: .36rem .78rem;
+  min-height: var(--moe-control-height-sm);
+  padding: var(--moe-button-quiet-padding);
   border-color: var(--moe-soft-border);
   background: transparent;
 }
@@ -87,13 +108,13 @@
   color: var(--moe-on-danger);
 }
 
-.moe-theme [data-moe-part='button'][data-size='sm'] { min-height: 2.15rem; padding: .36rem .65rem; font-size: .78rem; }
-.moe-theme [data-moe-part='button'][data-size='lg'] { min-height: 3.15rem; padding: .7rem 1.2rem; font-size: 1rem; }
+.moe-theme [data-moe-part='button'][data-size='sm'] { min-height: var(--moe-control-height-sm); padding: var(--moe-button-padding-sm); font-size: var(--moe-button-font-size-sm); }
+.moe-theme [data-moe-part='button'][data-size='lg'] { min-height: var(--moe-control-height-lg); padding: var(--moe-button-padding-lg); font-size: var(--moe-button-font-size-lg); }
 
-.moe-theme [data-moe-part='button']:hover { background: var(--moe-tint); }
-.moe-theme [data-moe-part='button'][data-variant='primary']:hover { background: color-mix(in srgb, var(--moe-accent), var(--moe-ink) 16%); }
-.moe-theme [data-moe-part='button'][data-variant='destructive']:hover { background: color-mix(in srgb, var(--moe-danger), var(--moe-ink) 16%); }
-.moe-theme [data-moe-part='button']:disabled { opacity: .55; cursor: default; }
+.moe-theme [data-moe-part='button']:hover:not(:disabled):not([data-disabled]) { background: var(--moe-tint); }
+.moe-theme [data-moe-part='button'][data-variant='primary']:hover:not(:disabled):not([data-disabled]) { background: color-mix(in srgb, var(--moe-accent), var(--moe-ink) 16%); }
+.moe-theme [data-moe-part='button'][data-variant='destructive']:hover:not(:disabled):not([data-disabled]) { background: color-mix(in srgb, var(--moe-danger), var(--moe-ink) 16%); }
+.moe-theme [data-moe-part='button']:is(:disabled, [data-disabled]) { opacity: .55; cursor: default; }
 .moe-theme [data-moe-decoration], .moe-theme [data-moe-decoration] * { pointer-events: none; }
 .moe-theme [data-moe-decoration] { position: absolute; inset: 0; }
 .moe-theme :where([data-moe-part='button-content'], [data-moe-part='button-leading'], [data-moe-part='button-trailing'], [data-moe-part='icon-button-icon']) {
@@ -107,9 +128,9 @@
 }
 @keyframes moe-spin { to { transform: rotate(1turn); } }
 
-.moe-theme [data-moe-part='button'][data-moe-icon-button] { width: 2.65rem; min-height: 2.65rem; padding: .3rem; }
-.moe-theme [data-moe-part='button'][data-moe-icon-button][data-size='sm'] { width: 2.15rem; min-height: 2.15rem; }
-.moe-theme [data-moe-part='button'][data-moe-icon-button][data-size='lg'] { width: 3.15rem; min-height: 3.15rem; }
+.moe-theme [data-moe-part='button'][data-moe-icon-button] { width: var(--moe-control-height-md); min-height: var(--moe-control-height-md); padding: .3rem; }
+.moe-theme [data-moe-part='button'][data-moe-icon-button][data-size='sm'] { width: var(--moe-control-height-sm); min-height: var(--moe-control-height-sm); }
+.moe-theme [data-moe-part='button'][data-moe-icon-button][data-size='lg'] { width: var(--moe-control-height-lg); min-height: var(--moe-control-height-lg); }
 
 .moe-theme [data-moe-part='tab-list'] {
   display: flex;
@@ -131,7 +152,7 @@
 
 .moe-theme [data-moe-part='tab'] {
   min-width: 0;
-  min-height: 2.65rem;
+  min-height: var(--moe-control-height-md);
   padding: .6rem clamp(.65rem, 2vw, 1.3rem);
   border: 1px solid transparent;
   border-radius: var(--moe-control-radius) var(--moe-control-radius) 0 0;
@@ -166,16 +187,29 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: .55rem;
+  padding: var(--moe-card-padding);
+  border-color: var(--moe-card-border);
+  box-shadow: var(--moe-card-shadow);
   border-radius: var(--moe-card-radius);
   overflow: visible;
   overflow-wrap: anywhere;
 }
 
-.moe-theme :where([data-moe-part='card-header'], [data-moe-part='card-body'], [data-moe-part='card-footer']) { padding: .65rem; }
-.moe-theme [data-moe-part='card-actions'] { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; }
+.moe-theme [data-moe-part='card'][data-variant='outlined'] { box-shadow: none; }
+.moe-theme [data-moe-part='card'][data-variant='flat'] { border-color: transparent; box-shadow: none; }
+.moe-theme :where([data-moe-part='card-header'], [data-moe-part='card-body'], [data-moe-part='card-footer']) { padding: var(--moe-card-section-padding); }
+.moe-theme [data-moe-part='card-actions'] { display: flex; flex-wrap: wrap; gap: var(--moe-card-action-gap); align-items: center; }
 .moe-theme [data-moe-part='card-cover'] { overflow: hidden; border-radius: var(--moe-cover-radius); }
-.moe-theme [data-moe-part='card-cover'] img { display: block; width: 100%; height: auto; }
+.moe-theme [data-moe-part='card-cover'] img { display: block; width: 100%; height: auto; object-fit: var(--moe-cover-fit, cover); }
+.moe-theme [data-moe-part='card-cover'][data-aspect-ratio] img { height: 100%; }
+.moe-theme [data-moe-part='card-action-area'] {
+  display: flex; flex-direction: column; flex: 1; align-items: stretch; min-width: 0; width: 100%;
+  padding: 0; border: 0; border-radius: inherit; background: transparent; color: inherit;
+  font: inherit; text-align: start; text-decoration: none; cursor: pointer;
+}
+.moe-theme [data-moe-part='card-action-area'][data-layout='horizontal'] { flex-direction: row; }
+.moe-theme [data-moe-part='card-action-area']:not([data-disabled]):hover { background: color-mix(in srgb, var(--moe-tint), transparent 65%); }
+.moe-theme [data-moe-part='card-action-area']:is(:disabled, [data-disabled]) { opacity: .55; cursor: default; }
 .moe-theme [data-moe-part='card-character-art'] { pointer-events: none; }
 .moe-theme [data-moe-part='card-character-art'] img { display: block; max-width: 100%; max-height: 10rem; object-fit: contain; margin-inline-start: auto; }
 
@@ -284,6 +318,9 @@
 }
 
 }
+
+/* 嵌入既有網站時只提供 context、tokens 與 portal，保留宿主排版與文字樣式。 */
+.moe-theme[data-moe-mode='embedded'] { display: contents; background: none; color: inherit; font: inherit; color-scheme: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   .moe-theme { --moe-motion: 0ms !important; }

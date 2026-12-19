@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, IconButton, Card, Tabs, Dialog, Input, Field, Badge } from 'moe-ui';
+import { Button, IconButton, Card, Tabs, Dialog, Input, Field, Badge, Grid, ThemeProvider, useMoeTheme, type Theme } from 'moe-ui';
 
 export function ButtonVariants() {
   return <div className="demo-row">
@@ -153,4 +153,74 @@ export function DialogPlain() {
         <Dialog.Close asChild><Button variant="destructive">移除</Button></Dialog.Close></Dialog.Actions>
     </Dialog.Content>
   </Dialog.Root>;
+}
+
+export function ButtonLinks() {
+  const [activations, setActivations] = useState(0);
+  return <div className="demo-stack">
+    <div className="demo-row">
+      <Button as="a" href="#ButtonLinks" variant="primary" onClick={() => setActivations(value => value + 1)}>開啟作品</Button>
+      <Button as="a" href="#ButtonLinks" disabled onClick={() => setActivations(value => value + 1)}>未解鎖</Button>
+      <Button as="a" href="#ButtonLinks" loading onClick={() => setActivations(value => value + 1)}>載入中</Button>
+    </div>
+    <span role="status">連結啟用次數 {activations}</span>
+  </div>;
+}
+
+export function ButtonThemeDefaults() {
+  const theme: Theme = {
+    id: 'compact-buttons', label: '精簡操作',
+    tokens: { '--moe-control-height-sm': '30px', '--moe-button-padding-sm': '4px 10px' },
+    components: { button: { variant: 'primary', size: 'sm' }, iconButton: { variant: 'secondary', size: 'sm' } },
+  };
+  return <ThemeProvider theme={theme} style={{ padding: 16, borderRadius: 8 }}>
+    <div className="demo-row">
+      <Button>主題預設</Button><Button variant="secondary" size="lg">實例指定尺寸</Button>
+      <IconButton icon="☆" aria-label="主題圖示按鈕" />
+    </div>
+  </ThemeProvider>;
+}
+
+export function IconButtonLink() {
+  const [activations, setActivations] = useState(0);
+  return <div className="demo-row">
+    <IconButton as="a" href="#IconButtonLink" icon="↗" aria-label="前往作品" variant="primary" onClick={() => setActivations(value => value + 1)} />
+    <IconButton as="a" href="#IconButtonLink" icon="🔒" aria-label="未解鎖的作品" disabled onClick={() => setActivations(value => value + 1)} />
+    <span role="status">連結啟用次數 {activations}</span>
+  </div>;
+}
+
+export function CardVariants() {
+  const { theme: current } = useMoeTheme();
+  const theme: Theme = { ...current, components: { ...current.components, card: { ...current.components?.card, variant: 'outlined', padding: 'none' } } };
+  return <ThemeProvider theme={theme} style={{ padding: 12, borderRadius: 8 }}>
+    <Grid columns={{ base: 1, sm: 3 }} gap="sm">
+      <Card><Card.Cover aspectRatio="16 / 9"><img src="./assets/cafe-cover.webp" alt="咖啡館" /></Card.Cover><Card.Body>Outlined（Theme 預設）</Card.Body></Card>
+      <Card variant="elevated" padding="sm"><Card.Cover aspectRatio="16 / 9"><img src="./assets/bookshop-cover.webp" alt="書店" /></Card.Cover><Card.Body padding="xs">Elevated</Card.Body></Card>
+      <Card variant="flat"><Card.Cover aspectRatio="16 / 9" fit="contain"><img src="./assets/station-cover.webp" alt="車站" /></Card.Cover><Card.Body>Flat</Card.Body></Card>
+    </Grid>
+  </ThemeProvider>;
+}
+
+export function CardInteractive() {
+  const [visits, setVisits] = useState(0);
+  const [favorite, setFavorite] = useState(false);
+  return <div className="demo-stack">
+    <Grid columns={{ base: 1, sm: 2 }} gap="sm">
+      <Card padding="none" variant="outlined">
+        <Card.ActionArea as="a" href="#CardInteractive" onClick={() => setVisits(value => value + 1)}>
+          <Card.Cover aspectRatio="16 / 9"><img src="./assets/cafe-cover.webp" alt="" /></Card.Cover>
+          <Card.Body><strong>午後咖啡館</strong><p>點擊封面或標題前往作品。</p></Card.Body>
+        </Card.ActionArea>
+        <Card.Footer><IconButton icon={favorite ? '♥' : '♡'} aria-label="收藏作品" aria-pressed={favorite} onClick={() => setFavorite(value => !value)} /></Card.Footer>
+      </Card>
+      <Card variant="outlined">
+        <Card.ActionArea layout="horizontal" as="a" href="#CardInteractive" disabled onClick={() => setVisits(value => value + 1)}>
+          <Card.Cover aspectRatio="16 / 9" style={{ width: '42%', flexShrink: 0 }}><img src="./assets/station-cover.webp" alt="" /></Card.Cover>
+          <Card.Body>尚未解鎖</Card.Body>
+        </Card.ActionArea>
+      </Card>
+    </Grid>
+    <span role="status">瀏覽次數 {visits}，{favorite ? '已收藏' : '未收藏'}</span>
+  </div>;
 }

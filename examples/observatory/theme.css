@@ -31,7 +31,7 @@
   background-position: center, 5px 8px, 37px 24px;
 }
 
-[data-moe-owner='observatory'][data-moe-part='card'] { border-top: 2px solid #b79a65; }
+[data-moe-owner='observatory'][data-moe-part='card']:not([data-variant='flat']) { border-top: 2px solid #b79a65; }
 [data-moe-owner='observatory'][data-moe-part='card']::after {
   position: absolute;
   inset: .25rem .25rem auto auto;
@@ -48,7 +48,7 @@
 }
 
 [data-moe-owner='observatory'][data-moe-part='button'][data-variant='primary'] { border-radius: 100vw; }
-[data-moe-owner='observatory'][data-moe-part='button'][data-variant='primary']:hover { background: #f0d39c; }
+[data-moe-owner='observatory'][data-moe-part='button'][data-variant='primary']:hover:not([data-disabled]) { background: #f0d39c; }
 [data-moe-owner='observatory'][data-moe-part='tab'][aria-selected='true'] { color: var(--moe-accent); }
 [data-moe-owner='observatory'][data-moe-part='dialog'] { border: 1px solid #b79a65; }
 [data-moe-owner='observatory'][data-moe-part='dialog-character-art'] {

@@ -100,7 +100,7 @@ function typeDefinition(type: PublicType) {
 }
 
 function typesPage() {
-  const shared = publicTypes.filter(type => !type.name.endsWith('Props') || type.name === 'FieldControlProps');
+  const shared = publicTypes.filter(type => !type.name.endsWith('Props') || ['FieldControlProps', 'ActionElementProps'].includes(type.name));
   const componentGroups = allPages.map(page => ({ page, types: publicTypes.filter(type => !shared.includes(type) && type.module === (page.slug === 'theme' ? './theme' : `./components/${page.name}`)) })).filter(group => group.types.length);
   return shell('型別說明', 'types', `<div class="breadcrumb"><a href="./index.html">元件文件</a><span>/</span>型別說明</div><div class="page-heading"><h1>TypeScript 型別</h1><p>Moe UI 公開的型別宣告，從 <code>moe-ui</code> 使用 <code>import type</code> 匯入。</p></div><nav class="page-nav" aria-label="型別區段"><a href="#shared-types">共用型別</a><a href="#component-types">元件 Props</a></nav>
 <section class="doc-section" id="shared-types"><h2>共用型別</h2>${typeIndex(shared)}${shared.map(typeDefinition).join('')}</section>

@@ -13,7 +13,7 @@ export interface Page {
 }
 
 const size = 'size|ControlSize (sm / md / lg)|md|視覺尺寸。';
-const buttonSize = 'size|ButtonSize (sm / md / lg)|md|視覺尺寸。';
+const buttonSize = 'size|ButtonSize (sm / md / lg)|Theme / md|視覺尺寸。';
 const decoration = 'decoration|ReactNode|Theme|裝飾內容，傳入 null 可取消。';
 const characterArt = 'characterArt|CharacterArt / null|Theme|自訂角色立繪或吉祥物圖像，傳入 null 可取消。';
 const tone = (value: string) => `tone|FeedbackTone|${value}|neutral / info / success / warning / danger。`;
@@ -50,22 +50,22 @@ export const pages: Page[] = [
     parts: 'list-layout list list-character-art list-item list-item-layout list-item-leading list-item-content list-item-trailing list-item-decoration', theme: 'list: { density: "compact", divider: true, gap: "xs", characterArt: { src: "./assets/curator.webp" } }, listItem: { decoration: <span>✦</span> }', extension: '透過 components.list 設定清單密度、分隔線、間距、標記與角色立繪，components.listItem 可提供純視覺裝飾。list-layout 管理清單與立繪排列，list-character-art 是角色圖部位。未指定 characterArt 時沿用 Theme，null 取消立繪。原生 ul 或 ol 仍接收 ref、className、style 及其他屬性。利用 data-has-character-art、data-density、data-divider、data-markers、data-selected 及公開 parts 改變外觀。', css: '[data-moe-owner="my-theme"][data-moe-part="list-item-layout"] { border-radius: 1.25rem; }\n[data-moe-owner="my-theme"][data-moe-part="list-item"][data-selected="true"] > [data-moe-part="list-item-layout"] { outline: 1px solid var(--moe-accent); }'
   },
   {
-    slug: 'button', name: 'Button', category: '基礎元件', description: '觸發操作、提交表單或開啟其他介面。', usage: '以 variant 表達操作的重要程度，使用 loading 表示處理中並自動停用按鈕。',
-    props: `variant|ButtonVariant (primary / secondary / quiet / destructive)|secondary|操作的視覺層級。\n${buttonSize}\nloading|boolean|false|顯示 spinner 並設定 aria-busy、disabled。\nleading / trailing|ReactNode|—|文字前後的圖示。\n${decoration}\ntype|button / submit / reset|button|原生按鈕類型。\ndisabled|boolean|false|停用操作。\nchildren|ReactNode|—|按鈕內容。\n${native('button')}`,
-    examples: [e('ButtonVariants','操作層級','四種 variant 依照操作語意呈現。'),e('ButtonSizes','尺寸與裝飾','前後圖示、尺寸、實例裝飾及清空裝飾。'),e('ButtonStates','處理中與停用','點選收藏可切換狀態。')],
-    parts: 'button button-content button-leading button-trailing button-spinner button-decoration', theme: 'button: { decoration: <span>✦</span> }', extension: '使用 decoration 插入框線、寶石或其他純視覺元素。實際按鈕保留原生事件與焦點行為。', css: 'border-radius: 2rem; letter-spacing: .04em;'
+    slug: 'button', name: 'Button', category: '基礎元件', description: '觸發操作、提交表單或前往其他介面。', usage: '以 variant 表達操作的重要程度，使用 loading 表示處理中並自動停用操作。使用 as="a" 或 as={RouterLink} 產生具連結語意的按鈕，接受對應根節點的 props 與 ref。',
+    props: `as|ElementType|button|根節點，可使用 a 或自行匯入的 Router Link。\nvariant|ButtonVariant (primary / secondary / quiet / destructive)|Theme / secondary|操作的視覺層級。\n${buttonSize}\nloading|boolean|false|顯示 spinner 並設定 aria-busy，停用目前操作。\nleading / trailing|ReactNode|—|文字前後的圖示。\n${decoration}\ntype|button / submit / reset|button|原生 button 根節點的預設類型。\ndisabled|boolean|false|原生 button 使用 disabled；其他根節點設定 aria-disabled、移出 Tab 順序並阻止啟用。\nchildren|ReactNode|—|按鈕內容。\n其他屬性|ActionElementProps<T>|—|由 as 推導根節點的屬性，如 href、to、ref 和事件。`,
+    examples: [e('ButtonVariants','操作層級','四種 variant 依照操作語意呈現。'),e('ButtonSizes','尺寸與裝飾','前後圖示、尺寸、實例裝飾及清空裝飾。'),e('ButtonStates','處理中與停用','點選收藏可切換狀態。'),e('ButtonLinks','使用連結作為根節點','可操作的連結會增加次數，disabled 與 loading 連結皆不會執行事件。'),e('ButtonThemeDefaults','Theme 預設外觀與密度','以 ButtonOptions、IconButtonOptions 與尺寸 tokens 提供預設值，實例可以覆寫。')],
+    parts: 'button button-content button-leading button-trailing button-spinner button-decoration', theme: 'button: { variant: "primary", size: "sm", decoration: <span>✦</span> }', extension: 'ButtonOptions 提供 variant、size、decoration 的 Theme 預設值。以 --moe-control-height-*、--moe-button-padding-*、--moe-button-font-size-* 控制尺寸。as 採用根節點的語意，第三方元件須轉傳 ref、ARIA、data attributes 及事件。停用連結使用 data-disabled，設定樣式時亦可對應 :disabled。', css: 'border-radius: 2rem; letter-spacing: .04em;'
   },
   {
-    slug: 'icon-button', name: 'IconButton', category: '基礎元件', description: '用圖示提供收藏、編輯、關閉等精簡操作。', usage: '每個 IconButton 都需要 aria-label，切換型操作可搭配 aria-pressed。',
-    props: `icon|ReactNode|必填|按鈕圖示。\naria-label|string|必填|可存取的操作名稱。\nvariant|ButtonVariant (primary / secondary / quiet / destructive)|quiet|操作層級。\n${buttonSize}\nloading / disabled|boolean|false|處理中或停用。\n${decoration}\n其他屬性|ButtonProps|—|繼承 Button（排除 children、leading、trailing）。`,
-    examples: [e('IconButtonActions','圖示操作','收藏、編輯與刪除。'),e('IconButtonToggle','收藏開關','以 aria-pressed 表達切換狀態。'),e('IconButtonSizes','尺寸與狀態','三種尺寸、loading 與 disabled。')],
-    parts: 'button icon-button-icon button-content button-spinner button-decoration', theme: 'iconButton: { decoration: <span>✧</span> }', extension: 'IconButton 使用 Button 的結構，可透過 data-moe-icon-button 區別一般按鈕。', css: 'border-radius: 50%;'
+    slug: 'icon-button', name: 'IconButton', category: '基礎元件', description: '用圖示提供收藏、編輯、關閉等精簡操作。', usage: '每個 IconButton 都需要 aria-label，切換型操作可搭配 aria-pressed。可用 as 指定具連結語意的根節點。',
+    props: `as|ElementType|button|實際根節點。\nicon|ReactNode|必填|按鈕圖示。\naria-label|string|必填|可存取的操作名稱。\nvariant|ButtonVariant (primary / secondary / quiet / destructive)|Theme / quiet|操作層級。\n${buttonSize}\nloading / disabled|boolean|false|處理中或停用。\n${decoration}\n其他屬性|ButtonProps<T>|—|繼承 Button（排除 children、leading、trailing），依 as 推導連結屬性與 ref。`,
+    examples: [e('IconButtonActions','圖示操作','收藏、編輯與刪除。'),e('IconButtonToggle','收藏開關','以 aria-pressed 表達切換狀態。'),e('IconButtonSizes','尺寸與狀態','三種尺寸、loading 與 disabled。'),e('IconButtonLink','圖示連結與停用','使用原生連結，保留 aria-label 與停用行為。')],
+    parts: 'button icon-button-icon button-content button-spinner button-decoration', theme: 'iconButton: { variant: "secondary", size: "sm", decoration: <span>✧</span> }', extension: 'IconButtonOptions 提供 variant、size、decoration 預設值。未設定尺寸及裝飾時沿用 Button 的 Theme 預設值，variant 預設 quiet。可透過 data-moe-icon-button 區別一般按鈕。', css: 'border-radius: 50%;'
   },
   {
-    slug: 'card', name: 'Card', category: '基礎元件', description: '將作品封面、資訊、操作與角色插圖組成一個區塊。', usage: '依需求組合 Card.Header、Cover、Body、Footer、Actions，自行決定內容順序。作品封面放在 Card.Cover，角色立繪等自訂插圖使用 characterArt。',
-    props: `${characterArt}\n${decoration}\nchildren|ReactNode|—|卡片內容。\n${native('article')}\nCard.Header / Cover / Body / Footer / Actions|ComponentPropsWithRef<"div">|—|可自由組合的內容部位。`,
-    examples: [e('CardCover','作品封面','以封面、作品資訊及狀態組成卡片。'),e('CardActions','資訊與操作','將操作放在 Actions 區域。'),e('CardCharacterArt','角色插圖','以 characterArt 插入原創角色。')],
-    parts: 'card card-header card-cover card-body card-footer card-actions card-character-art card-decoration', theme: 'card: { characterArt: { src: "./assets/curator.webp" }, decoration: <span>✦</span> }', extension: '可透過 CSS Grid 改排封面、資訊與操作區域，或用 card-character-art 控制立繪位置。', css: 'border-width: 2px; border-radius: 1.25rem;'
+    slug: 'card', name: 'Card', category: '基礎元件', description: '將作品封面、資訊、操作與角色插圖組成一個區塊。', usage: '依需求組合 Card.Header、Cover、Body、Footer、Actions。使用 Card.ActionArea 讓封面與內容成為一個可操作的區域，獨立收藏按鈕等互動元件放在 ActionArea 的同層。padding="none" 搭配 Cover 及 Body 可建立滿版封面。',
+    props: `variant|CardVariant|Theme / elevated|elevated、outlined、flat 的框線與陰影外觀。\npadding|Spacing|Theme / --moe-card-padding|外框留白，none 取消 padding。\n${characterArt}\n${decoration}\nchildren|ReactNode|—|卡片內容。\n${native('article')}\nCard.Header / Body / Footer.padding|Spacing|--moe-card-section-padding|個別區塊的留白。\nCard.Cover.aspectRatio|CSSProperties["aspectRatio"]|—|封面比例，如 16 / 9。\nCard.Cover.fit|CSSProperties["objectFit"]|cover|封面圖片填滿或保留完整內容。\nCard.ActionArea.as|ElementType|button|整個區塊的根節點，可為 a 或路由連結。\nCard.ActionArea.layout|CardActionLayout|vertical|垂直／水平排列封面與內容。\nCard.ActionArea.disabled|boolean|false|停用操作，遵循 ActionElementProps。\nCard.ActionArea 其他屬性|CardActionAreaProps<T>|—|依 as 推導根節點的屬性。\nCard.Header / Cover / Body / Footer / Actions 其他屬性|ComponentPropsWithRef<"div">|—|原生 div 的屬性、style、ref 與事件。`,
+    examples: [e('CardCover','作品封面','以封面、作品資訊及狀態組成卡片。'),e('CardActions','資訊與操作','將操作放在 Actions 區域。'),e('CardCharacterArt','角色插圖','以 characterArt 插入原創角色。'),e('CardVariants','封面與版型選項','Theme 預設 outlined 與 padding none，實例可覆寫 variant、padding、封面比例及 fit。'),e('CardInteractive','整張卡片可操作','點擊卡片可瀏覽作品，收藏是獨立的同層操作；停用卡片不執行連結。')],
+    parts: 'card card-header card-cover card-body card-footer card-actions card-action-area card-character-art card-decoration', theme: 'card: { variant: "outlined", padding: "none", characterArt: { src: "./assets/curator.webp" }, decoration: <span>✦</span> }', extension: 'CardOptions 設定 variant、padding 及視覺插槽。使用 --moe-card-padding、--moe-card-section-padding、--moe-card-shadow、--moe-card-border、--moe-cover-radius 調整卡片。ActionArea 提供 data-layout 及 data-disabled，可另外調整連結的 hover 與 focus-visible。', css: 'border-width: 2px; border-radius: 1.25rem;'
   },
   {
     slug: 'tabs', name: 'Tabs', category: '基礎元件', description: '在同一區域切換不同分類或資訊面板。', usage: 'Root 管理選取值，List 放置 Trigger，各 Content 以 value 對應觸發項目。',
@@ -119,7 +119,7 @@ export const pages: Page[] = [
     slug: 'badge', name: 'Badge', category: '回饋元件', description: '顯示作品狀態、分類、標記或簡短提示。', usage: '根據語意使用 tone，各種尺寸可嵌入列表、卡片與文字。',
     props: `${tone('neutral')}\n${size}\nicon|ReactNode|Theme|前置圖示。\n${decoration}\nchildren|ReactNode|—|標籤內容。\n${native('span')}`,
     examples: [e('BadgeTones','語意色彩','五種 tone。'),e('BadgeSizes','尺寸與圖示','不同大小及語意圖示。'),e('BadgeDecoration','自訂裝飾','增加一個跨出邊框的星形。')],
-    parts: 'badge badge-icon badge-label badge-decoration', theme: 'badge: { icon: "✧", decoration: <span>✦</span> }', extension: '利用 data-tone 與 badge-decoration 調整狀態色彩、邊框與裝飾。', css: 'border-radius: .35rem;'
+    parts: 'badge badge-icon badge-label badge-decoration', theme: 'badge: { icon: "✧", decoration: <span>✦</span> }', extension: '利用 data-tone 與 badge-decoration 調整狀態色彩、邊框與裝飾。--moe-badge-radius 與 --moe-badge-font-weight 可統一設定標籤輪廓及字重。', css: 'border-radius: .35rem;'
   },
   {
     slug: 'alert', name: 'Alert', category: '回饋元件', description: '在內容區域中呈現持續顯示的通知、警告及錯誤。', usage: '可使用 title、children 與 actions 呈現狀態及後續操作。即時訊息可指定 announce。',
@@ -149,11 +149,11 @@ export const pages: Page[] = [
 
 export const themePage: Page = {
   slug: 'theme', name: 'Theme', category: '開始使用', description: '透過 tokens、元件部位與可置換的視覺插槽建立自己的 Moe UI 主題。',
-  usage: '將 ThemeProvider 放在元件外層並傳入 theme。每個 provider 管理自己的 tokens、元件設定與 portal，支援巢狀主題。',
-  props: `ThemeProvider.theme|Theme|baseTheme|目前套用的主題。\nThemeProvider.style|CSSProperties & ThemeTokens|—|Provider 外層樣式與 token 覆寫。\nuseMoeTheme()|{ theme, portal }|—|取得所在 Provider 的主題與 portal。\nuseMoePart(part)|data-moe-part / data-moe-owner|—|讓自訂元件參與主題部位機制。\n其他 Provider 屬性|ComponentPropsWithoutRef<"div">|—|承接原生 div 屬性。`,
-  examples: [e('ThemeTokens','自訂 tokens','以少量 CSS variables 建立新的配色與圓角。'),e('ThemeSlots','角色與裝飾插槽','設定自訂 Dialog 角色與 Button 裝飾。'),e('ThemeNested','自訂部位與巢狀主題','用 useMoePart 建立可由 theme 控制的自訂元件。')],
-  parts: 'data-moe-theme data-moe-owner data-moe-part',
+  usage: '將 ThemeProvider 放在元件外層並傳入 theme。每個 provider 管理自己的 tokens、元件設定與 portal，支援巢狀主題。導入既有網站時指定 mode="embedded"，外層以 display: contents 保留原有排版，並繼承宿主的字型、文字顏色與 color-scheme。',
+  props: `ThemeProvider.theme|Theme|baseTheme|目前套用的主題。\nThemeProvider.mode|ThemeProviderMode|surface|surface 建立一般主題容器；embedded 使用 display: contents，保留宿主的排版與文字樣式，portal 仍位於 Provider 內。\nThemeProvider.style|CSSProperties & ThemeTokens|—|Provider 外層樣式與 token 覆寫。\nuseMoeTheme()|{ theme, portal }|—|取得所在 Provider 的主題與 portal。\nuseMoePart(part)|data-moe-part / data-moe-owner|—|讓自訂元件參與主題部位機制。\n其他 Provider 屬性|ComponentPropsWithoutRef<"div">|—|承接原生 div 屬性。`,
+  examples: [e('ThemeTokens','自訂 tokens','以少量 CSS variables 建立新的配色與圓角。'),e('ThemeSlots','角色與裝飾插槽','設定自訂 Dialog 角色與 Button 裝飾。'),e('ThemeNested','自訂部位與巢狀主題','用 useMoePart 建立可由 theme 控制的自訂元件。'),e('ThemeEmbedded','嵌入既有網站','切換 surface / embedded，觀察宿主 Flex 版面與原生文字，並開啟 Dialog 和 Select 浮層。')],
+  parts: 'data-moe-theme data-moe-mode data-moe-owner data-moe-part',
   theme: 'button: { decoration: <span>✦</span> }, dialog: { characterArt: { src: "./assets/curator.webp" } }',
-  extension: 'Theme.components 可透過 TypeScript module augmentation 擴充。自訂元件呼叫 useMoeTheme 與 useMoePart，使用 tokens 及最近的主題設定。使用 data-moe-owner 限定樣式套用範圍。undefined 沿用預設插槽，null 可清除 characterArt 或可空的 ReactNode 插槽。',
+  extension: 'Theme.components 可設定元件的外觀預設值與視覺插槽，也可透過 TypeScript module augmentation 擴充。--moe-portal-z-index 提供 overlay 疊層基準，可分別覆寫 Dialog、Select、Toast 的 z-index。自訂元件呼叫 useMoeTheme 與 useMoePart，使用 tokens 及最近的主題設定。使用 data-moe-owner 限定樣式套用範圍。undefined 沿用預設插槽，null 可清除 characterArt 或可空的 ReactNode 插槽。',
   css: '[data-moe-theme="my-theme"] { --moe-accent: #276d50; }\n[data-moe-owner="my-theme"][data-moe-part="game-label"] { letter-spacing: .08em; }',
 };

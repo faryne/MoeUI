@@ -1,11 +1,12 @@
 export { ThemeProvider, baseTheme, useMoeTheme, useMoePart } from './theme.js';
-export type { Theme, ThemeTokens, ThemeProviderProps, ComponentThemeMap, CharacterArt, CharacterArtSide, DialogCharacterArt, DialogPresentation, TabOption } from './theme.js';
+export type { Theme, ThemeTokens, ThemeProviderProps, ThemeProviderMode, ComponentThemeMap, CharacterArt, CharacterArtSide, DialogCharacterArt, DialogPresentation, TabOption } from './theme.js';
+export type { ActionElementProps } from './components/ActionElement.js';
 export { Button } from './components/Button.js';
-export type { ButtonProps, ButtonVariant, ButtonSize } from './components/Button.js';
+export type { ButtonProps, ButtonOptions, ButtonVariant, ButtonSize } from './components/Button.js';
 export { IconButton } from './components/IconButton.js';
-export type { IconButtonProps } from './components/IconButton.js';
+export type { IconButtonProps, IconButtonOptions } from './components/IconButton.js';
 export { Card } from './components/Card.js';
-export type { CardProps } from './components/Card.js';
+export type { CardProps, CardOptions, CardVariant, CardSectionProps, CardCoverProps, CardActionAreaProps, CardActionLayout } from './components/Card.js';
 export { Tabs } from './components/Tabs.js';
 export type { TabsRootProps, TabsListProps, TabsTriggerProps, TabsContentProps } from './components/Tabs.js';
 export { Dialog } from './components/Dialog.js';

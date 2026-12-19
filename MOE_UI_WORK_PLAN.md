@@ -2,7 +2,7 @@
 
 2026-12-17 · 討論稿 · 依 [產品規劃草案](./MOE_UI_PRODUCT_BRIEF.md) 整理
 
-M0 已確認視覺方向，M1 已用可操作的作品清單比較兩條實作路線。2026-12-18 確認採用 React + Radix Primitives + TypeScript。M2a–M2d 已完成 theme 基礎與全部 20 個元件家族，現行公開介面見 [元件文件](./docs/index.html)。M2d 依 [M2 元件與擴充規劃](./MOE_UI_COMPONENT_PLAN.md) 完成排版與清單元件，下一階段為 M3。
+M0 已確認視覺方向，M1 已用可操作的作品清單比較兩條實作路線。2026-12-18 確認採用 React + Radix Primitives + TypeScript。M2a–M2d 已完成 theme 基礎與全部 20 個元件家族，現行公開介面見 [元件文件](./docs/index.html)。M2d 依 [M2 元件與擴充規劃](./MOE_UI_COMPONENT_PLAN.md) 完成排版與清單元件。M3 已完成套件化、文件與驗收，M4 以 galgame.tv 實際導入，M5a 已完成第一批 API 改善。
 
 ## 產品決策
 
@@ -121,6 +121,27 @@ M3d 驗收紀錄（2026-12-18）
 視覺檢查留存 [桌面作品清單](./design/m3d/1280-catalog-sheet.png)、[桌面 Dialog](./design/m3d/1280-dialog-sheet.png)、[手機作品清單](./design/m3d/360-catalog-sheet.png)、[手機 Dialog](./design/m3d/360-dialog-sheet.png)。本輪驗收以 Chrome、代表性對比組合及鍵盤操作為範圍；Safari／Firefox 實機與完整 WCAG 一致性稽核尚未涵蓋。M3 已完成，保留本機 npm tarball 供後續 M4 導入與發布準備。
 
 M3a 為本機可安裝套件及乾淨消費端驗證。M4 才導入既有 side project，依實際導入經驗決定下一批元件、npm 發布及開源方式。角色立繪的額外出現比例、上下位置與倒掛等版型仍屬待研議的設計議題。
+
+## M4／M5 實際導入與改善（2026-12-19）
+
+M4 選定 galgame.tv，以本機唯讀 preview 在既有 React／MUI 網站導入 Moe UI，透過 Header 的開關即時切換，保留原始路由、資料、欄數與排版。
+
+| 階段 | 工作 |
+| --- | --- |
+| M5a（已完成） | Card、Button、IconButton 的組合能力，ThemeProvider 嵌入模式、元件預設值及共用密度／樣式 tokens |
+| M5b | Link、Pagination、Avatar、Chip |
+| M5c | 導覽與選單類元件 |
+| M5d | 回饋元件及 characterArt 版型改善 |
+| M5e | 整體文件與實際導入驗收 |
+
+### M5a 驗收紀錄
+
+- Button、IconButton 與 Card.ActionArea 支援型別可推導的 `as`，可直接傳入 React Router Link 與其路由屬性。保留 disabled、loading 及原生 button 表單行為，卡片內的獨立收藏操作與主連結可分開設置。
+- Card 新增 elevated／outlined／flat、根節點與各內容區 padding、Cover 的 aspectRatio／fit，以及垂直／水平 ActionArea。Theme 可指定 Button、IconButton 及 Card 的預設值。
+- ThemeProvider 提供 `mode="embedded"`，與既有 UI 共存並保留宿主排版，Dialog、Select、Toast 可透過 portal z-index tokens 配合宿主的浮層。補齊控制項高度、按鈕、Card、欄位與 Badge 的尺寸及樣式 tokens。
+- [Button](./docs/button.html)、[IconButton](./docs/icon-button.html)、[Card](./docs/card.html)、[Theme](./docs/theme.html)、[型別](./docs/types.html)及 [Theme 作者指南](./docs/theme-author.html) 已更新 API、TSX／HTML 及互動範例。共 25 個靜態 HTML 頁面、73 個公開型別，元件與作者指南 74 組範例。
+- 新增 API 在六個 Theme × 1280／360px viewport 共 12 組 Chrome 驗收通過。既有文件共 888 次範例呈現、276 組互動檢查通過。套件、靜態文件及獨立 React 專案的 production build 通過，Bundler／NodeNext 型別檢查成功。
+- galgame.tv preview 改用實際的 Moe Card.ActionArea／Cover／Body、Button 與 IconButton；原有影片卡 MUI 組合及 Provider 排版覆寫已移除。1280px 時兩模式的 main／Grid／卡片寬度均為 1200／1152／273px，390／360／320px 兩模式寬度亦一致且無水平捲動。Chrome 驗證路由導覽、橫式相關影片卡、時間篩選、搜尋草稿、開關偏好及深色模式。
 
 ## 低成本 prototype 與驗收
 

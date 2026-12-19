@@ -79,7 +79,7 @@
   background-image: radial-gradient(ellipse at 48% -15%, #5f365a 0%, transparent 45%), repeating-linear-gradient(125deg, #d8bad207 0 1px, transparent 1px 14px);
 }
 
-[data-moe-owner='gothic-lolita'][data-moe-part='card'] { border: 3px double #ad8cab; }
+[data-moe-owner='gothic-lolita'][data-moe-part='card']:not([data-variant='flat']) { border: 3px double #ad8cab; }
 [data-moe-owner='gothic-lolita'][data-moe-part='card']::before,
 [data-moe-owner='gothic-lolita'][data-moe-part='card']::after {
   position: absolute;

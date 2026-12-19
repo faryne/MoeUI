@@ -1,4 +1,12 @@
 @layer moe-base {
+  .moe-theme {
+    --moe-field-padding-sm: .5rem;
+    --moe-field-padding-md: .65rem;
+    --moe-field-padding-lg: .85rem;
+    --moe-field-font-size-sm: .82rem;
+    --moe-field-font-size-md: .95rem;
+    --moe-field-font-size-lg: 1rem;
+  }
   .moe-theme [data-moe-part='field'] { position: relative; display: grid; min-width: 0; gap: .3rem; }
   .moe-theme [data-moe-part='field-label'] { font-size: .85rem; font-weight: 700; overflow-wrap: anywhere; }
   .moe-theme [data-moe-part='field-required'] { color: var(--moe-error); }
@@ -13,8 +21,8 @@
   .moe-theme [data-moe-part='field'][data-layout='inline'] > :where([data-moe-part='field-description'], [data-moe-part='field-error']) { grid-column: 2; }
 
   .moe-theme :where([data-moe-part='input'], [data-moe-part='textarea'], [data-moe-part='select-trigger']) {
-    --moe-field-height: 2.65rem;
-    --moe-field-padding: .65rem;
+    --moe-field-height: var(--moe-control-height-md);
+    --moe-field-padding: var(--moe-field-padding-md);
     position: relative;
     display: flex;
     align-items: center;
@@ -25,11 +33,11 @@
     border-radius: var(--moe-control-radius);
     background: var(--moe-input);
     color: var(--moe-ink);
-    font: .95rem/1.45 var(--moe-font-body);
+    font: var(--moe-field-font-size-md)/1.45 var(--moe-font-body);
     transition: border-color var(--moe-motion) var(--moe-ease);
   }
-  .moe-theme :where([data-moe-part='input'], [data-moe-part='textarea'], [data-moe-part='select-trigger'])[data-size='sm'] { --moe-field-height: 2.15rem; --moe-field-padding: .5rem; font-size: .82rem; }
-  .moe-theme :where([data-moe-part='input'], [data-moe-part='textarea'], [data-moe-part='select-trigger'])[data-size='lg'] { --moe-field-height: 3.15rem; --moe-field-padding: .85rem; font-size: 1rem; }
+  .moe-theme :where([data-moe-part='input'], [data-moe-part='textarea'], [data-moe-part='select-trigger'])[data-size='sm'] { --moe-field-height: var(--moe-control-height-sm); --moe-field-padding: var(--moe-field-padding-sm); font-size: var(--moe-field-font-size-sm); }
+  .moe-theme :where([data-moe-part='input'], [data-moe-part='textarea'], [data-moe-part='select-trigger'])[data-size='lg'] { --moe-field-height: var(--moe-control-height-lg); --moe-field-padding: var(--moe-field-padding-lg); font-size: var(--moe-field-font-size-lg); }
   .moe-theme :where([data-moe-part='input'], [data-moe-part='textarea'], [data-moe-part='select-trigger'])[data-invalid] { border-color: var(--moe-error); }
   .moe-theme :where([data-moe-part='input'], [data-moe-part='textarea']):focus-within,
   .moe-theme [data-moe-part='select-trigger']:focus-visible {

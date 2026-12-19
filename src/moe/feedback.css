@@ -1,5 +1,7 @@
 @layer moe-base {
   .moe-theme {
+    --moe-badge-radius: 100vw;
+    --moe-badge-font-weight: 700;
     --moe-tone-neutral: var(--moe-muted);
     --moe-tone-info: #245e91;
     --moe-tone-success: #346851;
@@ -16,8 +18,8 @@
   .moe-theme [data-moe-part='badge'] {
     position: relative; display: inline-flex; align-items: center; gap: .35rem; padding: .2rem .6rem;
     border: 1px solid color-mix(in srgb, var(--moe-feedback-color) 40%, var(--moe-soft-border));
-    border-radius: 100vw; background: color-mix(in srgb, var(--moe-feedback-color) 10%, var(--moe-surface));
-    color: var(--moe-feedback-color); font: 700 .8rem/1.4 var(--moe-font-body); max-width: 100%;
+    border-radius: var(--moe-badge-radius); background: color-mix(in srgb, var(--moe-feedback-color) 10%, var(--moe-surface));
+    color: var(--moe-feedback-color); font: var(--moe-badge-font-weight) .8rem/1.4 var(--moe-font-body); max-width: 100%;
   }
   .moe-theme [data-moe-part='badge'][data-size='sm'] { padding: .12rem .45rem; font-size: .7rem; }
   .moe-theme [data-moe-part='badge'][data-size='lg'] { padding: .3rem .75rem; font-size: .9rem; }
