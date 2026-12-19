@@ -31,7 +31,7 @@ for (const preview of document.querySelectorAll<HTMLElement>('[data-preview]')) 
     const html = formatHtml(preview.innerHTML);
     current.textContent = html;
     label.textContent = `${theme.label} 的目前 DOM`;
-    if (preview.querySelector('[data-moe-part="dialog"][data-state="open"], [data-moe-part="select-content"], [data-moe-part="toast"][data-state="open"]')) {
+    if (preview.querySelector('[data-moe-part="dialog"][data-state="open"], [data-moe-part="select-content"], [data-moe-part="toast"][data-state="open"], [data-moe-part="dropdown-menu"][data-state="open"], [data-moe-part="popover"][data-state="open"], [data-moe-part="tooltip"]')) {
       expandedCode.textContent = html;
       expanded.hidden = false;
     }

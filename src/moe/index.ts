@@ -53,3 +53,14 @@ export { Avatar } from './components/Avatar.js';
 export type { AvatarProps, AvatarOptions, AvatarShape } from './components/Avatar.js';
 export { Chip } from './components/Chip.js';
 export type { ChipProps, ChipOptions, ChipVariant } from './components/Chip.js';
+
+export { DropdownMenu } from './components/DropdownMenu.js';
+export type { DropdownMenuOptions, DropdownMenuRootProps, DropdownMenuTriggerProps, DropdownMenuContentProps, DropdownMenuLabelProps, DropdownMenuSeparatorProps, DropdownMenuGroupProps, DropdownMenuItemProps, DropdownMenuCheckboxItemProps, DropdownMenuRadioGroupProps, DropdownMenuRadioItemProps, DropdownMenuSubProps, DropdownMenuSubTriggerProps, DropdownMenuSubContentProps } from './components/DropdownMenu.js';
+export { Popover } from './components/Popover.js';
+export type { PopoverOptions, PopoverRootProps, PopoverTriggerProps, PopoverAnchorProps, PopoverCloseProps, PopoverContentProps } from './components/Popover.js';
+export { Tooltip } from './components/Tooltip.js';
+export type { TooltipOptions, TooltipProps, TooltipProviderProps, TooltipRootProps, TooltipTriggerProps, TooltipContentProps } from './components/Tooltip.js';
+export { Breadcrumbs } from './components/Breadcrumbs.js';
+export type { BreadcrumbsOptions, BreadcrumbsProps } from './components/Breadcrumbs.js';
+export { BottomNavigation } from './components/BottomNavigation.js';
+export type { BottomNavigationOptions, BottomNavigationProps, BottomNavigationItemOptions, BottomNavigationItemProps } from './components/BottomNavigation.js';

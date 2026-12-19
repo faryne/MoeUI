@@ -13,6 +13,12 @@ import type { PaginationOptions } from './components/Pagination.js';
 import type { AvatarOptions } from './components/Avatar.js';
 import type { ChipOptions } from './components/Chip.js';
 
+import type { DropdownMenuOptions } from './components/DropdownMenu.js';
+import type { PopoverOptions } from './components/Popover.js';
+import type { TooltipOptions } from './components/Tooltip.js';
+import type { BreadcrumbsOptions } from './components/Breadcrumbs.js';
+import type { BottomNavigationOptions, BottomNavigationItemOptions } from './components/BottomNavigation.js';
+
 export interface CharacterArt {
   src: string;
   alt?: string;
@@ -45,6 +51,12 @@ export interface ComponentThemeMap {
   pagination: PaginationOptions;
   avatar: AvatarOptions;
   chip: ChipOptions;
+  dropdownMenu: DropdownMenuOptions;
+  popover: PopoverOptions;
+  tooltip: TooltipOptions;
+  breadcrumbs: BreadcrumbsOptions;
+  bottomNavigation: BottomNavigationOptions;
+  bottomNavigationItem: BottomNavigationItemOptions;
   button: ButtonOptions;
   iconButton: IconButtonOptions;
   card: CardOptions;

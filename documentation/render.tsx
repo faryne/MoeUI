@@ -10,6 +10,7 @@ import formsCss from '../src/moe/forms.css?raw';
 import feedbackCss from '../src/moe/feedback.css?raw';
 import layoutCss from '../src/moe/layout.css?raw';
 import navigationCss from '../src/moe/navigation.css?raw';
+import menusCss from '../src/moe/menus.css?raw';
 import packageSource from '../package.json?raw';
 
 const sources = import.meta.glob<string>(['./examples/*.tsx', '../examples/theme-template/Demo.tsx'], { eager: true, query: '?raw', import: 'default' });
@@ -109,7 +110,7 @@ function typesPage() {
 }
 
 function tokenTable() {
-  const sources = [['基礎', baseCss], ['表單', formsCss], ['回饋', feedbackCss], ['排版', layoutCss], ['導覽與標記', navigationCss]];
+  const sources = [['基礎', baseCss], ['表單', formsCss], ['回饋', feedbackCss], ['排版', layoutCss], ['導覽與標記', navigationCss], ['選單與導覽', menusCss]];
   const rows = sources.flatMap(([group, stylesheet]) => [...stylesheet.matchAll(/^\s+(--moe-[\w-]+):\s*([^;]+);/gm)].map(match =>
     `<tr><th scope="row"><code>${escape(match[1])}</code></th><td>${escape(group)}</td><td><code>${escape(match[2])}</code></td></tr>`)).join('');
   return `<h3>CSS tokens</h3><p>下表列出基礎 CSS 目前定義的 token 與預設值。部分表單 token 會依 size 或元件狀態變更。</p><div class="table-scroll"><table><thead><tr><th>Token</th><th>類別</th><th>預設值</th></tr></thead><tbody>${rows}</tbody></table></div>`;
@@ -123,7 +124,7 @@ function componentPage(page: Page) {
   const importLine = page.slug === 'theme' ? "import { ThemeProvider, useMoeTheme, useMoePart } from 'moe-ui';" : page.slug === 'list' ? "import { List, ListItem } from 'moe-ui';" : `import { ${page.name} } from 'moe-ui';`;
   return shell(page.name, page.slug, `<div class="breadcrumb"><a href="./index.html">元件文件</a><span>/</span>${page.category}</div><div class="page-heading"><h1>${page.name}</h1><p>${page.description}</p></div><nav class="page-nav" aria-label="頁面區段"><a href="#usage">使用方式</a><a href="#examples">範例</a><a href="#props">屬性</a><a href="#related-types">相關型別</a><a href="#customization">擴充方式</a></nav>
 <section class="doc-section" id="usage"><h2>使用方式</h2><p>${page.usage}</p><pre class="import-line"><code>${highlight(importLine, 'TSX')}</code></pre>${page.slug === 'theme' ? `<p class="small-note">首次安裝與 CSS 匯入請參考 <a href="./getting-started.html">快速開始</a>。完整自訂主題流程與可下載範本見 <a href="./theme-author.html">Theme 作者指南</a>。</p><h3>範例的排列樣式</h3>${codeBox('.demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }\n.demo-stack { display: grid; gap: 12px; }', 'CSS')}` : ''}<p class="small-note">${page.slug === 'theme' ? 'ThemeProvider 可接收任意自訂 Theme。' : '範例置於 ThemeProvider 內執行。'} <a href="./theme.html">Theme 設定與範例排列樣式</a></p></section>
-<section class="doc-section" id="examples"><h2>範例</h2><p class="section-description">使用頁首選單切換主題，展開 HTML 輸出可檢視目前 DOM。${['dialog', 'select', 'toast', 'theme'].includes(page.slug) ? '開啟浮層後也可查看展開時的 HTML。' : ''}</p>${page.examples.map(renderExample).join('')}</section>
+<section class="doc-section" id="examples"><h2>範例</h2><p class="section-description">使用頁首選單切換主題，展開 HTML 輸出可檢視目前 DOM。${['dialog', 'select', 'toast', 'theme', 'dropdown-menu', 'popover', 'tooltip'].includes(page.slug) ? '開啟浮層後也可查看展開時的 HTML。' : ''}</p>${page.examples.map(renderExample).join('')}</section>
 <section class="doc-section" id="props"><h2>屬性</h2>${propsTable(page)}${page.slug === 'theme' ? tokenTable() : '<p class="small-note">原生 HTML 與 Radix 繼承的屬性以對應 TypeScript 型別為準。</p>'}</section>
 <section class="doc-section" id="related-types"><h2>相關型別</h2>${typeIndex(types)}</section>
 <section class="doc-section" id="customization"><h2>擴充方式</h2><p>${typeLinks(page.extension)}</p><h3><a class="type-link" href="${typeHref('Theme')}">Theme</a> 設定</h3>${codeBox(theme, 'TSX')}<h3>公開樣式部位</h3><div class="part-list">${page.parts.split(' ').map(part => `<code>${escape(part)}</code>`).join('')}</div><p>${page.slug === 'theme' ? '使用上述 data attributes 套用樣式。' : '使用 data-moe-part 選取部位，以 data-moe-owner 將樣式限定於指定主題。'} </p>${codeBox(css, 'CSS')}${page.slug === 'theme' ? `<h3>擴充 ComponentThemeMap</h3>${codeBox("import { useMoePart, useMoeTheme } from 'moe-ui';\nimport type { ReactNode } from 'react';\n\ndeclare module 'moe-ui' {\n  interface ComponentThemeMap {\n    gameLabel: { decoration?: ReactNode };\n  }\n}\n\nfunction GameLabel({ children }: { children: ReactNode }) {\n  const { theme } = useMoeTheme();\n  return <span {...useMoePart('game-label')}>\n    {children}{theme.components?.gameLabel?.decoration}\n  </span>;\n}", 'TSX')}` : ''}</section>

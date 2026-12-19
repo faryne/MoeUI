@@ -1,6 +1,6 @@
 import { StrictMode, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Alert, Avatar, Badge, Button, Card, Checkbox, Chip, Container, Dialog, EmptyState, Field, Grid, IconButton, Input, Link, List, ListItem, Loading, Pagination, Select, Stack, Switch, Tabs, Textarea, ThemeProvider, Toast, baseTheme, type Theme } from 'moe-ui';
+import { Alert, Avatar, Badge, BottomNavigation, Breadcrumbs, Button, Card, Checkbox, Chip, Container, Dialog, DropdownMenu, EmptyState, Field, Grid, IconButton, Input, Link, List, ListItem, Loading, Pagination, Popover, Select, Stack, Switch, Tabs, Textarea, ThemeProvider, Toast, Tooltip, baseTheme, type Theme } from 'moe-ui';
 import { gothicLolita, sliceOfLife } from 'moe-ui/themes';
 import packagedArt from 'moe-ui/assets/cafe.webp';
 import 'moe-ui/styles.css';
@@ -53,6 +53,13 @@ function App() {
                 <Card><Card.Header><strong>作品清單</strong></Card.Header><Card.Body>
                   <List divider><ListItem leading={<Avatar alt="咖啡館" src={packagedArt} size={32} characterArt={null} />} trailing={<Chip size="sm" tone="success">已收藏</Chip>}><Link href="#works">{title}</Link></ListItem><ListItem>星光書信</ListItem></List>
                   <Pagination count={3} size="sm" characterArt={{ src: packagedArt }} />
+                  <Breadcrumbs><Link href="#works">作品</Link><span aria-current="page">{title}</span></Breadcrumbs>
+                  <BottomNavigation defaultValue="works"><BottomNavigation.Item value="works" icon="▦">作品</BottomNavigation.Item><BottomNavigation.Item value="favorites" icon="♡">收藏</BottomNavigation.Item></BottomNavigation>
+                  <Stack direction="row" wrap>
+                    <DropdownMenu.Root><DropdownMenu.Trigger asChild><Button>操作</Button></DropdownMenu.Trigger><DropdownMenu.Content characterArt={{ src: packagedArt }}><DropdownMenu.Item>查看作品</DropdownMenu.Item></DropdownMenu.Content></DropdownMenu.Root>
+                    <Popover.Root><Popover.Trigger asChild><Button>面板</Button></Popover.Trigger><Popover.Content aria-label="作品面板">{title}<Popover.Close asChild><Button>關閉</Button></Popover.Close></Popover.Content></Popover.Root>
+                    <Tooltip content="作品提示"><Button>提示</Button></Tooltip>
+                  </Stack>
                 </Card.Body></Card>
                 <Grid.Item colSpan="full"><EmptyState title="尚未新增心得" description="目前主題提供的空狀態視覺。" /></Grid.Item>
               </Grid>

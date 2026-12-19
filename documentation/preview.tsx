@@ -7,10 +7,11 @@ import * as feedback from './examples/feedback';
 import * as theme from './examples/theme';
 import * as layout from './examples/layout';
 import * as navigation from './examples/navigation';
+import * as menus from './examples/menus';
 
 import { TemplatePreview, TemplateOverrides, TemplateScope } from '../examples/theme-template/Demo';
 
-export const examples: Record<string, ComponentType> = { ...basic, ...forms, ...feedback, ...theme, ...layout, ...navigation, TemplatePreview, TemplateOverrides, TemplateScope };
+export const examples: Record<string, ComponentType> = { ...basic, ...forms, ...feedback, ...theme, ...layout, ...navigation, ...menus, TemplatePreview, TemplateOverrides, TemplateScope };
 
 export const themes = siteThemes;
 
