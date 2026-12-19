@@ -1,6 +1,6 @@
 import { StrictMode, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Alert, Badge, Button, Card, Checkbox, Container, Dialog, EmptyState, Field, Grid, IconButton, Input, List, ListItem, Loading, Select, Stack, Switch, Tabs, Textarea, ThemeProvider, Toast, baseTheme, type Theme } from 'moe-ui';
+import { Alert, Avatar, Badge, Button, Card, Checkbox, Chip, Container, Dialog, EmptyState, Field, Grid, IconButton, Input, Link, List, ListItem, Loading, Pagination, Select, Stack, Switch, Tabs, Textarea, ThemeProvider, Toast, baseTheme, type Theme } from 'moe-ui';
 import { gothicLolita, sliceOfLife } from 'moe-ui/themes';
 import packagedArt from 'moe-ui/assets/cafe.webp';
 import 'moe-ui/styles.css';
@@ -51,7 +51,8 @@ function App() {
                   </Card.Actions>
                 </Card>
                 <Card><Card.Header><strong>作品清單</strong></Card.Header><Card.Body>
-                  <List divider><ListItem trailing={<Badge tone="success">已收藏</Badge>}>{title}</ListItem><ListItem>星光書信</ListItem></List>
+                  <List divider><ListItem leading={<Avatar alt="咖啡館" src={packagedArt} size={32} characterArt={null} />} trailing={<Chip size="sm" tone="success">已收藏</Chip>}><Link href="#works">{title}</Link></ListItem><ListItem>星光書信</ListItem></List>
+                  <Pagination count={3} size="sm" characterArt={{ src: packagedArt }} />
                 </Card.Body></Card>
                 <Grid.Item colSpan="full"><EmptyState title="尚未新增心得" description="目前主題提供的空狀態視覺。" /></Grid.Item>
               </Grid>

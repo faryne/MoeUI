@@ -9,6 +9,7 @@ import baseCss from '../src/moe/base.css?raw';
 import formsCss from '../src/moe/forms.css?raw';
 import feedbackCss from '../src/moe/feedback.css?raw';
 import layoutCss from '../src/moe/layout.css?raw';
+import navigationCss from '../src/moe/navigation.css?raw';
 import packageSource from '../package.json?raw';
 
 const sources = import.meta.glob<string>(['./examples/*.tsx', '../examples/theme-template/Demo.tsx'], { eager: true, query: '?raw', import: 'default' });
@@ -108,7 +109,7 @@ function typesPage() {
 }
 
 function tokenTable() {
-  const sources = [['基礎', baseCss], ['表單', formsCss], ['回饋', feedbackCss], ['排版', layoutCss]];
+  const sources = [['基礎', baseCss], ['表單', formsCss], ['回饋', feedbackCss], ['排版', layoutCss], ['導覽與標記', navigationCss]];
   const rows = sources.flatMap(([group, stylesheet]) => [...stylesheet.matchAll(/^\s+(--moe-[\w-]+):\s*([^;]+);/gm)].map(match =>
     `<tr><th scope="row"><code>${escape(match[1])}</code></th><td>${escape(group)}</td><td><code>${escape(match[2])}</code></td></tr>`)).join('');
   return `<h3>CSS tokens</h3><p>下表列出基礎 CSS 目前定義的 token 與預設值。部分表單 token 會依 size 或元件狀態變更。</p><div class="table-scroll"><table><thead><tr><th>Token</th><th>類別</th><th>預設值</th></tr></thead><tbody>${rows}</tbody></table></div>`;

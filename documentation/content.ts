@@ -26,6 +26,30 @@ const e = (exportName: string, title: string, detail: string): [string, string, 
 
 export const pages: Page[] = [
   {
+    slug: 'link', name: 'Link', category: '導覽與標記', description: '提供具原生連結語意的文字導覽，支援路由元件與角色圖像。', usage: '預設產生 HTML anchor；使用 as 傳入 React Router Link 或其他轉傳 ref、ARIA 及事件的元件。停用時阻止一般連結啟用，並從 Tab 順序移除。',
+    props: `as|ElementType|a|可組合的根節點，依 as 推導 props 與 ref。\nhref / to|string / 路由屬性|—|原生連結目標或自訂路由元件的屬性。\nunderline|LinkUnderline|Theme / always|always、hover 或 none。\nleading / trailing|ReactNode|—|前後方圖示或裝飾，輔助科技略過。\ndisabled|boolean|false|停用連結啟用。\n${characterArt}\n${decoration}\n其他屬性|ActionElementProps|—|依 as 承接原生屬性、事件、ARIA 與 ref。`,
+    examples: [e('LinkStyles','文字連結與狀態','底線、前後圖示及 disabled。'),e('LinkNavigation','連結啟用事件','使用原生 href 並處理 click。'),e('LinkCharacterArt','角色立繪','在 Theme 預設、實例替換與清空之間切換。')],
+    parts: 'link link-label link-leading link-trailing link-character-art link-decoration', theme: 'link: { underline: "hover", characterArt: { src: "./assets/cafe-character.webp" } }', extension: '透過 --moe-link-color、--moe-link-gap、--moe-link-character-art-size 調整色彩、間距及立繪大小。角色部位可獨立套用 CSS，自訂 theme 須用 data-moe-owner 限定作用範圍。', css: '[data-moe-owner="my-theme"][data-moe-part="link-character-art"] { width: 2em; }'
+  },
+  {
+    slug: 'pagination', name: 'Pagination', category: '導覽與標記', description: '提供頁碼、前後頁與省略號的分頁導覽，支援受控、非受控與 URL 連結模式。', usage: 'count 是總頁數，page 搭配 onPageChange 由呼叫端控制，或使用 defaultPage。getPageHref 可產生實際 href；同時提供 onPageChange 時，一般點擊交由呼叫端導覽，修飾鍵點擊保留連結行為。count 為 0 時不顯示。',
+    props: `count|number|必填|總頁數（非資料筆數）。\npage / defaultPage|number|— / 1|目前頁碼，自 1 起算，顯示時限制於有效範圍。\nonPageChange|(page: number) => void|—|切換至不同有效頁碼時呼叫。\ngetPageHref|(page: number) => string|—|產生每個可用頁碼的連結 URL。\ngetItemLabel|(type: PaginationItemType, page: number) => string|英文|自訂 accessible name 與語系。\nsiblingCount / boundaryCount|number|Theme / 1|目前頁左右及首尾固定頁碼數。\nshowFirstLast|boolean|Theme / false|顯示第一頁與最後一頁按鈕。\ndisabled|boolean|false|停用全部頁碼操作。\nsize|ControlSize|Theme / md|分頁尺寸。\n${characterArt}\n${decoration}\n${native('nav')}`,
+    examples: [e('PaginationControlled','受控分頁','操作頁碼、首尾、前後頁與狀態。'),e('PaginationVariants','不同分頁密度與連結','非受控、真實 href 與停用狀態。'),e('PaginationCharacterArt','分頁角色立繪','切換角色時保留當前頁碼。')],
+    parts: 'pagination pagination-list pagination-item pagination-ellipsis pagination-character-art pagination-decoration', theme: 'pagination: { size: "sm", siblingCount: 1, characterArt: { src: "./assets/curator.webp" } }', extension: '每個操作項目有 data-type，當前頁有 aria-current="page"；使用 CSS tokens 調整 --moe-pagination-item-size、--moe-pagination-gap、--moe-pagination-character-art-size。nav 的 aria-label 可自行翻譯。', css: '[data-moe-owner="my-theme"][data-moe-part="pagination-character-art"] { width: 3rem; }'
+  },
+  {
+    slug: 'avatar', name: 'Avatar', category: '導覽與標記', description: '呈現使用者、品牌、作品頭像及圖片失效時的替代內容，並支援附加角色圖像。', usage: 'src 為主要頭像來源，alt 提供替代文字，fallback 自訂無圖片或圖片讀取失敗的內容。角色圖像使用額外部位，可由 Theme 控制其位置及大小。',
+    props: `src / alt|string|— / 空字串|主要頭像來源及替代文字。\nfallback|ReactNode|alt 首字元或 ●|沒有有效圖片時的替代內容。\nimageProps|ComponentPropsWithRef<"img">|—|主要圖片的原生屬性、事件與 ref，src、alt 由 Avatar 控制。\nsize|LayoutLength|Theme / --moe-avatar-size|CSS 尺寸或數字 px。\nshape|AvatarShape|Theme / circle|circle、rounded、square。\n${characterArt}\n${decoration}\n${native('span')}`,
+    examples: [e('AvatarShapes','尺寸與形狀','顯示三種頭像外框。'),e('AvatarFallback','圖片失效與替代內容','按下按鈕模擬圖片失效，再更換回原圖。'),e('AvatarCharacterArt','角色立繪與頭像','頭像與角色圖像使用獨立部位。')],
+    parts: 'avatar avatar-media avatar-image avatar-fallback avatar-character-art avatar-decoration', theme: 'avatar: { size: 64, shape: "rounded", characterArt: { src: "./assets/cafe-character.webp" } }', extension: 'avatar-media 負責裁切主要圖片，角色圖像可獨立定位，預設在右下角。--moe-avatar-size、--moe-avatar-radius、--moe-avatar-background、--moe-avatar-character-art-size 可全域覆寫。', css: '[data-moe-owner="my-theme"][data-moe-part="avatar-character-art"] { inset-inline-end: 0; inset-block-end: 0; width: 40%; }'
+  },
+  {
+    slug: 'chip', name: 'Chip', category: '導覽與標記', description: '呈現類別標籤、可選取篩選條件及可移除項目。', usage: 'children 放置標籤內容。onClick 啟用原生 button，selected 可綁定選取狀態。onRemove 額外產生獨立的移除按鈕，removeLabel 提供可及性名稱。',
+    props: `children|ReactNode|—|標籤文字或內容。\nvariant|ChipVariant|Theme / outlined|filled 或 outlined。\ntone|FeedbackTone|Theme / neutral|語意色。\nsize|ControlSize|Theme / md|尺寸。\nselected|boolean|—|選取外觀，具有 onClick 時映射至 aria-pressed。\nonClick|MouseEventHandler<HTMLButtonElement>|—|啟用主操作按鈕。\nonRemove|MouseEventHandler<HTMLButtonElement>|—|顯示獨立移除按鈕，交由呼叫端更新資料。\nremoveLabel|string|Remove|移除操作的可及性名稱。\ndisabled|boolean|false|停用主操作與移除。\nleading|ReactNode|—|前置圖示。\n${characterArt}\n${decoration}\n${native('span')}`,
+    examples: [e('ChipVariants','標籤外觀','尺寸、語意色、選取與停用。'),e('ChipActions','選取與移除','獨立主操作、移除按鈕及狀態。'),e('ChipCharacterArt','角色篩選標籤','角色更換與清空時保留選取狀態。')],
+    parts: 'chip chip-content chip-label chip-leading chip-remove chip-character-art chip-decoration', theme: 'chip: { size: "sm", variant: "filled", characterArt: { src: "./assets/cafe-character.webp" } }', extension: 'Chip 主操作與移除 button 是兄弟元素。需要連結式標籤時，可將純展示 Chip 放入 Link，保留原生連結語意。使用 data-selected、data-variant、data-tone、data-size 或 data-disabled 自訂狀態，並以 --moe-chip-radius、--moe-chip-height-sm/md/lg、--moe-chip-character-art-size 調整尺寸。', css: '[data-moe-owner="my-theme"][data-moe-part="chip-character-art"] { width: 2em; }'
+  },
+  {
     slug: 'container', name: 'Container', category: '排版元件', description: '限制內容區域的寬度，提供水平留白與置中排版。', usage: '使用 maxWidth 指定寬度上限，fluid 可取消上限。padding 控制水平留白，支援 Theme spacing token、CSS 長度及數字 px。',
     props: `maxWidth|ContainerWidth|lg|最大寬度，sm / md / lg / xl 對應 Theme 寬度 token，none 取消上限。\nfluid|boolean|false|使用完整的可用寬度，仍保留 padding。\npadding|Spacing|md|水平留白。\nchildren|ReactNode|—|容器內容。\n${native('div')}`,
     examples: [e('ContainerCentered','限制內容寬度','限定寬度並水平置中。'),e('ContainerFluid','流動容器','切換 fluid，觀察寬度及留白。'),e('ContainerTheme','Theme 預設排版','由自訂 Theme 提供最大寬度及間距。')],

@@ -2,7 +2,7 @@
 
 2026-12-17 · 討論稿 · 依 [產品規劃草案](./MOE_UI_PRODUCT_BRIEF.md) 整理
 
-M0 已確認視覺方向，M1 已用可操作的作品清單比較兩條實作路線。2026-12-18 確認採用 React + Radix Primitives + TypeScript。M2a–M2d 已完成 theme 基礎與全部 20 個元件家族，現行公開介面見 [元件文件](./docs/index.html)。M2d 依 [M2 元件與擴充規劃](./MOE_UI_COMPONENT_PLAN.md) 完成排版與清單元件。M3 已完成套件化、文件與驗收，M4 以 galgame.tv 實際導入，M5a 已完成第一批 API 改善。
+M0 已確認視覺方向，M1 已用可操作的作品清單比較兩條實作路線。2026-12-18 確認採用 React + Radix Primitives + TypeScript。M2a–M2d 已完成 theme 基礎與全部 20 個元件家族，現行公開介面見 [元件文件](./docs/index.html)。M2d 依 [M2 元件與擴充規劃](./MOE_UI_COMPONENT_PLAN.md) 完成排版與清單元件。M3 已完成套件化、文件與驗收，M4 以 galgame.tv 實際導入，M5a 已完成第一批 API 改善，M5b 已新增 Link、Pagination、Avatar、Chip。
 
 ## 產品決策
 
@@ -129,7 +129,7 @@ M4 選定 galgame.tv，以本機唯讀 preview 在既有 React／MUI 網站導�
 | 階段 | 工作 |
 | --- | --- |
 | M5a（已完成） | Card、Button、IconButton 的組合能力，ThemeProvider 嵌入模式、元件預設值及共用密度／樣式 tokens |
-| M5b | Link、Pagination、Avatar、Chip |
+| M5b（已完成） | Link、Pagination、Avatar、Chip，四個元件共用 characterArt 插槽語意 |
 | M5c | 導覽與選單類元件 |
 | M5d | 回饋元件及 characterArt 版型改善 |
 | M5e | 整體文件與實際導入驗收 |
@@ -142,6 +142,16 @@ M4 選定 galgame.tv，以本機唯讀 preview 在既有 React／MUI 網站導�
 - [Button](./docs/button.html)、[IconButton](./docs/icon-button.html)、[Card](./docs/card.html)、[Theme](./docs/theme.html)、[型別](./docs/types.html)及 [Theme 作者指南](./docs/theme-author.html) 已更新 API、TSX／HTML 及互動範例。共 25 個靜態 HTML 頁面、73 個公開型別，元件與作者指南 74 組範例。
 - 新增 API 在六個 Theme × 1280／360px viewport 共 12 組 Chrome 驗收通過。既有文件共 888 次範例呈現、276 組互動檢查通過。套件、靜態文件及獨立 React 專案的 production build 通過，Bundler／NodeNext 型別檢查成功。
 - galgame.tv preview 改用實際的 Moe Card.ActionArea／Cover／Body、Button 與 IconButton；原有影片卡 MUI 組合及 Provider 排版覆寫已移除。1280px 時兩模式的 main／Grid／卡片寬度均為 1200／1152／273px，390／360／320px 兩模式寬度亦一致且無水平捲動。Chrome 驗證路由導覽、橫式相關影片卡、時間篩選、搜尋草稿、開關偏好及深色模式。
+
+### M5b 驗收紀錄
+
+- [Link](./docs/link.html) 提供型別可推導的 as、底線樣式、停用與圖示插槽，可直接使用 React Router Link。
+- [Pagination](./docs/pagination.html) 支援受控與非受控頁碼、邊界／鄰近頁數、省略號、首尾操作、停用、可翻譯 accessible name，以及 getPageHref 真實連結。與 onPageChange 組合可維持 SPA 操作及修飾鍵開啟連結。
+- [Avatar](./docs/avatar.html) 支援 CSS 尺寸、三種形狀、圖片失效替代內容，角色圖與主頭像裁切各有獨立公開部位。[Chip](./docs/chip.html) 支援語意色、選取、停用及移除；主操作與移除鍵使用獨立原生 button。
+- 四個元件提供一致的 CharacterArt / null 及 decoration，皆可從 typed Theme 預設值取得、由實例替換或明確清空。公開 *-character-art parts 與 --moe-*-character-art-size tokens 允許自訂 CSS。後續其他視覺元件也採用同一 characterArt 選用能力，進階位置、尺寸與跨界版型留待 M5d 統一設計。
+- 靜態 docs 新增四頁、12 組互動範例，現共 29 頁、85 個公開型別。六個 Theme × 1280／360px 共 12 組新 API 操作驗收通過，包含角色替換與清空後保留分頁／Chip 狀態、Avatar 失效及復原、鍵盤導覽與移除操作。套件、docs、獨立 React 專案 build 與 Bundler／NodeNext 型別檢查通過。
+- galgame.tv preview 採用 Link（首頁及麵包屑）、Avatar（品牌頭像）、Chip（時間篩選及影片標籤）、Pagination（實際 URL 頁碼）。既有三姐素材分別用於首頁品牌連結、選取的時間篩選、頁碼列與品牌詳情頭像。唯讀 preview 首頁每頁顯示 8 筆，讓既有 11 筆 fixture 可實際操作兩頁；兩種外觀使用相同分頁資料。
+- Chrome 在 1280／390／360／320px 驗證兩模式 main／Grid／卡片寬度及 Header 高度一致，無水平溢位；頁碼 URL、鍵盤啟用、篩選重設、搜尋草稿、品牌及麵包屑導覽、深色模式及重整後的開關偏好均通過。
 
 ## 低成本 prototype 與驗收
 

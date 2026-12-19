@@ -8,6 +8,11 @@ import type { ButtonOptions } from './components/Button.js';
 import type { IconButtonOptions } from './components/IconButton.js';
 import type { CardOptions } from './components/Card.js';
 
+import type { LinkOptions } from './components/Link.js';
+import type { PaginationOptions } from './components/Pagination.js';
+import type { AvatarOptions } from './components/Avatar.js';
+import type { ChipOptions } from './components/Chip.js';
+
 export interface CharacterArt {
   src: string;
   alt?: string;
@@ -36,6 +41,10 @@ export interface ComponentThemeMap {
   gridItem: GridItemOptions;
   list: ListOptions;
   listItem: { decoration?: ReactNode };
+  link: LinkOptions;
+  pagination: PaginationOptions;
+  avatar: AvatarOptions;
+  chip: ChipOptions;
   button: ButtonOptions;
   iconButton: IconButtonOptions;
   card: CardOptions;

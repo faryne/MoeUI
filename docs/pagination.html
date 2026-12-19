@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Pagination · Moe UI</title><link rel="stylesheet" href="./assets/demos.css"><script defer src="./assets/demos.js"></script></head>
+<body><header class="topbar"><a class="brand" href="./index.html" data-site-link><span class="brand-mark">✦</span><span>Moe UI</span></a><nav class="site-nav" aria-label="網站導覽"><a data-site-link href="../index.html">作品清單</a><a data-site-link href="./index.html" aria-current="page">元件文件</a><a data-site-link href="./getting-started.html">快速開始</a></nav><div class="theme-chooser"><label for="preview-theme">範例主題</label><select id="preview-theme"><option value="slice-of-life">Slice of life</option><option value="gothic-lolita">Gothic lolita</option><option value="observatory">Observatory</option><option value="observatory-stage">Observatory · Stage</option><option value="starlight-template">Starlight · 作者範本</option><option value="base">Base</option></select></div></header>
+<div class="doc-layout"><aside class="sidebar"><nav aria-label="元件導覽"><a class="overview" href="./index.html">總覽</a><div class="nav-group"><p>開始使用</p><a href="./getting-started.html">快速開始</a><a href="./theme-author.html">Theme 作者指南</a><a href="./theme.html">Theme</a></div><div class="nav-group"><p>型別說明</p><a href="./types.html">共用型別</a><a href="./types.html#component-types">元件 Props</a></div><div class="nav-group"><p>導覽與標記</p><a href="./link.html">Link</a><a href="./pagination.html" aria-current="page">Pagination</a><a href="./avatar.html">Avatar</a><a href="./chip.html">Chip</a></div><div class="nav-group"><p>排版元件</p><a href="./container.html">Container</a><a href="./stack.html">Stack</a><a href="./grid.html">Grid</a><a href="./list.html">List</a></div><div class="nav-group"><p>基礎元件</p><a href="./button.html">Button</a><a href="./icon-button.html">IconButton</a><a href="./card.html">Card</a><a href="./tabs.html">Tabs</a><a href="./dialog.html">Dialog</a></div><div class="nav-group"><p>表單元件</p><a href="./field.html">Field</a><a href="./input.html">Input</a><a href="./textarea.html">Textarea</a><a href="./select.html">Select</a><a href="./checkbox.html">Checkbox</a><a href="./switch.html">Switch</a></div><div class="nav-group"><p>回饋元件</p><a href="./badge.html">Badge</a><a href="./alert.html">Alert</a><a href="./loading.html">Loading</a><a href="./empty-state.html">EmptyState</a><a href="./toast.html">Toast</a></div></nav></aside><main class="doc-main"><div class="breadcrumb"><a href="./index.html">元件文件</a><span>/</span>導覽與標記</div><div class="page-heading"><h1>Pagination</h1><p>提供頁碼、前後頁與省略號的分頁導覽，支援受控、非受控與 URL 連結模式。</p></div><nav class="page-nav" aria-label="頁面區段"><a href="#usage">使用方式</a><a href="#examples">範例</a><a href="#props">屬性</a><a href="#related-types">相關型別</a><a href="#customization">擴充方式</a></nav>
+<section class="doc-section" id="usage"><h2>使用方式</h2><p>count 是總頁數，page 搭配 onPageChange 由呼叫端控制，或使用 defaultPage。getPageHref 可產生實際 href；同時提供 onPageChange 時，一般點擊交由呼叫端導覽，修飾鍵點擊保留連結行為。count 為 0 時不顯示。</p><pre class="import-line"><code><span class="syntax-keyword">import</span> { <span class="syntax-component">Pagination</span> } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;moe-ui&#39;</span>;</code></pre><p class="small-note">範例置於 ThemeProvider 內執行。 <a href="./theme.html">Theme 設定與範例排列樣式</a></p></section>
+<section class="doc-section" id="examples"><h2>範例</h2><p class="section-description">使用頁首選單切換主題，展開 HTML 輸出可檢視目前 DOM。</p><section class="example" id="PaginationControlled"><h3>受控分頁</h3><p>操作頁碼、首尾、前後頁與狀態。</p><div class="example-frame"><div class="preview" data-preview="PaginationControlled"><div class="moe-theme doc-preview-theme" data-moe-theme="slice-of-life" data-moe-mode="surface"><div class="demo-stack"><nav aria-label="Pagination" data-moe-part="pagination" data-moe-owner="slice-of-life" data-size="md" data-has-character-art="false"><ul data-moe-part="pagination-list" data-moe-owner="slice-of-life"><li><button data-moe-part="pagination-item" data-moe-owner="slice-of-life" data-type="first" aria-label="第一頁" type="button" disabled="">«</button></li><li><button data-moe-part="pagination-item" data-moe-owner="slice-of-life" data-type="previous" aria-label="上一頁" type="button" disabled="">‹</button></li><li><button data-moe-part="pagination-item" data-moe-owner="slice-of-life" data-type="page" aria-label="第 1 頁" aria-current="page" type="button">1</button></li><li><button data-moe-part="pagination-item" data-moe-owner="slice-of-life" data-type="page" aria-label="第 2 頁" type="button">2</button></li><li data-moe-part="pagination-ellipsis" data-moe-owner="slice-of-life" aria-hidden="true">…</li><li><button data-moe-part="pagination-item" data-moe-owner="slice-of-life" data-type="page" aria-label="第 25 頁" type="button">25</button></li><li><button data-moe-part="pagination-item" data-moe-owner="slice-of-life" data-type="next" aria-label="下一頁" type="button">›</button></li><li><button data-moe-part="pagination-item" data-moe-owner="slice-of-life" data-type="last" aria-label="最後一頁" type="button">»</button></li></ul></nav><p role="status">目前第 1 頁</p></div></div></div><div class="code-box"><div class="code-toolbar"><span>TSX</span><button type="button" data-copy>複製</button></div><pre><code><span class="syntax-keyword">import</span> { useState } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;react&#39;</span>;
+<span class="syntax-keyword">import</span> { <span class="syntax-component">Pagination</span> } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;moe-ui&#39;</span>;
+
+<span class="syntax-keyword">export</span> <span class="syntax-keyword">function</span> <span class="syntax-component">PaginationControlled</span>() {
+  <span class="syntax-keyword">const</span> [page, setPage] = useState(<span class="syntax-number">1</span>);
+  <span class="syntax-keyword">return</span> &lt;div className=<span class="syntax-string">&quot;demo-stack&quot;</span>&gt;
+    &lt;<span class="syntax-component">Pagination</span> count={<span class="syntax-number">25</span>} page={page} onPageChange={setPage} showFirstLast
+      getItemLabel={(<span class="syntax-keyword">type</span>, target) =&gt; <span class="syntax-keyword">type</span> === <span class="syntax-string">&#39;page&#39;</span> ? `第 ${target} 頁<span class="syntax-string">` : ({ first: &#39;第一頁&#39;, previous: &#39;上一頁&#39;, next: &#39;下一頁&#39;, last: &#39;最後一頁&#39; })[type]} /&gt;
+    &lt;p role=&quot;status&quot;&gt;目前第 {page} 頁&lt;/p&gt;
+  &lt;/div&gt;;
+}</span></code></pre></div><details class="html-details"><summary>HTML 輸出 <span data-html-label>預設主題的初始 DOM</span></summary><div class="code-box"><div class="code-toolbar"><span>HTML</span><button type="button" data-copy>複製</button></div><pre><code>&lt;div class=&quot;moe-theme doc-preview-theme&quot; data-moe-theme=&quot;slice-of-life&quot; data-moe-mode=&quot;surface&quot;&gt;
+  &lt;div class=&quot;demo-stack&quot;&gt;
+    &lt;nav aria-label=&quot;Pagination&quot; data-moe-part=&quot;pagination&quot; data-moe-owner=&quot;slice-of-life&quot; data-size=&quot;md&quot; data-has-character-art=&quot;false&quot;&gt;
+      &lt;ul data-moe-part=&quot;pagination-list&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+        &lt;li&gt;
+          &lt;button data-moe-part=&quot;pagination-item&quot; data-moe-owner=&quot;slice-of-life&quot; data-type=&quot;first&quot; aria-label=&quot;第一頁&quot; type=&quot;button&quot; disabled=&quot;&quot;&gt;
+            «
+          &lt;/button&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+          &lt;button data-moe-part=&quot;pagination-item&quot; data-moe-owner=&quot;slice-of-life&quot; data-type=&quot;previous&quot; aria-label=&quot;上一頁&quot; type=&quot;button&quot; disabled=&quot;&quot;&gt;
+            ‹
+          &lt;/button&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+          &lt;button data-moe-part=&quot;pagination-item&quot; data-moe-owner=&quot;slice-of-life&quot; data-type=&quot;page&quot; aria-label=&quot;第 1 頁&quot; aria-current=&quot;page&quot; type=&quot;button&quot;&gt;
+            1
+          &lt;/button&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+          &lt;button data-moe-part=&quot;pagination-item&quot; data-moe-owner=&quot;slice-of-life&quot; data-type=&quot;page&quot; aria-label=&quot;第 2 頁&quot; type=&quot;button&quot;&gt;
+            2
+          &lt;/button&gt;
+        &lt;/li&gt;
+        &lt;li data-moe-part=&quot;pagination-ellipsis&quot; data-moe-owner=&quot;slice-of-life&quot; aria-hidden=&quot;true&quot;&gt;
+          …
+        &lt;/li&gt;
+        &lt;li&gt;
+          &lt;button data-moe-part=&quot;pagination-item&quot; data-moe-owner=&quot;slice-of-life&quot; data-type=&quot;page&quot; aria-label=&quot;第 25 頁&quot; type=&quot;button&quot;&gt;
+            25
+          &lt;/button&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+          &lt;button data-moe-part=&quot;pagination-item&quot; data-moe-owner=&quot;slice-of-life&quot; data-type=&quot;next&quot; aria-label=&quot;下一頁&quot; type=&quot;button&quot;&gt;
+            ›
+          &lt;/button&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+          &lt;button data-moe-part=&quot;pagination-item&quot; data-moe-owner=&quot;slice-of-life&quot; data-type=&quot;last&quot; aria-label=&quot;最後一頁&quot; type=&quot;button&quot;&gt;
+            »
+          &lt;/button&gt;
+        &lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/nav&gt;
+    &lt;p role=&quot;status&quot;&gt;
+      目前第 1 頁
+    &lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div></details><details class="html-details expanded-html" hidden><summary>展開的浮層 HTML <span>最近一次開啟時的 DOM</span></summary><div class="code-box"><div class="code-toolbar"><span>HTML</span><button type="button" data-copy>複製</button></div><pre><code></code></pre></div></details></div></section><section class="example" id="PaginationVariants"><h3>不同分頁密度與連結</h3><p>非受控、真實 href 與停用狀態。</p><div class="example-frame"><div class="preview" data-preview="PaginationVariants"><div class="moe-theme doc-preview-theme" data-moe-theme="slice-of-life" data-moe-mode="surface"><div class="demo-stack"><nav aria-label="五頁清單" data-moe-part="pagination" data-moe-owner="slice-of-life" data-size="sm" data-has-character-art="false"><ul data-moe-part="pagination-list" data-moe-owner="slice-of-life"><li><button data-moe-part="pagination-item" data-moe-owner="slice-of-life" data-type="previous" aria-label="Previous page" type="button">‹</button></li><li><button data-moe-part="pagination-item" data-moe-owner="slice-of-life" data-type="page" aria-label="Page 1" type="button">1</button></li><li><button data-moe-part="pagination-item" data-moe-owner="slice-of-life" data-type="page" aria-label="Page 2" aria-current="page" type="button">2</button></li><li><button data-moe-part="pagination-item" data-moe-owner="slice-of-life" data-type="page" aria-label="Page 3" type="button">3</button></li><li><button data-moe-part="pagination-item" data-moe-owner="slice-of-life" data-type="page" aria-label="Page 4" type="button">4</button></li><li><button data-moe-part="pagination-item" data-moe-owner="slice-of-life" data-type="page" aria-label="Page 5" type="button">5</button></li><li><button data-moe-part="pagination-item" data-moe-owner="slice-of-life" data-type="next" aria-label="Next page" type="button">›</button></li></ul></nav><nav aria-label="連結分頁" data-moe-part="pagination" data-moe-owner="slice-of-life" data-size="lg" data-has-character-art="false"><ul data-moe-part="pagination-list" data-moe-owner="slice-of-life"><li><a data-moe-part="pagination-item" data-moe-owner="slice-of-life" data-type="previous" aria-label="Previous page" href="?page=3#PaginationVariants">‹</a></li><li><a data-moe-part="pagination-item" data-moe-owner="slice-of-life" data-type="page" aria-label="Page 1" href="?page=1#PaginationVariants">1</a></li><li data-moe-part="pagination-ellipsis" data-moe-owner="slice-of-life" aria-hidden="true">…</li><li><a data-moe-part="pagination-item" data-moe-owner="slice-of-life" data-type="page" aria-label="Page 4" aria-current="page" href="?page=4#PaginationVariants">4</a></li><li data-moe-part="pagination-ellipsis" data-moe-owner="slice-of-life" aria-hidden="true">…</li><li><a data-moe-part="pagination-item" data-moe-owner="slice-of-life" data-type="page" aria-label="Page 100" href="?page=100#PaginationVariants">100</a></li><li><a data-moe-part="pagination-item" data-moe-owner="slice-of-life" data-type="next" aria-label="Next page" href="?page=5#PaginationVariants">›</a></li></ul></nav><p role="status">連結分頁第 4 頁</p><nav aria-label="停用分頁" data-moe-part="pagination" data-moe-owner="slice-of-life" data-size="md" data-has-character-art="false"><ul data-moe-part="pagination-list" data-moe-owner="slice-of-life"><li><button data-moe-part="pagination-item" data-moe-owner="slice-of-life" data-type="previous" aria-label="Previous page" type="button" disabled="">‹</button></li><li><button data-moe-part="pagination-item" data-moe-owner="slice-of-life" data-type="page" aria-label="Page 1" aria-current="page" type="button" disabled="">1</button></li><li><button data-moe-part="pagination-item" data-moe-owner="slice-of-life" data-type="page" aria-label="Page 2" type="button" disabled="">2</button></li><li><button data-moe-part="pagination-item" data-moe-owner="slice-of-life" data-type="page" aria-label="Page 3" type="button" disabled="">3</button></li><li><button data-moe-part="pagination-item" data-moe-owner="slice-of-life" data-type="next" aria-label="Next page" type="button" disabled="">›</button></li></ul></nav></div></div></div><div class="code-box"><div class="code-toolbar"><span>TSX</span><button type="button" data-copy>複製</button></div><pre><code><span class="syntax-keyword">import</span> { useState } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;react&#39;</span>;
+<span class="syntax-keyword">import</span> { <span class="syntax-component">Pagination</span> } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;moe-ui&#39;</span>;
+
+<span class="syntax-keyword">export</span> <span class="syntax-keyword">function</span> <span class="syntax-component">PaginationVariants</span>() {
+  <span class="syntax-keyword">const</span> [page, setPage] = useState(<span class="syntax-number">4</span>);
+  <span class="syntax-keyword">return</span> &lt;div className=<span class="syntax-string">&quot;demo-stack&quot;</span>&gt;
+    &lt;<span class="syntax-component">Pagination</span> count={<span class="syntax-number">5</span>} defaultPage={<span class="syntax-number">2</span>} size=<span class="syntax-string">&quot;sm&quot;</span> aria-label=<span class="syntax-string">&quot;五頁清單&quot;</span> /&gt;
+    &lt;<span class="syntax-component">Pagination</span> count={<span class="syntax-number">100</span>} page={page} onPageChange={setPage} size=<span class="syntax-string">&quot;lg&quot;</span>
+      boundaryCount={<span class="syntax-number">1</span>} siblingCount={<span class="syntax-number">0</span>} getPageHref={target =&gt; `?page=${target}#PaginationVariants<span class="syntax-string">`} aria-label=&quot;連結分頁&quot; /&gt;
+    &lt;p role=&quot;status&quot;&gt;連結分頁第 {page} 頁&lt;/p&gt;
+    &lt;Pagination count={3} disabled aria-label=&quot;停用分頁&quot; /&gt;
+  &lt;/div&gt;;
+}</span></code></pre></div><details class="html-details"><summary>HTML 輸出 <span data-html-label>預設主題的初始 DOM</span></summary><div class="code-box"><div class="code-toolbar"><span>HTML</span><button type="button" data-copy>複製</button></div><pre><code>&lt;div class=&quot;moe-theme doc-preview-theme&quot; data-moe-theme=&quot;slice-of-life&quot; data-moe-mode=&quot;surface&quot;&gt;
+  &lt;div class=&quot;demo-stack&quot;&gt;
+    &lt;nav aria-label=&quot;五頁清單&quot; data-moe-part=&quot;pagination&quot; data-moe-owner=&quot;slice-of-life&quot; data-size=&quot;sm&quot; data-has-character-art=&quot;false&quot;&gt;
+      &lt;ul data-moe-part=&quot;pagination-list&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+        &lt;li&gt;
+          &lt;button data-moe-part=&quot;pagination-item&quot; data-moe-owner=&quot;slice-of-life&quot; data-type=&quot;previous&quot; aria-label=&quot;Previous page&quot; type=&quot;button&quot;&gt;
+            ‹
+          &lt;/button&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+          &lt;button data-moe-part=&quot;pagination-item&quot; data-moe-owner=&quot;slice-of-life&quot; data-type=&quot;page&quot; aria-label=&quot;Page 1&quot; type=&quot;button&quot;&gt;
+            1
+          &lt;/button&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+          &lt;button data-moe-part=&quot;pagination-item&quot; data-moe-owner=&quot;slice-of-life&quot; data-type=&quot;page&quot; aria-label=&quot;Page 2&quot; aria-current=&quot;page&quot; type=&quot;button&quot;&gt;
+            2
+          &lt;/button&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+          &lt;button data-moe-part=&quot;pagination-item&quot; data-moe-owner=&quot;slice-of-life&quot; data-type=&quot;page&quot; aria-label=&quot;Page 3&quot; type=&quot;button&quot;&gt;
+            3
+          &lt;/button&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+          &lt;button data-moe-part=&quot;pagination-item&quot; data-moe-owner=&quot;slice-of-life&quot; data-type=&quot;page&quot; aria-label=&quot;Page 4&quot; type=&quot;button&quot;&gt;
+            4
+          &lt;/button&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+          &lt;button data-moe-part=&quot;pagination-item&quot; data-moe-owner=&quot;slice-of-life&quot; data-type=&quot;page&quot; aria-label=&quot;Page 5&quot; type=&quot;button&quot;&gt;
+            5
+          &lt;/button&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+          &lt;button data-moe-part=&quot;pagination-item&quot; data-moe-owner=&quot;slice-of-life&quot; data-type=&quot;next&quot; aria-label=&quot;Next page&quot; type=&quot;button&quot;&gt;
+            ›
+          &lt;/button&gt;
+        &lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/nav&gt;
+    &lt;nav aria-label=&quot;連結分頁&quot; data-moe-part=&quot;pagination&quot; data-moe-owner=&quot;slice-of-life&quot; data-size=&quot;lg&quot; data-has-character-art=&quot;false&quot;&gt;
+      &lt;ul data-moe-part=&quot;pagination-list&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+        &lt;li&gt;
+          &lt;a data-moe-part=&quot;pagination-item&quot; data-moe-owner=&quot;slice-of-life&quot; data-type=&quot;previous&quot; aria-label=&quot;Previous page&quot; href=&quot;?page=3#PaginationVariants&quot;&gt;
+            ‹
+          &lt;/a&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+          &lt;a data-moe-part=&quot;pagination-item&quot; data-moe-owner=&quot;slice-of-life&quot; data-type=&quot;page&quot; aria-label=&quot;Page 1&quot; href=&quot;?page=1#PaginationVariants&quot;&gt;
+            1
+          &lt;/a&gt;
+        &lt;/li&gt;
+        &lt;li data-moe-part=&quot;pagination-ellipsis&quot; data-moe-owner=&quot;slice-of-life&quot; aria-hidden=&quot;true&quot;&gt;
+          …
+        &lt;/li&gt;
+        &lt;li&gt;
+          &lt;a data-moe-part=&quot;pagination-item&quot; data-moe-owner=&quot;slice-of-life&quot; data-type=&quot;page&quot; aria-label=&quot;Page 4&quot; aria-current=&quot;page&quot; href=&quot;?page=4#PaginationVariants&quot;&gt;
+            4
+          &lt;/a&gt;
+        &lt;/li&gt;
+        &lt;li data-moe-part=&quot;pagination-ellipsis&quot; data-moe-owner=&quot;slice-of-life&quot; aria-hidden=&quot;true&quot;&gt;
+          …
+        &lt;/li&gt;
+        &lt;li&gt;
+          &lt;a data-moe-part=&quot;pagination-item&quot; data-moe-owner=&quot;slice-of-life&quot; data-type=&quot;page&quot; aria-label=&quot;Page 100&quot; href=&quot;?page=100#PaginationVariants&quot;&gt;
+            100
+          &lt;/a&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+          &lt;a data-moe-part=&quot;pagination-item&quot; data-moe-owner=&quot;slice-of-life&quot; data-type=&quot;next&quot; aria-label=&quot;Next page&quot; href=&quot;?page=5#PaginationVariants&quot;&gt;
+            ›
+          &lt;/a&gt;
+        &lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/nav&gt;
+    &lt;p role=&quot;status&quot;&gt;
+      連結分頁第 4 頁
+    &lt;/p&gt;
+    &lt;nav aria-label=&quot;停用分頁&quot; data-moe-part=&quot;pagination&quot; data-moe-owner=&quot;slice-of-life&quot; data-size=&quot;md&quot; data-has-character-art=&quot;false&quot;&gt;
+      &lt;ul data-moe-part=&quot;pagination-list&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+        &lt;li&gt;
+          &lt;button data-moe-part=&quot;pagination-item&quot; data-moe-owner=&quot;slice-of-life&quot; data-type=&quot;previous&quot; aria-label=&quot;Previous page&quot; type=&quot;button&quot; disabled=&quot;&quot;&gt;
+            ‹
+          &lt;/button&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+          &lt;button data-moe-part=&quot;pagination-item&quot; data-moe-owner=&quot;slice-of-life&quot; data-type=&quot;page&quot; aria-label=&quot;Page 1&quot; aria-current=&quot;page&quot; type=&quot;button&quot; disabled=&quot;&quot;&gt;
+            1
+          &lt;/button&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+          &lt;button data-moe-part=&quot;pagination-item&quot; data-moe-owner=&quot;slice-of-life&quot; data-type=&quot;page&quot; aria-label=&quot;Page 2&quot; type=&quot;button&quot; disabled=&quot;&quot;&gt;
+            2
+          &lt;/button&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+          &lt;button data-moe-part=&quot;pagination-item&quot; data-moe-owner=&quot;slice-of-life&quot; data-type=&quot;page&quot; aria-label=&quot;Page 3&quot; type=&quot;button&quot; disabled=&quot;&quot;&gt;
+            3
+          &lt;/button&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+          &lt;button data-moe-part=&quot;pagination-item&quot; data-moe-owner=&quot;slice-of-life&quot; data-type=&quot;next&quot; aria-label=&quot;Next page&quot; type=&quot;button&quot; disabled=&quot;&quot;&gt;
+            ›
+          &lt;/button&gt;
+        &lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/nav&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div></details><details class="html-details expanded-html" hidden><summary>展開的浮層 HTML <span>最近一次開啟時的 DOM</span></summary><div class="code-box"><div class="code-toolbar"><span>HTML</span><button type="button" data-copy>複製</button></div><pre><code></code></pre></div></details></div></section><section class="example" id="PaginationCharacterArt"><h3>分頁角色立繪</h3><p>切換角色時保留當前頁碼。</p><div class="example-frame"><div class="preview" data-preview="PaginationCharacterArt"><link rel="preload" as="image" href="./assets/curator.webp"/><div class="moe-theme doc-preview-theme" data-moe-theme="slice-of-life" data-moe-mode="surface"><div class="moe-theme" data-moe-theme="slice-of-life" data-moe-mode="surface"><div class="demo-stack"><div class="demo-row"><button data-moe-part="button" data-moe-owner="slice-of-life" data-variant="secondary" data-size="sm" type="button"><span data-moe-part="button-content" data-moe-owner="slice-of-life">主題預設</span></button><button data-moe-part="button" data-moe-owner="slice-of-life" data-variant="secondary" data-size="sm" type="button"><span data-moe-part="button-content" data-moe-owner="slice-of-life">替換角色</span></button><button data-moe-part="button" data-moe-owner="slice-of-life" data-variant="secondary" data-size="sm" type="button"><span data-moe-part="button-content" data-moe-owner="slice-of-life">清空角色</span></button></div><nav aria-label="Pagination" data-moe-part="pagination" data-moe-owner="slice-of-life" data-size="sm" data-has-character-art="true"><span data-moe-part="pagination-character-art" data-moe-owner="slice-of-life"><img src="./assets/curator.webp" alt=""/></span><ul data-moe-part="pagination-list" data-moe-owner="slice-of-life"><li><button data-moe-part="pagination-item" data-moe-owner="slice-of-life" data-type="previous" aria-label="Previous page" type="button">‹</button></li><li><button data-moe-part="pagination-item" data-moe-owner="slice-of-life" data-type="page" aria-label="Page 1" type="button">1</button></li><li><button data-moe-part="pagination-item" data-moe-owner="slice-of-life" data-type="page" aria-label="Page 2" aria-current="page" type="button">2</button></li><li><button data-moe-part="pagination-item" data-moe-owner="slice-of-life" data-type="page" aria-label="Page 3" type="button">3</button></li><li data-moe-part="pagination-ellipsis" data-moe-owner="slice-of-life" aria-hidden="true">…</li><li><button data-moe-part="pagination-item" data-moe-owner="slice-of-life" data-type="page" aria-label="Page 8" type="button">8</button></li><li><button data-moe-part="pagination-item" data-moe-owner="slice-of-life" data-type="next" aria-label="Next page" type="button">›</button></li></ul></nav></div></div></div></div><div class="code-box"><div class="code-toolbar"><span>TSX</span><button type="button" data-copy>複製</button></div><pre><code><span class="syntax-keyword">import</span> { useState } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;react&#39;</span>;
+<span class="syntax-keyword">import</span> { <span class="syntax-component">Button</span>, <span class="syntax-component">Pagination</span>, <span class="syntax-component">ThemeProvider</span>, useMoeTheme, <span class="syntax-keyword">type</span> <span class="syntax-component">Theme</span> } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;moe-ui&#39;</span>;
+
+<span class="syntax-keyword">export</span> <span class="syntax-keyword">function</span> <span class="syntax-component">PaginationCharacterArt</span>() {
+  <span class="syntax-keyword">const</span> { theme } = useMoeTheme();
+  <span class="syntax-keyword">const</span> [mode, setMode] = useState&lt;<span class="syntax-string">&#39;default&#39;</span> | <span class="syntax-string">&#39;replace&#39;</span> | <span class="syntax-string">&#39;none&#39;</span>&gt;(<span class="syntax-string">&#39;default&#39;</span>);
+  <span class="syntax-keyword">const</span> custom: <span class="syntax-component">Theme</span> = { ...theme, components: { ...theme.components, pagination: { size: <span class="syntax-string">&#39;sm&#39;</span>, characterArt: { src: <span class="syntax-string">&#39;./assets/curator.webp&#39;</span> } } } };
+  <span class="syntax-keyword">return</span> &lt;<span class="syntax-component">ThemeProvider</span> theme={custom}&gt;
+    &lt;div className=<span class="syntax-string">&quot;demo-stack&quot;</span>&gt;
+      &lt;div className=<span class="syntax-string">&quot;demo-row&quot;</span>&gt;
+        &lt;<span class="syntax-component">Button</span> size=<span class="syntax-string">&quot;sm&quot;</span> onClick={() =&gt; setMode(<span class="syntax-string">&#39;default&#39;</span>)}&gt;主題預設&lt;/<span class="syntax-component">Button</span>&gt;
+        &lt;<span class="syntax-component">Button</span> size=<span class="syntax-string">&quot;sm&quot;</span> onClick={() =&gt; setMode(<span class="syntax-string">&#39;replace&#39;</span>)}&gt;替換角色&lt;/<span class="syntax-component">Button</span>&gt;
+        &lt;<span class="syntax-component">Button</span> size=<span class="syntax-string">&quot;sm&quot;</span> onClick={() =&gt; setMode(<span class="syntax-string">&#39;none&#39;</span>)}&gt;清空角色&lt;/<span class="syntax-component">Button</span>&gt;
+      &lt;/div&gt;
+      &lt;<span class="syntax-component">Pagination</span> count={<span class="syntax-number">8</span>} defaultPage={<span class="syntax-number">2</span>} characterArt={mode === <span class="syntax-string">&#39;none&#39;</span> ? <span class="syntax-keyword">null</span> : mode === <span class="syntax-string">&#39;replace&#39;</span> ? { src: <span class="syntax-string">&#39;./assets/librarian.webp&#39;</span> } : <span class="syntax-keyword">undefined</span>} /&gt;
+    &lt;/div&gt;
+  &lt;/<span class="syntax-component">ThemeProvider</span>&gt;;
+}</code></pre></div><details class="html-details"><summary>HTML 輸出 <span data-html-label>預設主題的初始 DOM</span></summary><div class="code-box"><div class="code-toolbar"><span>HTML</span><button type="button" data-copy>複製</button></div><pre><code>&lt;link rel=&quot;preload&quot; as=&quot;image&quot; href=&quot;./assets/curator.webp&quot;/&gt;
+&lt;div class=&quot;moe-theme doc-preview-theme&quot; data-moe-theme=&quot;slice-of-life&quot; data-moe-mode=&quot;surface&quot;&gt;
+  &lt;div class=&quot;moe-theme&quot; data-moe-theme=&quot;slice-of-life&quot; data-moe-mode=&quot;surface&quot;&gt;
+    &lt;div class=&quot;demo-stack&quot;&gt;
+      &lt;div class=&quot;demo-row&quot;&gt;
+        &lt;button data-moe-part=&quot;button&quot; data-moe-owner=&quot;slice-of-life&quot; data-variant=&quot;secondary&quot; data-size=&quot;sm&quot; type=&quot;button&quot;&gt;
+          &lt;span data-moe-part=&quot;button-content&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+            主題預設
+          &lt;/span&gt;
+        &lt;/button&gt;
+        &lt;button data-moe-part=&quot;button&quot; data-moe-owner=&quot;slice-of-life&quot; data-variant=&quot;secondary&quot; data-size=&quot;sm&quot; type=&quot;button&quot;&gt;
+          &lt;span data-moe-part=&quot;button-content&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+            替換角色
+          &lt;/span&gt;
+        &lt;/button&gt;
+        &lt;button data-moe-part=&quot;button&quot; data-moe-owner=&quot;slice-of-life&quot; data-variant=&quot;secondary&quot; data-size=&quot;sm&quot; type=&quot;button&quot;&gt;
+          &lt;span data-moe-part=&quot;button-content&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+            清空角色
+          &lt;/span&gt;
+        &lt;/button&gt;
+      &lt;/div&gt;
+      &lt;nav aria-label=&quot;Pagination&quot; data-moe-part=&quot;pagination&quot; data-moe-owner=&quot;slice-of-life&quot; data-size=&quot;sm&quot; data-has-character-art=&quot;true&quot;&gt;
+        &lt;span data-moe-part=&quot;pagination-character-art&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+          &lt;img src=&quot;./assets/curator.webp&quot; alt=&quot;&quot;/&gt;
+        &lt;/span&gt;
+        &lt;ul data-moe-part=&quot;pagination-list&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+          &lt;li&gt;
+            &lt;button data-moe-part=&quot;pagination-item&quot; data-moe-owner=&quot;slice-of-life&quot; data-type=&quot;previous&quot; aria-label=&quot;Previous page&quot; type=&quot;button&quot;&gt;
+              ‹
+            &lt;/button&gt;
+          &lt;/li&gt;
+          &lt;li&gt;
+            &lt;button data-moe-part=&quot;pagination-item&quot; data-moe-owner=&quot;slice-of-life&quot; data-type=&quot;page&quot; aria-label=&quot;Page 1&quot; type=&quot;button&quot;&gt;
+              1
+            &lt;/button&gt;
+          &lt;/li&gt;
+          &lt;li&gt;
+            &lt;button data-moe-part=&quot;pagination-item&quot; data-moe-owner=&quot;slice-of-life&quot; data-type=&quot;page&quot; aria-label=&quot;Page 2&quot; aria-current=&quot;page&quot; type=&quot;button&quot;&gt;
+              2
+            &lt;/button&gt;
+          &lt;/li&gt;
+          &lt;li&gt;
+            &lt;button data-moe-part=&quot;pagination-item&quot; data-moe-owner=&quot;slice-of-life&quot; data-type=&quot;page&quot; aria-label=&quot;Page 3&quot; type=&quot;button&quot;&gt;
+              3
+            &lt;/button&gt;
+          &lt;/li&gt;
+          &lt;li data-moe-part=&quot;pagination-ellipsis&quot; data-moe-owner=&quot;slice-of-life&quot; aria-hidden=&quot;true&quot;&gt;
+            …
+          &lt;/li&gt;
+          &lt;li&gt;
+            &lt;button data-moe-part=&quot;pagination-item&quot; data-moe-owner=&quot;slice-of-life&quot; data-type=&quot;page&quot; aria-label=&quot;Page 8&quot; type=&quot;button&quot;&gt;
+              8
+            &lt;/button&gt;
+          &lt;/li&gt;
+          &lt;li&gt;
+            &lt;button data-moe-part=&quot;pagination-item&quot; data-moe-owner=&quot;slice-of-life&quot; data-type=&quot;next&quot; aria-label=&quot;Next page&quot; type=&quot;button&quot;&gt;
+              ›
+            &lt;/button&gt;
+          &lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/nav&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div></details><details class="html-details expanded-html" hidden><summary>展開的浮層 HTML <span>最近一次開啟時的 DOM</span></summary><div class="code-box"><div class="code-toolbar"><span>HTML</span><button type="button" data-copy>複製</button></div><pre><code></code></pre></div></details></div></section></section>
+<section class="doc-section" id="props"><h2>屬性</h2><div class="table-scroll"><table><thead><tr><th>屬性</th><th>型別</th><th>預設值</th><th>說明</th></tr></thead><tbody><tr><th scope="row"><code>count</code></th><td><code>number</code></td><td>必填</td><td>總頁數（非資料筆數）。</td></tr><tr><th scope="row"><code>page / defaultPage</code></th><td><code>number</code></td><td>— / 1</td><td>目前頁碼，自 1 起算，顯示時限制於有效範圍。</td></tr><tr><th scope="row"><code>onPageChange</code></th><td><code>(page: number) =&gt; void</code></td><td>—</td><td>切換至不同有效頁碼時呼叫。</td></tr><tr><th scope="row"><code>getPageHref</code></th><td><code>(page: number) =&gt; string</code></td><td>—</td><td>產生每個可用頁碼的連結 URL。</td></tr><tr><th scope="row"><code>getItemLabel</code></th><td><code>(type: <a class="type-link" href="./types.html#type-PaginationItemType">PaginationItemType</a>, page: number) =&gt; string</code></td><td>英文</td><td>自訂 accessible name 與語系。</td></tr><tr><th scope="row"><code>siblingCount / boundaryCount</code></th><td><code>number</code></td><td><a class="type-link" href="./types.html#type-Theme">Theme</a> / 1</td><td>目前頁左右及首尾固定頁碼數。</td></tr><tr><th scope="row"><code>showFirstLast</code></th><td><code>boolean</code></td><td><a class="type-link" href="./types.html#type-Theme">Theme</a> / false</td><td>顯示第一頁與最後一頁按鈕。</td></tr><tr><th scope="row"><code>disabled</code></th><td><code>boolean</code></td><td>false</td><td>停用全部頁碼操作。</td></tr><tr><th scope="row"><code>size</code></th><td><code><a class="type-link" href="./types.html#type-ControlSize">ControlSize</a></code></td><td><a class="type-link" href="./types.html#type-Theme">Theme</a> / md</td><td>分頁尺寸。</td></tr><tr><th scope="row"><code>characterArt</code></th><td><code><a class="type-link" href="./types.html#type-CharacterArt">CharacterArt</a> / null</code></td><td><a class="type-link" href="./types.html#type-Theme">Theme</a></td><td>自訂角色立繪或吉祥物圖像，傳入 null 可取消。</td></tr><tr><th scope="row"><code>decoration</code></th><td><code>ReactNode</code></td><td><a class="type-link" href="./types.html#type-Theme">Theme</a></td><td>裝飾內容，傳入 null 可取消。</td></tr><tr><th scope="row"><code>其他屬性</code></th><td><code>React.ComponentPropsWithRef&lt;&quot;nav&quot;&gt;</code></td><td>—</td><td>承接原生 HTML 屬性、事件、ARIA 及 ref。</td></tr></tbody></table></div><p class="small-note">原生 HTML 與 Radix 繼承的屬性以對應 TypeScript 型別為準。</p></section>
+<section class="doc-section" id="related-types"><h2>相關型別</h2><div class="part-list"><a class="type-link" href="./types.html#type-PaginationProps"><code>PaginationProps</code></a><a class="type-link" href="./types.html#type-PaginationOptions"><code>PaginationOptions</code></a><a class="type-link" href="./types.html#type-ControlSize"><code>ControlSize</code></a><a class="type-link" href="./types.html#type-CharacterArt"><code>CharacterArt</code></a><a class="type-link" href="./types.html#type-PaginationItemType"><code>PaginationItemType</code></a></div></section>
+<section class="doc-section" id="customization"><h2>擴充方式</h2><p>每個操作項目有 data-type，當前頁有 aria-current=&quot;page&quot;；使用 CSS tokens 調整 --moe-pagination-item-size、--moe-pagination-gap、--moe-pagination-character-art-size。nav 的 aria-label 可自行翻譯。</p><h3><a class="type-link" href="./types.html#type-Theme">Theme</a> 設定</h3><div class="code-box"><div class="code-toolbar"><span>TSX</span><button type="button" data-copy>複製</button></div><pre><code><span class="syntax-keyword">import</span> <span class="syntax-keyword">type</span> { <span class="syntax-component">Theme</span> } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;moe-ui&#39;</span>;
+
+<span class="syntax-keyword">const</span> myTheme: <span class="syntax-component">Theme</span> = {
+  id: <span class="syntax-string">&#39;my-theme&#39;</span>,
+  label: <span class="syntax-string">&#39;My theme&#39;</span>,
+  components: {
+    pagination: { size: <span class="syntax-string">&quot;sm&quot;</span>, siblingCount: <span class="syntax-number">1</span>, characterArt: { src: <span class="syntax-string">&quot;./assets/curator.webp&quot;</span> } }
+  },
+};</code></pre></div><h3>公開樣式部位</h3><div class="part-list"><code>pagination</code><code>pagination-list</code><code>pagination-item</code><code>pagination-ellipsis</code><code>pagination-character-art</code><code>pagination-decoration</code></div><p>使用 data-moe-part 選取部位，以 data-moe-owner 將樣式限定於指定主題。 </p><div class="code-box"><div class="code-toolbar"><span>CSS</span><button type="button" data-copy>複製</button></div><pre><code>[data-moe-owner=&quot;my-theme&quot;][data-moe-part=&quot;pagination-character-art&quot;] { width: 3rem; }</code></pre></div></section>
+<footer class="page-footer"><a href="./link.html">← Link</a><a href="./avatar.html">Avatar →</a></footer></main></div></body></html>

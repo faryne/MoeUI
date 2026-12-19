@@ -44,3 +44,12 @@ export { Grid } from './components/Grid.js';
 export type { GridOptions, GridProps, GridItemOptions, GridItemProps } from './components/Grid.js';
 export { List, ListItem } from './components/List.js';
 export type { ListDensity, ListOptions, ListProps, ListItemProps } from './components/List.js';
+
+export { Link } from './components/Link.js';
+export type { LinkProps, LinkOptions, LinkUnderline } from './components/Link.js';
+export { Pagination } from './components/Pagination.js';
+export type { PaginationProps, PaginationOptions, PaginationItemType } from './components/Pagination.js';
+export { Avatar } from './components/Avatar.js';
+export type { AvatarProps, AvatarOptions, AvatarShape } from './components/Avatar.js';
+export { Chip } from './components/Chip.js';
+export type { ChipProps, ChipOptions, ChipVariant } from './components/Chip.js';
