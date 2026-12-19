@@ -1,0 +1,215 @@
+/* 進階外部 theme。只使用公開的 moe parts、tokens、狀態和自備插槽。 */
+[data-moe-theme='observatory-stage'] {
+  color-scheme: dark;
+  --moe-bg: #101a29;
+  --moe-surface: #1b2b40;
+  --moe-input: #142234;
+  --moe-ink: #fcf0d6;
+  --moe-muted: #b8c9cf;
+  --moe-border: #8da5ad;
+  --moe-soft-border: #647e84;
+  --moe-accent: #f2cf8a;
+  --moe-on-accent: #25232d;
+  --moe-tint: #30475a;
+  --moe-focus: #9be9df;
+  --moe-error: #ffb5c2;
+  --moe-tone-info: #b1dcfb;
+  --moe-tone-success: #a6dcc2;
+  --moe-tone-warning: #f5d598;
+  --moe-shadow: 0 16px 45px #050a17a3;
+  --moe-font-title: 'Songti TC', 'Noto Serif TC', Georgia, serif;
+  --moe-title-weight: 700;
+  --moe-card-radius: 1.7rem .35rem 1.7rem .35rem;
+  --moe-cover-radius: 1.12rem .2rem 1.12rem .2rem;
+  --moe-control-radius: .3rem;
+  --moe-dialog-radius: 1.9rem .4rem 1.9rem .4rem;
+  --moe-character-art-width: 39%;
+  --moe-ornament: #e8c98d;
+  --moe-status: #2d484d;
+  background-image: radial-gradient(ellipse at 70% 0%, #264c57 0%, transparent 55%), radial-gradient(#d2e3e735 1px, transparent 1.7px), radial-gradient(#eac37c70 1px, transparent 1.6px);
+  background-size: auto, 53px 53px, 127px 127px;
+  background-position: center, 5px 8px, 37px 24px;
+}
+
+[data-moe-owner='observatory-stage'][data-moe-part='button'] {
+  --edge: #8ca9ab;
+  --face: #1e3349;
+  isolation: isolate;
+  padding-inline: 1.1rem;
+  border-color: transparent;
+  border-radius: 0;
+  background: transparent;
+}
+[data-moe-owner='observatory-stage'][data-moe-part='button']:hover { --face: #3a5365; background: transparent; }
+[data-moe-owner='observatory-stage'][data-moe-part='button'][data-variant='quiet'] { border-color: transparent; }
+[data-moe-owner='observatory-stage'][data-moe-part='button'][data-variant='primary'] {
+  --edge: #f8dfac;
+  --face: #e9c27f;
+  padding-inline: 1.3rem 1.65rem;
+  border-color: transparent;
+  background: transparent;
+  color: #25232d;
+}
+[data-moe-owner='observatory-stage'][data-moe-part='button'][data-variant='primary']:hover { --face: #f7dca9; background: transparent; }
+[data-moe-owner='observatory-stage'][data-moe-part='button'][data-variant='destructive'] { --edge: #ffb5c2; --face: #9c264b; background: transparent; color: #fff; }
+[data-moe-owner='observatory-stage'][data-moe-part='button'][data-variant='destructive']:hover { --face: #832040; background: transparent; }
+[data-moe-owner='observatory-stage'][data-moe-part='button'][data-moe-icon-button] { padding-inline: .25rem; }
+/* 裝飾可被實例清空或替換，按鈕仍須保有完整可辨識的底色與邊框。 */
+[data-moe-owner='observatory-stage'][data-moe-part='button']:not(:has(> [data-moe-part='button-decoration'] .stage-button-face)) {
+  border-color: var(--edge);
+  border-radius: var(--moe-control-radius);
+  background: var(--face);
+}
+[data-moe-owner='observatory-stage'][data-moe-part='button-decoration'] { z-index: -1; }
+[data-moe-owner='observatory-stage'][data-moe-part='button-decoration'] .stage-button-frame,
+[data-moe-owner='observatory-stage'][data-moe-part='button-decoration'] .stage-button-face {
+  position: absolute;
+  clip-path: polygon(9px 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 9px 100%, 0 calc(100% - 9px), 0 9px);
+}
+[data-moe-owner='observatory-stage'][data-moe-part='button-decoration'] .stage-button-frame { inset: 0; background: var(--edge); }
+[data-moe-owner='observatory-stage'][data-moe-part='button-decoration'] .stage-button-face { inset: 2px; background: var(--face); }
+[data-moe-owner='observatory-stage'][data-moe-part='button'][data-variant='primary'] .stage-button-gem {
+  position: absolute;
+  right: 1px;
+  top: calc(50% - 5px);
+  width: 10px;
+  height: 10px;
+  border: 2px solid #f8dfac;
+  background: #426b72;
+  transform: rotate(45deg);
+}
+
+[data-moe-owner='observatory-stage'][data-moe-part='card'] {
+  border: 2px solid #b49c72;
+  padding: .8rem;
+  background: linear-gradient(145deg, #293f55, #19283b 72%);
+}
+[data-moe-owner='observatory-stage'][data-moe-part='card-decoration'] { z-index: 1; }
+[data-moe-owner='observatory-stage'][data-moe-part='card-decoration'] .stage-card-inlay {
+  position: absolute;
+  inset: -.36rem;
+  border: 1px solid #749b9e;
+  border-radius: 2rem .6rem 2rem .6rem;
+}
+[data-moe-owner='observatory-stage'][data-moe-part='card-decoration'] .stage-card-crest {
+  position: absolute;
+  right: -.37rem;
+  top: -.42rem;
+  display: grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border: 1px solid #f0d399;
+  background: #25434e;
+  color: #f8dca0;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+[data-moe-owner='observatory-stage'][data-moe-part='card-decoration'] .stage-card-corner {
+  position: absolute;
+  inset: auto auto -.35rem -.35rem;
+  width: 1.8rem;
+  height: 1.8rem;
+  border: solid #e7cc92;
+  border-width: 0 0 3px 3px;
+  border-radius: 0 0 0 .35rem;
+}
+
+[data-moe-owner='observatory-stage'][data-moe-part='tab-list'] { gap: .7rem; border-bottom: none; }
+[data-moe-owner='observatory-stage'][data-moe-part='tab'] {
+  position: relative;
+  overflow: visible;
+  min-height: 3.25rem;
+  padding: .75rem .7rem;
+  border: 1px solid #617c8c;
+  border-radius: .25rem 1.4rem 1.4rem .25rem;
+  background: #15283a;
+  text-align: start;
+}
+[data-moe-owner='observatory-stage'][data-moe-part='tab'] .stage-tab-label {
+  display: grid;
+  width: 100%;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .45rem;
+  overflow-wrap: anywhere;
+}
+[data-moe-owner='observatory-stage'][data-moe-part='tab'] .stage-tab-star { color: #b5c7c7; }
+[data-moe-owner='observatory-stage'][data-moe-part='tab'] .stage-tab-count { font-variant-numeric: tabular-nums; color: #c9d6d6; font-size: .85em; }
+[data-moe-owner='observatory-stage'][data-moe-part='tab'][aria-selected='true'] {
+  border-color: #edca86;
+  background: linear-gradient(90deg, #314f5e, #293f53);
+  box-shadow: inset 3px 0 #f3d59d, 0 4px 16px #080f1a50;
+  color: #fff3d9;
+  z-index: 1;
+}
+[data-moe-owner='observatory-stage'][data-moe-part='tab'][aria-selected='true'] .stage-tab-star { color: #f2cf8a; }
+[data-moe-owner='observatory-stage'][data-moe-part='tabs'][data-layout='vertical'] > [data-moe-part='tab-list'] > [data-moe-part='tab'][aria-selected='true']::after {
+  position: absolute;
+  top: calc(50% - .35rem);
+  right: -.4rem;
+  width: .7rem;
+  height: .7rem;
+  border: 1px solid #f2cf8a;
+  background: #93c5bf;
+  transform: rotate(45deg);
+  content: '';
+  pointer-events: none;
+}
+[data-moe-owner='observatory-stage'][data-moe-part='tabs'][data-layout='horizontal'] > [data-moe-part='tab-list'] {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: .35rem;
+}
+[data-moe-owner='observatory-stage'][data-moe-part='tabs'][data-layout='horizontal'] > [data-moe-part='tab-list'] > [data-moe-part='tab'] { padding: .48rem; }
+[data-moe-owner='observatory-stage'][data-moe-part='tabs'][data-layout='horizontal'] > [data-moe-part='tab-list'] > [data-moe-part='tab'] .stage-tab-label { grid-template-columns: minmax(0, 1fr) auto; gap: .25rem; }
+[data-moe-owner='observatory-stage'][data-moe-part='tabs'][data-layout='horizontal'] > [data-moe-part='tab-list'] > [data-moe-part='tab'] .stage-tab-star { display: none; }
+
+[data-moe-owner='observatory-stage'][data-moe-part='dialog'] {
+  border: 2px solid #cfaf7a;
+  background: radial-gradient(ellipse at 28% 100%, #284955, transparent 68%), #1c2b40;
+  box-shadow: inset 0 0 0 5px #132337, inset 0 0 0 6px #5c7c7e, 0 24px 56px #030810a0;
+}
+[data-moe-owner='observatory-stage'][data-moe-part='dialog-character-art'] {
+  background: radial-gradient(ellipse at 50% 70%, #97cec62b, transparent 66%);
+  filter: drop-shadow(0 .45rem .6rem #09132370);
+}
+
+[data-moe-owner='observatory-stage']:is([data-moe-part='input'], [data-moe-part='textarea'], [data-moe-part='select-trigger'], [data-moe-part='select-content']) {
+  border-radius: .8rem .2rem .8rem .2rem;
+  box-shadow: inset 0 0 0 2px #d0b98227;
+}
+[data-moe-owner='observatory-stage'][data-moe-part='select-item'][data-state='checked'] { color: var(--moe-accent); }
+[data-moe-owner='observatory-stage'][data-moe-part='checkbox'] { border-radius: .45rem .05rem .45rem .05rem; }
+[data-moe-owner='observatory-stage'][data-moe-part='switch'] { border-radius: .65rem .15rem .65rem .15rem; }
+[data-moe-owner='observatory-stage'][data-moe-part='switch-thumb'] { border-radius: .38rem .08rem .38rem .08rem; }
+[data-moe-owner='observatory-stage'][data-moe-part='badge'] { border-radius: .5rem .06rem .5rem .06rem; }
+[data-moe-owner='observatory-stage']:is([data-moe-part='alert'], [data-moe-part='toast'], [data-moe-part='empty-state']) {
+  border-radius: 1.15rem .22rem 1.15rem .22rem;
+  box-shadow: inset 0 0 0 3px #8ba5a225, 0 8px 22px #04081133;
+}
+[data-moe-owner='observatory-stage'][data-moe-part='loading-indicator'] { animation: moe-spin 1.3s linear infinite; }
+@media (min-width: 54rem) and (min-height: 38rem) {
+  [data-moe-owner='observatory-stage'][data-moe-part='dialog-character-art'] img {
+    width: 108%;
+    max-width: none;
+    margin-inline: -4%;
+  }
+  [data-moe-owner='observatory-stage'][data-moe-part='dialog-character-art']::before {
+    position: absolute;
+    inset: 6% 5% 10%;
+    z-index: -1;
+    border: 1px solid #d5b980a0;
+    border-radius: 50% 50% 4% 4%;
+    box-shadow: 0 0 0 5px #8ac4c327;
+    content: '';
+    pointer-events: none;
+  }
+}
+
+/* 以公開 parts 與 spacing tokens 客製化排版和清單。 */
+[data-moe-theme='observatory-stage'] { --moe-space-sm: .65rem; --moe-space-md: 1.15rem; --moe-space-lg: 1.75rem; }
+[data-moe-owner='observatory-stage'][data-moe-part='list-item'][data-selected='true'] > [data-moe-part='list-item-layout'] {
+  border-radius: .8rem .2rem .8rem .2rem;
+  box-shadow: inset 0 0 0 2px #c2ab7d80, inset 4px 0 var(--moe-accent);
+}

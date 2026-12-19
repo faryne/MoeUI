@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Theme 作者指南 · Moe UI</title><link rel="stylesheet" href="./assets/demos.css"><script defer src="./assets/demos.js"></script></head>
+<body><header class="topbar"><a class="brand" href="./index.html" data-site-link><span class="brand-mark">✦</span><span>Moe UI</span></a><nav class="site-nav" aria-label="網站導覽"><a data-site-link href="../index.html">作品清單</a><a data-site-link href="./index.html" aria-current="page">元件文件</a><a data-site-link href="./getting-started.html">快速開始</a></nav><div class="theme-chooser"><label for="preview-theme">範例主題</label><select id="preview-theme"><option value="slice-of-life">Slice of life</option><option value="gothic-lolita">Gothic lolita</option><option value="observatory">Observatory</option><option value="observatory-stage">Observatory · Stage</option><option value="starlight-template">Starlight · 作者範本</option><option value="base">Base</option></select></div></header>
+<div class="doc-layout"><aside class="sidebar"><nav aria-label="元件導覽"><a class="overview" href="./index.html">總覽</a><div class="nav-group"><p>開始使用</p><a href="./getting-started.html">快速開始</a><a href="./theme-author.html" aria-current="page">Theme 作者指南</a><a href="./theme.html">Theme</a></div><div class="nav-group"><p>型別說明</p><a href="./types.html">共用型別</a><a href="./types.html#component-types">元件 Props</a></div><div class="nav-group"><p>排版元件</p><a href="./container.html">Container</a><a href="./stack.html">Stack</a><a href="./grid.html">Grid</a><a href="./list.html">List</a></div><div class="nav-group"><p>基礎元件</p><a href="./button.html">Button</a><a href="./icon-button.html">IconButton</a><a href="./card.html">Card</a><a href="./tabs.html">Tabs</a><a href="./dialog.html">Dialog</a></div><div class="nav-group"><p>表單元件</p><a href="./field.html">Field</a><a href="./input.html">Input</a><a href="./textarea.html">Textarea</a><a href="./select.html">Select</a><a href="./checkbox.html">Checkbox</a><a href="./switch.html">Switch</a></div><div class="nav-group"><p>回饋元件</p><a href="./badge.html">Badge</a><a href="./alert.html">Alert</a><a href="./loading.html">Loading</a><a href="./empty-state.html">EmptyState</a><a href="./toast.html">Toast</a></div></nav></aside><main class="doc-main"><div class="breadcrumb"><a href="./index.html">元件文件</a><span>/</span>開始使用</div>
+<div class="page-heading"><h1>Theme 作者指南</h1><p>從零建立自己的 Moe UI Theme，定義整體視覺、元件樣式、原創角色立繪與可擴充的自訂元件。Starlight 是一份可直接使用的第三方 Theme 範本。</p></div>
+<nav class="page-nav" aria-label="頁面區段"><a href="#download">取得範本</a><a href="#preview">主題預覽</a><a href="#tokens">Tokens</a><a href="#parts">CSS Parts</a><a href="#slots">元件預設與插槽</a><a href="#scope">巢狀 Theme</a><a href="#extension">自訂元件</a><a href="#source">完整原始碼</a><a href="#checklist">驗收方式</a></nav>
+<section class="doc-section" id="download"><h2>取得範本</h2><p>先依 <a href="./getting-started.html">快速開始</a> 在 React 19 + TypeScript 專案安裝 Moe UI。下載並解壓縮範本，將整個 <code>theme-template/</code> 放入專案的 <code>src/</code>，保留角色圖片的相對路徑。</p>
+<a class="doc-action-link template-download" href="./assets/moe-ui-theme-template.tar.gz" download>下載完整 Theme 範本 ↓</a>
+<div class="table-scroll template-files"><table><thead><tr><th>檔案（可個別下載）</th><th>用途</th></tr></thead><tbody><tr><th scope="row"><a href="./assets/theme-template/theme.tsx" download><code>theme.tsx</code></a></th><td>Theme 定義、tokens、元件預設值、角色素材與型別擴充</td></tr><tr><th scope="row"><a href="./assets/theme-template/theme.css" download><code>theme.css</code></a></th><td>主題根節點、public parts 及互動狀態的樣式</td></tr><tr><th scope="row"><a href="./assets/theme-template/WorkLabel.tsx" download><code>WorkLabel.tsx</code></a></th><td>讀取自訂 Theme 設定的外部元件</td></tr><tr><th scope="row"><a href="./assets/theme-template/Demo.tsx" download><code>Demo.tsx</code></a></th><td>可直接執行的三組互動範例</td></tr><tr><th scope="row"><a href="./assets/theme-template/assets/guide.webp" download><code>assets/guide.webp</code></a></th><td>預設角色立繪</td></tr><tr><th scope="row"><a href="./assets/theme-template/assets/guest.webp" download><code>assets/guest.webp</code></a></th><td>實例覆寫使用的角色立繪</td></tr></tbody></table></div>
+<h3>在應用程式載入 Theme</h3><div class="code-box"><div class="code-toolbar"><span>TSX</span><button type="button" data-copy>複製</button></div><pre><code><span class="syntax-keyword">import</span> { <span class="syntax-component">Button</span>, <span class="syntax-component">ThemeProvider</span> } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;moe-ui&#39;</span>;
+<span class="syntax-keyword">import</span> <span class="syntax-string">&#39;moe-ui/styles.css&#39;</span>;
+<span class="syntax-keyword">import</span> { starlightTheme } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;./theme-template/theme.js&#39;</span>;
+
+<span class="syntax-keyword">export</span> <span class="syntax-keyword">default</span> <span class="syntax-keyword">function</span> <span class="syntax-component">App</span>() {
+  <span class="syntax-keyword">return</span> &lt;<span class="syntax-component">ThemeProvider</span> theme={starlightTheme}&gt;
+    &lt;<span class="syntax-component">Button</span> variant=<span class="syntax-string">&quot;primary&quot;</span>&gt;收藏作品&lt;/<span class="syntax-component">Button</span>&gt;
+  &lt;/<span class="syntax-component">ThemeProvider</span>&gt;;
+}</code></pre></div>
+<p>如需執行完整範例，可直接使用下列 App。範例包含兩個內建 Theme，因此也匯入 <code>moe-ui/themes.css</code>。</p><div class="code-box"><div class="code-toolbar"><span>TSX</span><button type="button" data-copy>複製</button></div><pre><code><span class="syntax-keyword">import</span> <span class="syntax-string">&#39;moe-ui/styles.css&#39;</span>;
+<span class="syntax-keyword">import</span> <span class="syntax-string">&#39;moe-ui/themes.css&#39;</span>;
+<span class="syntax-keyword">import</span> { <span class="syntax-component">ThemeTemplateDemo</span> } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;./theme-template/Demo.js&#39;</span>;
+
+<span class="syntax-keyword">export</span> <span class="syntax-keyword">default</span> <span class="syntax-keyword">function</span> <span class="syntax-component">App</span>() {
+  <span class="syntax-keyword">return</span> &lt;<span class="syntax-component">ThemeTemplateDemo</span> /&gt;;
+}</code></pre></div>
+<p class="small-note">範本使用 Vite 的靜態資產與 CSS import。其他 React bundler 須支援 WebP、CSS import 與對應的 TypeScript 資產宣告。範例中的相對 import 以 theme-template 目錄為基準。</p></section>
+<section class="doc-section" id="preview"><h2>主題實際效果</h2><p>這三組範例直接載入下載檔的 Theme，擁有各自的 ThemeProvider。也可從網站頁首的主題選單選擇 Starlight，套用在作品清單及其他元件文件範例。</p><section class="example" id="TemplatePreview"><h3>Starlight 主題</h3><p>切換 Tabs、表單控制項及收藏狀態，並開啟含有預設角色的 Dialog。</p><div class="example-frame"><div class="preview" data-preview="TemplatePreview"><link rel="preload" as="image" href="./assets/theme-template/assets/guide.webp"/><div class="moe-theme doc-preview-theme" data-moe-theme="slice-of-life"><div class="moe-theme" data-moe-theme="starlight-template" style="--moe-bg:#f1edf9;--moe-surface:#fffdfd;--moe-input:#ffffff;--moe-ink:#302744;--moe-muted:#625672;--moe-border:#8e7fa6;--moe-soft-border:#d8cde8;--moe-accent:#654d90;--moe-on-accent:#ffffff;--moe-tint:#e8def5;--moe-focus:#365bb0;--moe-error:#a52b53;--moe-danger:#a52b53;--moe-on-danger:#ffffff;--moe-ornament:#996820;--moe-shadow:0 12px 28px #513b6d1a;--moe-control-radius:.65rem;--moe-card-radius:1.25rem .35rem 1.25rem .35rem;--moe-dialog-radius:1.4rem .45rem;--moe-motion:180ms;--moe-space-sm:.6rem;--moe-space-md:1rem;padding:20px;border-radius:12px"><div data-moe-part="stack" data-moe-owner="starlight-template" data-wrap="false" style="--moe-stack-gap:var(--moe-space-md)"><strong data-moe-part="starlight-work-label" data-moe-owner="starlight-template"><span data-moe-part="starlight-work-label-symbol" data-moe-owner="starlight-template" aria-hidden="true">✧</span>星見手帳</strong><div dir="ltr" data-orientation="horizontal" data-moe-part="tabs" data-moe-owner="starlight-template" data-layout="horizontal"><div role="tablist" aria-orientation="horizontal" aria-label="作品分類" data-moe-part="tab-list" data-moe-owner="starlight-template" tabindex="-1" data-orientation="horizontal" style="outline:none"><button type="button" role="tab" aria-selected="true" aria-controls="radix-_TemplatePreview-R_2_-content-works" data-state="active" id="radix-_TemplatePreview-R_2_-trigger-works" data-moe-part="tab" data-moe-owner="starlight-template" aria-label="收藏" tabindex="-1" data-orientation="horizontal" data-radix-collection-item=""><span class="starlight-tab-label"><span aria-hidden="true">✧</span><span>收藏</span><span class="starlight-tab-count" aria-hidden="true">2</span></span></button><button type="button" role="tab" aria-selected="false" aria-controls="radix-_TemplatePreview-R_2_-content-later" data-state="inactive" id="radix-_TemplatePreview-R_2_-trigger-later" data-moe-part="tab" data-moe-owner="starlight-template" aria-label="待遊玩" tabindex="-1" data-orientation="horizontal" data-radix-collection-item=""><span class="starlight-tab-label"><span aria-hidden="true">✧</span><span>待遊玩</span><span class="starlight-tab-count" aria-hidden="true">0</span></span></button></div><div data-state="active" data-orientation="horizontal" role="tabpanel" aria-labelledby="radix-_TemplatePreview-R_2_-trigger-works" id="radix-_TemplatePreview-R_2_-content-works" tabindex="0" data-moe-part="tab-panel" data-moe-owner="starlight-template" style="animation-duration:0s"><div data-moe-part="grid" data-moe-owner="starlight-template" data-layout="columns" style="--moe-grid-columns:1;--moe-grid-columns-md:2;--moe-grid-gap:var(--moe-space-md);margin-block-start:16px"><article data-moe-part="card" data-moe-owner="starlight-template" data-has-character-art="false"><span data-moe-part="card-decoration" data-moe-owner="starlight-template" aria-hidden="true" inert="" data-moe-decoration=""><span class="starlight-card-crest">✧</span></span><div data-moe-part="card-header" data-moe-owner="starlight-template"><strong data-moe-part="starlight-work-label" data-moe-owner="starlight-template"><span data-moe-part="starlight-work-label-symbol" data-moe-owner="starlight-template" aria-hidden="true">✧</span>午後咖啡館</strong></div><div data-moe-part="card-body" data-moe-owner="starlight-template"><div data-moe-part="stack" data-moe-owner="starlight-template" data-wrap="false" style="--moe-stack-gap:var(--moe-space-sm)"><div data-moe-part="field" data-moe-owner="starlight-template" data-layout="stacked"><label data-moe-part="field-label" data-moe-owner="starlight-template" for="moe-field-_TemplatePreview-R_39m_">遊玩狀態</label><div data-moe-part="field-control" data-moe-owner="starlight-template"><button type="button" role="combobox" aria-expanded="false" aria-autocomplete="none" dir="ltr" data-state="closed" id="moe-field-_TemplatePreview-R_39m_" class="" data-moe-part="select-trigger" data-moe-owner="starlight-template" data-size="md"><span data-moe-part="select-value" data-moe-owner="starlight-template" style="pointer-events:none"></span><span aria-hidden="true" data-moe-part="select-indicator" data-moe-owner="starlight-template">▾</span></button><select aria-hidden="true" tabindex="-1" style="position:absolute;border:0;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);white-space:nowrap;word-wrap:normal"></select></div></div><div data-moe-part="field" data-moe-owner="starlight-template" data-layout="inline"><label data-moe-part="field-label" data-moe-owner="starlight-template" for="moe-field-_TemplatePreview-R_59m_">最愛</label><div data-moe-part="field-control" data-moe-owner="starlight-template"><button type="button" role="checkbox" aria-checked="true" data-state="checked" value="on" id="moe-field-_TemplatePreview-R_59m_" data-moe-part="checkbox" data-moe-owner="starlight-template" data-size="md"><span data-state="checked" data-moe-part="checkbox-indicator" data-moe-owner="starlight-template" aria-hidden="true" style="pointer-events:none"><span data-moe-part="checkbox-check" data-moe-owner="starlight-template">✦</span><span data-moe-part="checkbox-mixed" data-moe-owner="starlight-template">−</span></span></button><input type="checkbox" aria-hidden="true" tabindex="-1" style="position:absolute;pointer-events:none;opacity:0;margin:0;transform:translateX(-100%)" checked="" value="on"/></div></div><div data-moe-part="field" data-moe-owner="starlight-template" data-layout="inline"><label data-moe-part="field-label" data-moe-owner="starlight-template" for="moe-field-_TemplatePreview-R_79m_">自動同步</label><div data-moe-part="field-control" data-moe-owner="starlight-template"><button type="button" role="switch" aria-checked="true" data-state="checked" value="on" id="moe-field-_TemplatePreview-R_79m_" data-moe-part="switch" data-moe-owner="starlight-template" data-size="md"><span data-state="checked" data-moe-part="switch-thumb" data-moe-owner="starlight-template" aria-hidden="true">☾</span></button><input type="checkbox" aria-hidden="true" tabindex="-1" style="position:absolute;pointer-events:none;opacity:0;margin:0;transform:translateX(-100%)" checked="" value="on"/></div></div></div></div><div data-moe-part="card-actions" data-moe-owner="starlight-template"><button aria-pressed="false" data-moe-part="button" data-moe-owner="starlight-template" type="button" data-variant="primary" data-size="md"><span data-moe-part="button-content" data-moe-owner="starlight-template">收藏作品</span><span data-moe-part="button-decoration" data-moe-owner="starlight-template" aria-hidden="true" inert="" data-moe-decoration=""><span class="starlight-button-star">✦</span></span></button></div></article><article data-moe-part="card" data-moe-owner="starlight-template" data-has-character-art="false"><span data-moe-part="card-decoration" data-moe-owner="starlight-template" aria-hidden="true" inert="" data-moe-decoration=""><span class="starlight-card-crest">✧</span></span><div data-moe-part="card-header" data-moe-owner="starlight-template"><strong data-moe-part="starlight-work-label" data-moe-owner="starlight-template"><span data-moe-part="starlight-work-label-symbol" data-moe-owner="starlight-template" aria-hidden="true">✧</span>觀星館推薦</strong></div><div data-moe-part="card-body" data-moe-owner="starlight-template"><div data-moe-part="list-layout" data-moe-owner="starlight-template" data-has-character-art="true"><ul aria-label="範本作品清單" data-moe-part="list" data-moe-owner="starlight-template" role="list" data-density="compact" data-divider="true" data-markers="false"><li data-moe-part="list-item" data-moe-owner="starlight-template"><div data-moe-part="list-item-layout" data-moe-owner="starlight-template"><div data-moe-part="list-item-content" data-moe-owner="starlight-template">星光書信</div><div data-moe-part="list-item-trailing" data-moe-owner="starlight-template"><span data-moe-part="badge" data-moe-owner="starlight-template" data-tone="success" data-size="md"><span data-moe-part="badge-label" data-moe-owner="starlight-template">推薦</span></span></div></div></li><li data-moe-part="list-item" data-moe-owner="starlight-template"><div data-moe-part="list-item-layout" data-moe-owner="starlight-template"><div data-moe-part="list-item-content" data-moe-owner="starlight-template">雨天車站</div></div></li></ul><div data-moe-part="list-character-art" data-moe-owner="starlight-template"><img src="./assets/theme-template/assets/guide.webp" alt="觀星館員"/></div></div></div></article></div></div><div data-state="inactive" data-orientation="horizontal" role="tabpanel" aria-labelledby="radix-_TemplatePreview-R_2_-trigger-later" hidden="" id="radix-_TemplatePreview-R_2_-content-later" tabindex="0" data-moe-part="tab-panel" data-moe-owner="starlight-template"></div></div><button aria-haspopup="dialog" aria-expanded="false" data-state="closed" data-moe-part="button" data-moe-owner="starlight-template" data-moe-dialog-trigger="" type="button" data-variant="secondary" data-size="md"><span data-moe-part="button-content" data-moe-owner="starlight-template">開啟範本 Dialog</span><span data-moe-part="button-decoration" data-moe-owner="starlight-template" aria-hidden="true" inert="" data-moe-decoration=""><span class="starlight-button-star">✦</span></span></button></div></div></div></div><div class="code-box"><div class="code-toolbar"><span>TSX</span><button type="button" data-copy>複製</button></div><pre><code><span class="syntax-keyword">import</span> { useState } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;react&#39;</span>;
+<span class="syntax-keyword">import</span> { <span class="syntax-component">Badge</span>, <span class="syntax-component">Button</span>, <span class="syntax-component">Card</span>, <span class="syntax-component">Checkbox</span>, <span class="syntax-component">Dialog</span>, <span class="syntax-component">EmptyState</span>, <span class="syntax-component">Field</span>, <span class="syntax-component">Grid</span>, <span class="syntax-component">Input</span>, <span class="syntax-component">List</span>, <span class="syntax-component">ListItem</span>, <span class="syntax-component">Select</span>, <span class="syntax-component">Stack</span>, <span class="syntax-component">Switch</span>, <span class="syntax-component">Tabs</span>, <span class="syntax-component">ThemeProvider</span> } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;moe-ui&#39;</span>;
+<span class="syntax-keyword">import</span> { starlightTheme } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;./theme.js&#39;</span>;
+<span class="syntax-keyword">import</span> { <span class="syntax-component">WorkLabel</span> } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;./WorkLabel.js&#39;</span>;
+
+<span class="syntax-keyword">export</span> <span class="syntax-keyword">function</span> <span class="syntax-component">TemplatePreview</span>() {
+  <span class="syntax-keyword">const</span> [saved, setSaved] = useState(<span class="syntax-keyword">false</span>);
+  <span class="syntax-keyword">return</span> &lt;<span class="syntax-component">ThemeProvider</span> theme={starlightTheme} style={{ padding: <span class="syntax-number">20</span>, borderRadius: <span class="syntax-number">12</span> }}&gt;
+    &lt;<span class="syntax-component">Stack</span> gap=<span class="syntax-string">&quot;md&quot;</span>&gt;
+      &lt;<span class="syntax-component">WorkLabel</span>&gt;星見手帳&lt;/<span class="syntax-component">WorkLabel</span>&gt;
+      &lt;<span class="syntax-component">Tabs</span>.<span class="syntax-component">Root</span> defaultValue=<span class="syntax-string">&quot;works&quot;</span>&gt;
+        &lt;<span class="syntax-component">Tabs</span>.<span class="syntax-component">List</span> aria-label=<span class="syntax-string">&quot;作品分類&quot;</span>&gt;&lt;<span class="syntax-component">Tabs</span>.<span class="syntax-component">Trigger</span> value=<span class="syntax-string">&quot;works&quot;</span> label=<span class="syntax-string">&quot;收藏&quot;</span> count={<span class="syntax-number">2</span>} /&gt;&lt;<span class="syntax-component">Tabs</span>.<span class="syntax-component">Trigger</span> value=<span class="syntax-string">&quot;later&quot;</span> label=<span class="syntax-string">&quot;待遊玩&quot;</span> count={<span class="syntax-number">0</span>} /&gt;&lt;/<span class="syntax-component">Tabs</span>.<span class="syntax-component">List</span>&gt;
+        &lt;<span class="syntax-component">Tabs</span>.<span class="syntax-component">Content</span> value=<span class="syntax-string">&quot;works&quot;</span>&gt;
+          &lt;<span class="syntax-component">Grid</span> columns={{ base: <span class="syntax-number">1</span>, md: <span class="syntax-number">2</span> }} gap=<span class="syntax-string">&quot;md&quot;</span> style={{ marginBlockStart: <span class="syntax-number">16</span> }}&gt;
+            &lt;<span class="syntax-component">Card</span>&gt;&lt;<span class="syntax-component">Card</span>.<span class="syntax-component">Header</span>&gt;&lt;<span class="syntax-component">WorkLabel</span>&gt;午後咖啡館&lt;/<span class="syntax-component">WorkLabel</span>&gt;&lt;/<span class="syntax-component">Card</span>.<span class="syntax-component">Header</span>&gt;&lt;<span class="syntax-component">Card</span>.<span class="syntax-component">Body</span>&gt;
+              &lt;<span class="syntax-component">Stack</span> gap=<span class="syntax-string">&quot;sm&quot;</span>&gt;
+                &lt;<span class="syntax-component">Field</span> label=<span class="syntax-string">&quot;遊玩狀態&quot;</span>&gt;&lt;<span class="syntax-component">Select</span> defaultValue=<span class="syntax-string">&quot;playing&quot;</span> options={[{ value: <span class="syntax-string">&#39;playing&#39;</span>, label: <span class="syntax-string">&#39;遊玩中&#39;</span> }, { value: <span class="syntax-string">&#39;done&#39;</span>, label: <span class="syntax-string">&#39;已完成&#39;</span> }]} /&gt;&lt;/<span class="syntax-component">Field</span>&gt;
+                &lt;<span class="syntax-component">Field</span> label=<span class="syntax-string">&quot;最愛&quot;</span> layout=<span class="syntax-string">&quot;inline&quot;</span>&gt;&lt;<span class="syntax-component">Checkbox</span> defaultChecked /&gt;&lt;/<span class="syntax-component">Field</span>&gt;
+                &lt;<span class="syntax-component">Field</span> label=<span class="syntax-string">&quot;自動同步&quot;</span> layout=<span class="syntax-string">&quot;inline&quot;</span>&gt;&lt;<span class="syntax-component">Switch</span> defaultChecked /&gt;&lt;/<span class="syntax-component">Field</span>&gt;
+              &lt;/<span class="syntax-component">Stack</span>&gt;
+            &lt;/<span class="syntax-component">Card</span>.<span class="syntax-component">Body</span>&gt;&lt;<span class="syntax-component">Card</span>.<span class="syntax-component">Actions</span>&gt;&lt;<span class="syntax-component">Button</span> variant=<span class="syntax-string">&quot;primary&quot;</span> aria-pressed={saved} onClick={() =&gt; setSaved(!saved)}&gt;{saved ? <span class="syntax-string">&#39;已收藏&#39;</span> : <span class="syntax-string">&#39;收藏作品&#39;</span>}&lt;/<span class="syntax-component">Button</span>&gt;&lt;/<span class="syntax-component">Card</span>.<span class="syntax-component">Actions</span>&gt;&lt;/<span class="syntax-component">Card</span>&gt;
+            &lt;<span class="syntax-component">Card</span>&gt;&lt;<span class="syntax-component">Card</span>.<span class="syntax-component">Header</span>&gt;&lt;<span class="syntax-component">WorkLabel</span>&gt;觀星館推薦&lt;/<span class="syntax-component">WorkLabel</span>&gt;&lt;/<span class="syntax-component">Card</span>.<span class="syntax-component">Header</span>&gt;&lt;<span class="syntax-component">Card</span>.<span class="syntax-component">Body</span>&gt;
+              &lt;<span class="syntax-component">List</span> aria-label=<span class="syntax-string">&quot;範本作品清單&quot;</span>&gt;&lt;<span class="syntax-component">ListItem</span> trailing={&lt;<span class="syntax-component">Badge</span> tone=<span class="syntax-string">&quot;success&quot;</span>&gt;推薦&lt;/<span class="syntax-component">Badge</span>&gt;}&gt;星光書信&lt;/<span class="syntax-component">ListItem</span>&gt;&lt;<span class="syntax-component">ListItem</span>&gt;雨天車站&lt;/<span class="syntax-component">ListItem</span>&gt;&lt;/<span class="syntax-component">List</span>&gt;
+            &lt;/<span class="syntax-component">Card</span>.<span class="syntax-component">Body</span>&gt;&lt;/<span class="syntax-component">Card</span>&gt;
+          &lt;/<span class="syntax-component">Grid</span>&gt;
+        &lt;/<span class="syntax-component">Tabs</span>.<span class="syntax-component">Content</span>&gt;
+        &lt;<span class="syntax-component">Tabs</span>.<span class="syntax-component">Content</span> value=<span class="syntax-string">&quot;later&quot;</span>&gt;&lt;<span class="syntax-component">EmptyState</span> title=<span class="syntax-string">&quot;尚未加入待玩作品&quot;</span> description=<span class="syntax-string">&quot;從作品清單開始收藏。&quot;</span> /&gt;&lt;/<span class="syntax-component">Tabs</span>.<span class="syntax-component">Content</span>&gt;
+      &lt;/<span class="syntax-component">Tabs</span>.<span class="syntax-component">Root</span>&gt;
+      &lt;<span class="syntax-component">Dialog</span>.<span class="syntax-component">Root</span>&gt;&lt;<span class="syntax-component">Dialog</span>.<span class="syntax-component">Trigger</span> asChild&gt;&lt;<span class="syntax-component">Button</span>&gt;開啟範本 <span class="syntax-component">Dialog</span>&lt;/<span class="syntax-component">Button</span>&gt;&lt;/<span class="syntax-component">Dialog</span>.<span class="syntax-component">Trigger</span>&gt;
+        &lt;<span class="syntax-component">Dialog</span>.<span class="syntax-component">Content</span>&gt;&lt;<span class="syntax-component">Dialog</span>.<span class="syntax-component">Title</span>&gt;觀星館的新作品&lt;/<span class="syntax-component">Dialog</span>.<span class="syntax-component">Title</span>&gt;&lt;<span class="syntax-component">Dialog</span>.<span class="syntax-component">Description</span>&gt;立繪與位置由範本 <span class="syntax-component">Theme</span> 提供。&lt;/<span class="syntax-component">Dialog</span>.<span class="syntax-component">Description</span>&gt;
+          &lt;<span class="syntax-component">Field</span> label=<span class="syntax-string">&quot;作品名稱&quot;</span>&gt;&lt;<span class="syntax-component">Input</span> defaultValue=<span class="syntax-string">&quot;星光書信&quot;</span> /&gt;&lt;/<span class="syntax-component">Field</span>&gt;
+          &lt;<span class="syntax-component">Dialog</span>.<span class="syntax-component">Actions</span>&gt;&lt;<span class="syntax-component">Dialog</span>.<span class="syntax-component">Close</span> asChild&gt;&lt;<span class="syntax-component">Button</span> variant=<span class="syntax-string">&quot;primary&quot;</span>&gt;確定&lt;/<span class="syntax-component">Button</span>&gt;&lt;/<span class="syntax-component">Dialog</span>.<span class="syntax-component">Close</span>&gt;&lt;/<span class="syntax-component">Dialog</span>.<span class="syntax-component">Actions</span>&gt;
+        &lt;/<span class="syntax-component">Dialog</span>.<span class="syntax-component">Content</span>&gt;
+      &lt;/<span class="syntax-component">Dialog</span>.<span class="syntax-component">Root</span>&gt;
+    &lt;/<span class="syntax-component">Stack</span>&gt;
+  &lt;/<span class="syntax-component">ThemeProvider</span>&gt;;
+}</code></pre></div><details class="html-details"><summary>HTML 輸出 <span data-html-label>預設主題的初始 DOM</span></summary><div class="code-box"><div class="code-toolbar"><span>HTML</span><button type="button" data-copy>複製</button></div><pre><code>&lt;link rel=&quot;preload&quot; as=&quot;image&quot; href=&quot;./assets/theme-template/assets/guide.webp&quot;/&gt;
+&lt;div class=&quot;moe-theme doc-preview-theme&quot; data-moe-theme=&quot;slice-of-life&quot;&gt;
+  &lt;div class=&quot;moe-theme&quot; data-moe-theme=&quot;starlight-template&quot; style=&quot;--moe-bg:#f1edf9;--moe-surface:#fffdfd;--moe-input:#ffffff;--moe-ink:#302744;--moe-muted:#625672;--moe-border:#8e7fa6;--moe-soft-border:#d8cde8;--moe-accent:#654d90;--moe-on-accent:#ffffff;--moe-tint:#e8def5;--moe-focus:#365bb0;--moe-error:#a52b53;--moe-danger:#a52b53;--moe-on-danger:#ffffff;--moe-ornament:#996820;--moe-shadow:0 12px 28px #513b6d1a;--moe-control-radius:.65rem;--moe-card-radius:1.25rem .35rem 1.25rem .35rem;--moe-dialog-radius:1.4rem .45rem;--moe-motion:180ms;--moe-space-sm:.6rem;--moe-space-md:1rem;padding:20px;border-radius:12px&quot;&gt;
+    &lt;div data-moe-part=&quot;stack&quot; data-moe-owner=&quot;starlight-template&quot; data-wrap=&quot;false&quot; style=&quot;--moe-stack-gap:var(--moe-space-md)&quot;&gt;
+      &lt;strong data-moe-part=&quot;starlight-work-label&quot; data-moe-owner=&quot;starlight-template&quot;&gt;
+        &lt;span data-moe-part=&quot;starlight-work-label-symbol&quot; data-moe-owner=&quot;starlight-template&quot; aria-hidden=&quot;true&quot;&gt;
+          ✧
+        &lt;/span&gt;
+        星見手帳
+      &lt;/strong&gt;
+      &lt;div dir=&quot;ltr&quot; data-orientation=&quot;horizontal&quot; data-moe-part=&quot;tabs&quot; data-moe-owner=&quot;starlight-template&quot; data-layout=&quot;horizontal&quot;&gt;
+        &lt;div role=&quot;tablist&quot; aria-orientation=&quot;horizontal&quot; aria-label=&quot;作品分類&quot; data-moe-part=&quot;tab-list&quot; data-moe-owner=&quot;starlight-template&quot; tabindex=&quot;-1&quot; data-orientation=&quot;horizontal&quot; style=&quot;outline:none&quot;&gt;
+          &lt;button type=&quot;button&quot; role=&quot;tab&quot; aria-selected=&quot;true&quot; aria-controls=&quot;radix-_TemplatePreview-R_2_-content-works&quot; data-state=&quot;active&quot; id=&quot;radix-_TemplatePreview-R_2_-trigger-works&quot; data-moe-part=&quot;tab&quot; data-moe-owner=&quot;starlight-template&quot; aria-label=&quot;收藏&quot; tabindex=&quot;-1&quot; data-orientation=&quot;horizontal&quot; data-radix-collection-item=&quot;&quot;&gt;
+            &lt;span class=&quot;starlight-tab-label&quot;&gt;
+              &lt;span aria-hidden=&quot;true&quot;&gt;
+                ✧
+              &lt;/span&gt;
+              &lt;span&gt;
+                收藏
+              &lt;/span&gt;
+              &lt;span class=&quot;starlight-tab-count&quot; aria-hidden=&quot;true&quot;&gt;
+                2
+              &lt;/span&gt;
+            &lt;/span&gt;
+          &lt;/button&gt;
+          &lt;button type=&quot;button&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot; aria-controls=&quot;radix-_TemplatePreview-R_2_-content-later&quot; data-state=&quot;inactive&quot; id=&quot;radix-_TemplatePreview-R_2_-trigger-later&quot; data-moe-part=&quot;tab&quot; data-moe-owner=&quot;starlight-template&quot; aria-label=&quot;待遊玩&quot; tabindex=&quot;-1&quot; data-orientation=&quot;horizontal&quot; data-radix-collection-item=&quot;&quot;&gt;
+            &lt;span class=&quot;starlight-tab-label&quot;&gt;
+              &lt;span aria-hidden=&quot;true&quot;&gt;
+                ✧
+              &lt;/span&gt;
+              &lt;span&gt;
+                待遊玩
+              &lt;/span&gt;
+              &lt;span class=&quot;starlight-tab-count&quot; aria-hidden=&quot;true&quot;&gt;
+                0
+              &lt;/span&gt;
+            &lt;/span&gt;
+          &lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div data-state=&quot;active&quot; data-orientation=&quot;horizontal&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;radix-_TemplatePreview-R_2_-trigger-works&quot; id=&quot;radix-_TemplatePreview-R_2_-content-works&quot; tabindex=&quot;0&quot; data-moe-part=&quot;tab-panel&quot; data-moe-owner=&quot;starlight-template&quot; style=&quot;animation-duration:0s&quot;&gt;
+          &lt;div data-moe-part=&quot;grid&quot; data-moe-owner=&quot;starlight-template&quot; data-layout=&quot;columns&quot; style=&quot;--moe-grid-columns:1;--moe-grid-columns-md:2;--moe-grid-gap:var(--moe-space-md);margin-block-start:16px&quot;&gt;
+            &lt;article data-moe-part=&quot;card&quot; data-moe-owner=&quot;starlight-template&quot; data-has-character-art=&quot;false&quot;&gt;
+              &lt;span data-moe-part=&quot;card-decoration&quot; data-moe-owner=&quot;starlight-template&quot; aria-hidden=&quot;true&quot; inert=&quot;&quot; data-moe-decoration=&quot;&quot;&gt;
+                &lt;span class=&quot;starlight-card-crest&quot;&gt;
+                  ✧
+                &lt;/span&gt;
+              &lt;/span&gt;
+              &lt;div data-moe-part=&quot;card-header&quot; data-moe-owner=&quot;starlight-template&quot;&gt;
+                &lt;strong data-moe-part=&quot;starlight-work-label&quot; data-moe-owner=&quot;starlight-template&quot;&gt;
+                  &lt;span data-moe-part=&quot;starlight-work-label-symbol&quot; data-moe-owner=&quot;starlight-template&quot; aria-hidden=&quot;true&quot;&gt;
+                    ✧
+                  &lt;/span&gt;
+                  午後咖啡館
+                &lt;/strong&gt;
+              &lt;/div&gt;
+              &lt;div data-moe-part=&quot;card-body&quot; data-moe-owner=&quot;starlight-template&quot;&gt;
+                &lt;div data-moe-part=&quot;stack&quot; data-moe-owner=&quot;starlight-template&quot; data-wrap=&quot;false&quot; style=&quot;--moe-stack-gap:var(--moe-space-sm)&quot;&gt;
+                  &lt;div data-moe-part=&quot;field&quot; data-moe-owner=&quot;starlight-template&quot; data-layout=&quot;stacked&quot;&gt;
+                    &lt;label data-moe-part=&quot;field-label&quot; data-moe-owner=&quot;starlight-template&quot; for=&quot;moe-field-_TemplatePreview-R_39m_&quot;&gt;
+                      遊玩狀態
+                    &lt;/label&gt;
+                    &lt;div data-moe-part=&quot;field-control&quot; data-moe-owner=&quot;starlight-template&quot;&gt;
+                      &lt;button type=&quot;button&quot; role=&quot;combobox&quot; aria-expanded=&quot;false&quot; aria-autocomplete=&quot;none&quot; dir=&quot;ltr&quot; data-state=&quot;closed&quot; id=&quot;moe-field-_TemplatePreview-R_39m_&quot; class=&quot;&quot; data-moe-part=&quot;select-trigger&quot; data-moe-owner=&quot;starlight-template&quot; data-size=&quot;md&quot;&gt;
+                        &lt;span data-moe-part=&quot;select-value&quot; data-moe-owner=&quot;starlight-template&quot; style=&quot;pointer-events:none&quot;&gt;
+                        &lt;/span&gt;
+                        &lt;span aria-hidden=&quot;true&quot; data-moe-part=&quot;select-indicator&quot; data-moe-owner=&quot;starlight-template&quot;&gt;
+                          ▾
+                        &lt;/span&gt;
+                      &lt;/button&gt;
+                      &lt;select aria-hidden=&quot;true&quot; tabindex=&quot;-1&quot; style=&quot;position:absolute;border:0;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);white-space:nowrap;word-wrap:normal&quot;&gt;
+                      &lt;/select&gt;
+                    &lt;/div&gt;
+                  &lt;/div&gt;
+                  &lt;div data-moe-part=&quot;field&quot; data-moe-owner=&quot;starlight-template&quot; data-layout=&quot;inline&quot;&gt;
+                    &lt;label data-moe-part=&quot;field-label&quot; data-moe-owner=&quot;starlight-template&quot; for=&quot;moe-field-_TemplatePreview-R_59m_&quot;&gt;
+                      最愛
+                    &lt;/label&gt;
+                    &lt;div data-moe-part=&quot;field-control&quot; data-moe-owner=&quot;starlight-template&quot;&gt;
+                      &lt;button type=&quot;button&quot; role=&quot;checkbox&quot; aria-checked=&quot;true&quot; data-state=&quot;checked&quot; value=&quot;on&quot; id=&quot;moe-field-_TemplatePreview-R_59m_&quot; data-moe-part=&quot;checkbox&quot; data-moe-owner=&quot;starlight-template&quot; data-size=&quot;md&quot;&gt;
+                        &lt;span data-state=&quot;checked&quot; data-moe-part=&quot;checkbox-indicator&quot; data-moe-owner=&quot;starlight-template&quot; aria-hidden=&quot;true&quot; style=&quot;pointer-events:none&quot;&gt;
+                          &lt;span data-moe-part=&quot;checkbox-check&quot; data-moe-owner=&quot;starlight-template&quot;&gt;
+                            ✦
+                          &lt;/span&gt;
+                          &lt;span data-moe-part=&quot;checkbox-mixed&quot; data-moe-owner=&quot;starlight-template&quot;&gt;
+                            −
+                          &lt;/span&gt;
+                        &lt;/span&gt;
+                      &lt;/button&gt;
+                      &lt;input type=&quot;checkbox&quot; aria-hidden=&quot;true&quot; tabindex=&quot;-1&quot; style=&quot;position:absolute;pointer-events:none;opacity:0;margin:0;transform:translateX(-100%)&quot; checked=&quot;&quot; value=&quot;on&quot;/&gt;
+                    &lt;/div&gt;
+                  &lt;/div&gt;
+                  &lt;div data-moe-part=&quot;field&quot; data-moe-owner=&quot;starlight-template&quot; data-layout=&quot;inline&quot;&gt;
+                    &lt;label data-moe-part=&quot;field-label&quot; data-moe-owner=&quot;starlight-template&quot; for=&quot;moe-field-_TemplatePreview-R_79m_&quot;&gt;
+                      自動同步
+                    &lt;/label&gt;
+                    &lt;div data-moe-part=&quot;field-control&quot; data-moe-owner=&quot;starlight-template&quot;&gt;
+                      &lt;button type=&quot;button&quot; role=&quot;switch&quot; aria-checked=&quot;true&quot; data-state=&quot;checked&quot; value=&quot;on&quot; id=&quot;moe-field-_TemplatePreview-R_79m_&quot; data-moe-part=&quot;switch&quot; data-moe-owner=&quot;starlight-template&quot; data-size=&quot;md&quot;&gt;
+                        &lt;span data-state=&quot;checked&quot; data-moe-part=&quot;switch-thumb&quot; data-moe-owner=&quot;starlight-template&quot; aria-hidden=&quot;true&quot;&gt;
+                          ☾
+                        &lt;/span&gt;
+                      &lt;/button&gt;
+                      &lt;input type=&quot;checkbox&quot; aria-hidden=&quot;true&quot; tabindex=&quot;-1&quot; style=&quot;position:absolute;pointer-events:none;opacity:0;margin:0;transform:translateX(-100%)&quot; checked=&quot;&quot; value=&quot;on&quot;/&gt;
+                    &lt;/div&gt;
+                  &lt;/div&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+              &lt;div data-moe-part=&quot;card-actions&quot; data-moe-owner=&quot;starlight-template&quot;&gt;
+                &lt;button aria-pressed=&quot;false&quot; data-moe-part=&quot;button&quot; data-moe-owner=&quot;starlight-template&quot; type=&quot;button&quot; data-variant=&quot;primary&quot; data-size=&quot;md&quot;&gt;
+                  &lt;span data-moe-part=&quot;button-content&quot; data-moe-owner=&quot;starlight-template&quot;&gt;
+                    收藏作品
+                  &lt;/span&gt;
+                  &lt;span data-moe-part=&quot;button-decoration&quot; data-moe-owner=&quot;starlight-template&quot; aria-hidden=&quot;true&quot; inert=&quot;&quot; data-moe-decoration=&quot;&quot;&gt;
+                    &lt;span class=&quot;starlight-button-star&quot;&gt;
+                      ✦
+                    &lt;/span&gt;
+                  &lt;/span&gt;
+                &lt;/button&gt;
+              &lt;/div&gt;
+            &lt;/article&gt;
+            &lt;article data-moe-part=&quot;card&quot; data-moe-owner=&quot;starlight-template&quot; data-has-character-art=&quot;false&quot;&gt;
+              &lt;span data-moe-part=&quot;card-decoration&quot; data-moe-owner=&quot;starlight-template&quot; aria-hidden=&quot;true&quot; inert=&quot;&quot; data-moe-decoration=&quot;&quot;&gt;
+                &lt;span class=&quot;starlight-card-crest&quot;&gt;
+                  ✧
+                &lt;/span&gt;
+              &lt;/span&gt;
+              &lt;div data-moe-part=&quot;card-header&quot; data-moe-owner=&quot;starlight-template&quot;&gt;
+                &lt;strong data-moe-part=&quot;starlight-work-label&quot; data-moe-owner=&quot;starlight-template&quot;&gt;
+                  &lt;span data-moe-part=&quot;starlight-work-label-symbol&quot; data-moe-owner=&quot;starlight-template&quot; aria-hidden=&quot;true&quot;&gt;
+                    ✧
+                  &lt;/span&gt;
+                  觀星館推薦
+                &lt;/strong&gt;
+              &lt;/div&gt;
+              &lt;div data-moe-part=&quot;card-body&quot; data-moe-owner=&quot;starlight-template&quot;&gt;
+                &lt;div data-moe-part=&quot;list-layout&quot; data-moe-owner=&quot;starlight-template&quot; data-has-character-art=&quot;true&quot;&gt;
+                  &lt;ul aria-label=&quot;範本作品清單&quot; data-moe-part=&quot;list&quot; data-moe-owner=&quot;starlight-template&quot; role=&quot;list&quot; data-density=&quot;compact&quot; data-divider=&quot;true&quot; data-markers=&quot;false&quot;&gt;
+                    &lt;li data-moe-part=&quot;list-item&quot; data-moe-owner=&quot;starlight-template&quot;&gt;
+                      &lt;div data-moe-part=&quot;list-item-layout&quot; data-moe-owner=&quot;starlight-template&quot;&gt;
+                        &lt;div data-moe-part=&quot;list-item-content&quot; data-moe-owner=&quot;starlight-template&quot;&gt;
+                          星光書信
+                        &lt;/div&gt;
+                        &lt;div data-moe-part=&quot;list-item-trailing&quot; data-moe-owner=&quot;starlight-template&quot;&gt;
+                          &lt;span data-moe-part=&quot;badge&quot; data-moe-owner=&quot;starlight-template&quot; data-tone=&quot;success&quot; data-size=&quot;md&quot;&gt;
+                            &lt;span data-moe-part=&quot;badge-label&quot; data-moe-owner=&quot;starlight-template&quot;&gt;
+                              推薦
+                            &lt;/span&gt;
+                          &lt;/span&gt;
+                        &lt;/div&gt;
+                      &lt;/div&gt;
+                    &lt;/li&gt;
+                    &lt;li data-moe-part=&quot;list-item&quot; data-moe-owner=&quot;starlight-template&quot;&gt;
+                      &lt;div data-moe-part=&quot;list-item-layout&quot; data-moe-owner=&quot;starlight-template&quot;&gt;
+                        &lt;div data-moe-part=&quot;list-item-content&quot; data-moe-owner=&quot;starlight-template&quot;&gt;
+                          雨天車站
+                        &lt;/div&gt;
+                      &lt;/div&gt;
+                    &lt;/li&gt;
+                  &lt;/ul&gt;
+                  &lt;div data-moe-part=&quot;list-character-art&quot; data-moe-owner=&quot;starlight-template&quot;&gt;
+                    &lt;img src=&quot;./assets/theme-template/assets/guide.webp&quot; alt=&quot;觀星館員&quot;/&gt;
+                  &lt;/div&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+            &lt;/article&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div data-state=&quot;inactive&quot; data-orientation=&quot;horizontal&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;radix-_TemplatePreview-R_2_-trigger-later&quot; hidden=&quot;&quot; id=&quot;radix-_TemplatePreview-R_2_-content-later&quot; tabindex=&quot;0&quot; data-moe-part=&quot;tab-panel&quot; data-moe-owner=&quot;starlight-template&quot;&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;button aria-haspopup=&quot;dialog&quot; aria-expanded=&quot;false&quot; data-state=&quot;closed&quot; data-moe-part=&quot;button&quot; data-moe-owner=&quot;starlight-template&quot; data-moe-dialog-trigger=&quot;&quot; type=&quot;button&quot; data-variant=&quot;secondary&quot; data-size=&quot;md&quot;&gt;
+        &lt;span data-moe-part=&quot;button-content&quot; data-moe-owner=&quot;starlight-template&quot;&gt;
+          開啟範本 Dialog
+        &lt;/span&gt;
+        &lt;span data-moe-part=&quot;button-decoration&quot; data-moe-owner=&quot;starlight-template&quot; aria-hidden=&quot;true&quot; inert=&quot;&quot; data-moe-decoration=&quot;&quot;&gt;
+          &lt;span class=&quot;starlight-button-star&quot;&gt;
+            ✦
+          &lt;/span&gt;
+        &lt;/span&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div></details><details class="html-details expanded-html" hidden><summary>展開的浮層 HTML <span>最近一次開啟時的 DOM</span></summary><div class="code-box"><div class="code-toolbar"><span>HTML</span><button type="button" data-copy>複製</button></div><pre><code></code></pre></div></details></div></section></section>
+<section class="doc-section" id="tokens"><h2>定義 Theme 與 semantic tokens</h2><p>建立一個符合 <a class="type-link" href="./types.html#type-Theme"><code>Theme</code></a> 的物件。<code>id</code> 是 CSS scope 及主題識別值，應取唯一名稱。<code>label</code> 是主題的顯示名稱。<code>tokens</code> 定義共用 CSS custom properties，<code>components</code> 提供各元件的預設設定。範本以 <code>satisfies Theme</code> 檢查配置。</p>
+<div class="code-box"><div class="code-toolbar"><span>TSX</span><button type="button" data-copy>複製</button></div><pre><code><span class="syntax-keyword">import</span> <span class="syntax-keyword">type</span> { <span class="syntax-component">Theme</span> } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;moe-ui&#39;</span>;
+<span class="syntax-keyword">import</span> <span class="syntax-string">&#39;./theme.css&#39;</span>;
+
+<span class="syntax-keyword">export</span> <span class="syntax-keyword">const</span> myTheme = {
+  id: <span class="syntax-string">&#39;my-theme&#39;</span>,
+  label: <span class="syntax-string">&#39;My Theme&#39;</span>,
+  tokens: {
+    <span class="syntax-string">&#39;--moe-bg&#39;</span>: <span class="syntax-string">&#39;#faf7fc&#39;</span>,
+    <span class="syntax-string">&#39;--moe-accent&#39;</span>: <span class="syntax-string">&#39;#654d90&#39;</span>,
+    <span class="syntax-string">&#39;--moe-on-accent&#39;</span>: <span class="syntax-string">&#39;#fff&#39;</span>,
+    <span class="syntax-string">&#39;--moe-control-radius&#39;</span>: <span class="syntax-string">&#39;.75rem&#39;</span>,
+  },
+} <span class="syntax-keyword">satisfies</span> <span class="syntax-component">Theme</span>;</code></pre></div>
+<h3>常用 token 分組</h3><div class="table-scroll"><table><thead><tr><th>類別</th><th>常用 token</th><th>影響範圍</th></tr></thead><tbody>
+<tr><th>表面與文字</th><td><code>--moe-bg, --moe-surface, --moe-input, --moe-ink, --moe-muted</code></td><td>主題背景、容器、欄位與文字。</td></tr>
+<tr><th>操作與狀態</th><td><code>--moe-accent, --moe-on-accent, --moe-tint, --moe-focus, --moe-error, --moe-danger, --moe-on-danger</code></td><td>主要操作、選取、鍵盤焦點及錯誤。回饋元件另有 tone tokens。</td></tr>
+<tr><th>輪廓與裝飾</th><td><code>--moe-border, --moe-soft-border, --moe-ornament, --moe-shadow, --moe-control-radius, --moe-card-radius, --moe-dialog-radius</code></td><td>元件邊框、陰影與角落。</td></tr>
+<tr><th>字型與排版</th><td><code>--moe-font-body, --moe-font-title, --moe-title-weight, --moe-space-*, --moe-container-*</code></td><td>字體、容器、標題及 spacing。</td></tr>
+<tr><th>立繪與動效</th><td><code>--moe-character-art-width, --moe-stage-offset, --moe-motion, --moe-ease</code></td><td>Dialog 立繪寬度、stage 位移與轉場。</td></tr>
+</tbody></table></div><p>完整名稱及預設值見 <a href="./theme.html#props">Theme 的 CSS tokens 表</a>，其接受的值見 <a class="type-link" href="./types.html#type-ThemeTokens"><code>ThemeTokens</code></a>。</p>
+<h3>設定優先順序</h3><p>核心 CSS 使用 <code>@layer moe-base</code> 定義預設值。作者可直接在自己的 CSS 設定 tokens，或透過 <code>Theme.tokens</code> 注入 provider 的 inline style。相同 token 在一般 CSS 與 inline style 同時設定時，inline style 優先。<code>ThemeProvider.style</code> 再覆寫 <code>Theme.tokens</code>；個別元件也可在自己的部位設定較局部的值。</p>
+<div class="code-box"><div class="code-toolbar"><span>CSS</span><button type="button" data-copy>複製</button></div><pre><code>[data-moe-theme=&#39;my-theme&#39;] {
+  color-scheme: light;
+  --moe-space-md: 1.25rem;
+  --moe-card-radius: 1.25rem .35rem;
+}</code></pre></div>
+<p>複製既有 Theme 定義也是一種起點。變更 <code>id</code> 後，需同步修改或補上 CSS 的主題 selector，因為原本的樣式規則仍綁定原 id。每個 ThemeProvider 會由核心 CSS 定義自身的共用 token 預設值。</p></section>
+<section class="doc-section" id="parts"><h2>使用公開 CSS Parts 與狀態</h2><p>各元件使用 <code>data-moe-part</code> 為可造型的部位命名，例如 button、card-header、dialog-character-art。搭配 <code>data-moe-owner</code>（最近 ThemeProvider 的 id）限定樣式作用範圍，包含巢狀主題與其浮層。若只是自訂主題根容器，使用 <code>data-moe-theme</code>。複製範本改名時，這兩種 selector 都要對應新的 id。</p>
+<div class="code-box"><div class="code-toolbar"><span>CSS</span><button type="button" data-copy>複製</button></div><pre><code>[data-moe-owner=&#39;my-theme&#39;][data-moe-part=&#39;button&#39;] {
+  border-radius: .75rem .25rem;
+}
+[data-moe-owner=&#39;my-theme&#39;][data-moe-part=&#39;button&#39;][data-variant=&#39;primary&#39;] {
+  background: linear-gradient(140deg, #7257a0, var(--moe-accent));
+}
+[data-moe-owner=&#39;my-theme&#39;][data-moe-part=&#39;tab&#39;][data-state=&#39;active&#39;] {
+  box-shadow: inset 0 -3px var(--moe-accent);
+}
+[data-moe-owner=&#39;my-theme&#39;][data-moe-part=&#39;input&#39;][data-invalid=&#39;true&#39;] {
+  border-color: var(--moe-error);
+}</code></pre></div>
+<p>公開屬性可依元件辨識不同互動狀態。例如 Button 的 <code>data-variant</code>／<code>data-size</code>／<code>data-loading</code>，Tabs、Checkbox、Switch 的 <code>data-state</code>，Select 的 <code>data-highlighted</code>，表單的 <code>data-invalid</code>，回饋元件的 <code>data-tone</code>，ListItem 的 <code>data-selected</code>。保留原本 <code>:focus-visible</code>、disabled 與錯誤狀態的可辨識性。</p><h3>查找各元件的公開部位與擴充方式</h3><div class="part-list"><a class="type-link" href="./container.html#customization"><code>Container</code></a><a class="type-link" href="./stack.html#customization"><code>Stack</code></a><a class="type-link" href="./grid.html#customization"><code>Grid</code></a><a class="type-link" href="./list.html#customization"><code>List</code></a><a class="type-link" href="./button.html#customization"><code>Button</code></a><a class="type-link" href="./icon-button.html#customization"><code>IconButton</code></a><a class="type-link" href="./card.html#customization"><code>Card</code></a><a class="type-link" href="./tabs.html#customization"><code>Tabs</code></a><a class="type-link" href="./dialog.html#customization"><code>Dialog</code></a><a class="type-link" href="./field.html#customization"><code>Field</code></a><a class="type-link" href="./input.html#customization"><code>Input</code></a><a class="type-link" href="./textarea.html#customization"><code>Textarea</code></a><a class="type-link" href="./select.html#customization"><code>Select</code></a><a class="type-link" href="./checkbox.html#customization"><code>Checkbox</code></a><a class="type-link" href="./switch.html#customization"><code>Switch</code></a><a class="type-link" href="./badge.html#customization"><code>Badge</code></a><a class="type-link" href="./alert.html#customization"><code>Alert</code></a><a class="type-link" href="./loading.html#customization"><code>Loading</code></a><a class="type-link" href="./empty-state.html#customization"><code>EmptyState</code></a><a class="type-link" href="./toast.html#customization"><code>Toast</code></a></div></section>
+<section class="doc-section" id="slots"><h2>元件預設值與視覺插槽</h2><p>使用 <code>Theme.components</code> 設定整個主題的元件預設值，支援欄位統一見 <a class="type-link" href="./types.html#type-ComponentThemeMap"><code>ComponentThemeMap</code></a>。應用端仍可依元件 Props 針對實例調整。</p>
+<div class="table-scroll"><table><thead><tr><th>能力</th><th>設定鍵</th><th>使用方式</th></tr></thead><tbody>
+<tr><th>排版</th><td><code>container, stack, grid, gridItem, list</code></td><td>預設寬度、間距、欄數、清單密度或分隔線等。</td></tr>
+<tr><th>裝飾</th><td><code>decoration</code></td><td>Button、IconButton、Card、ListItem、Field、Input、Textarea、Select、Checkbox、Switch、Badge、Alert、Toast、Loading、EmptyState。接受 ReactNode。</td></tr>
+<tr><th>角色立繪</th><td><code>characterArt</code></td><td><a href="./card.html#customization">Card</a>、<a href="./list.html#customization">List</a>、<a href="./dialog.html#customization">Dialog</a>、<a href="./alert.html#customization">Alert</a>、<a href="./toast.html#customization">Toast</a>、<a href="./loading.html#customization">Loading</a>、<a href="./empty-state.html#customization">EmptyState</a>。</td></tr>
+<tr><th>內部標記</th><td><code>indicator, itemIndicator, checkedIndicator, indeterminateIndicator, thumb, icon</code></td><td>Select、Checkbox、Switch、Badge、Loading、Alert、Toast、EmptyState 提供各自的標記或圖示欄位。</td></tr>
+<tr><th>版型與標籤</th><td><code>tabs.layout, tabs.renderLabel, dialog.presentation</code></td><td>Tabs 橫向／rail 排列、分類標籤渲染；Dialog standard／stage 版型。</td></tr></tbody></table></div>
+<h3>角色立繪</h3><p><a class="type-link" href="./types.html#type-CharacterArt"><code>CharacterArt</code></a> 包含 <code>src</code>、選用的 <code>alt</code> 與 <code>label</code>。<code>src</code> 可使用匯入的 WebP/PNG 或 URL，建議使用透明底立繪。純裝飾圖可令 alt 為空字串；重要資訊應有等價文字。<a class="type-link" href="./types.html#type-DialogCharacterArt"><code>DialogCharacterArt</code></a> 額外接受 <code>side: 'left' | 'right'</code>；實例 side 優先，其次為主題立繪的 side，最後為 right。Dialog 版型透過 <code>presentation</code> 設定。立繪寬度可由 token 與公開部位 CSS 調整；其他元件的立繪樣式依各自公開 parts 自訂。</p>
+<div class="code-box"><div class="code-toolbar"><span>TSX</span><button type="button" data-copy>複製</button></div><pre><code><span class="syntax-keyword">import</span> guide <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;./assets/guide.webp&#39;</span>;
+<span class="syntax-keyword">import</span> <span class="syntax-keyword">type</span> { <span class="syntax-component">Theme</span> } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;moe-ui&#39;</span>;
+
+<span class="syntax-keyword">const</span> characterArt = { src: guide, alt: <span class="syntax-string">&#39;觀星館員&#39;</span> };
+<span class="syntax-keyword">const</span> myTheme: <span class="syntax-component">Theme</span> = {
+  id: <span class="syntax-string">&#39;my-theme&#39;</span>, label: <span class="syntax-string">&#39;My Theme&#39;</span>,
+  components: {
+    dialog: { characterArt: { ...characterArt, side: <span class="syntax-string">&#39;left&#39;</span> }, presentation: <span class="syntax-string">&#39;standard&#39;</span> },
+    list: { characterArt, density: <span class="syntax-string">&#39;compact&#39;</span>, divider: <span class="syntax-keyword">true</span> },
+    button: { decoration: &lt;span&gt;✦&lt;/span&gt; },
+  },
+};</code></pre></div>
+<h3>實例覆寫與清空</h3><p>一般插槽在 prop 為 <code>undefined</code> 時使用目前 Theme 的預設值；提供新值即可覆寫，<code>null</code> 可清空支援此值的 characterArt 或 decoration。IconButton 若未設定自己的 decoration，還會使用 Button 的預設 decoration。Alert、Toast、EmptyState 的角色立繪優先於 icon；Loading 依序使用角色、indicator 或預設 spinner。Decoration 為純裝飾區域，使用 aria-hidden、inert，互動操作應透過元件的內容或 actions 等正常插槽提供。 若主題使用 decoration 繪製按鈕底色或外框，請為實例清空或替換該插槽時提供可辨識的 CSS 底色與邊框。</p>
+<p>Tabs 的 <a class="type-link" href="./types.html#type-TabOption"><code>TabOption</code></a> 會提供給 <code>renderLabel</code>；若 Trigger 已指定 children，會直接使用 children。請確保標籤的文字及可存取名稱清楚。</p>
+<section class="example" id="TemplateOverrides"><h3>預設角色、替換角色與清空</h3><p>選擇任一模式，再開啟 Dialog，觀察 List 的立繪、Dialog 的立繪及其位置，以及按鈕裝飾。</p><div class="example-frame"><div class="preview" data-preview="TemplateOverrides"><link rel="preload" as="image" href="./assets/theme-template/assets/guide.webp"/><div class="moe-theme doc-preview-theme" data-moe-theme="slice-of-life"><div class="moe-theme" data-moe-theme="starlight-template" style="--moe-bg:#f1edf9;--moe-surface:#fffdfd;--moe-input:#ffffff;--moe-ink:#302744;--moe-muted:#625672;--moe-border:#8e7fa6;--moe-soft-border:#d8cde8;--moe-accent:#654d90;--moe-on-accent:#ffffff;--moe-tint:#e8def5;--moe-focus:#365bb0;--moe-error:#a52b53;--moe-danger:#a52b53;--moe-on-danger:#ffffff;--moe-ornament:#996820;--moe-shadow:0 12px 28px #513b6d1a;--moe-control-radius:.65rem;--moe-card-radius:1.25rem .35rem 1.25rem .35rem;--moe-dialog-radius:1.4rem .45rem;--moe-motion:180ms;--moe-space-sm:.6rem;--moe-space-md:1rem;padding:20px;border-radius:12px"><div data-moe-part="stack" data-moe-owner="starlight-template" data-wrap="false" style="--moe-stack-gap:var(--moe-space-md)"><div role="group" aria-label="插槽設定" data-moe-part="stack" data-moe-owner="starlight-template" data-wrap="true" style="--moe-stack-direction:row;--moe-stack-gap:var(--moe-space-xs)"><button aria-pressed="true" data-moe-part="button" data-moe-owner="starlight-template" type="button" data-variant="secondary" data-size="sm"><span data-moe-part="button-content" data-moe-owner="starlight-template">Theme 預設</span><span data-moe-part="button-decoration" data-moe-owner="starlight-template" aria-hidden="true" inert="" data-moe-decoration=""><span class="starlight-button-star">✦</span></span></button><button aria-pressed="false" data-moe-part="button" data-moe-owner="starlight-template" type="button" data-variant="secondary" data-size="sm"><span data-moe-part="button-content" data-moe-owner="starlight-template">實例覆寫</span><span data-moe-part="button-decoration" data-moe-owner="starlight-template" aria-hidden="true" inert="" data-moe-decoration=""><span class="starlight-button-star">✦</span></span></button><button aria-pressed="false" data-moe-part="button" data-moe-owner="starlight-template" type="button" data-variant="secondary" data-size="sm"><span data-moe-part="button-content" data-moe-owner="starlight-template">清除插槽</span><span data-moe-part="button-decoration" data-moe-owner="starlight-template" aria-hidden="true" inert="" data-moe-decoration=""><span class="starlight-button-star">✦</span></span></button></div><div data-moe-part="list-layout" data-moe-owner="starlight-template" data-has-character-art="true"><ul aria-label="角色插槽範例" data-moe-part="list" data-moe-owner="starlight-template" role="list" data-density="compact" data-divider="true" data-markers="false"><li data-moe-part="list-item" data-moe-owner="starlight-template"><div data-moe-part="list-item-layout" data-moe-owner="starlight-template"><div data-moe-part="list-item-content" data-moe-owner="starlight-template">午後咖啡館</div></div></li><li data-moe-part="list-item" data-moe-owner="starlight-template"><div data-moe-part="list-item-layout" data-moe-owner="starlight-template"><div data-moe-part="list-item-content" data-moe-owner="starlight-template">星光書信</div></div></li></ul><div data-moe-part="list-character-art" data-moe-owner="starlight-template"><img src="./assets/theme-template/assets/guide.webp" alt="觀星館員"/></div></div><button aria-haspopup="dialog" aria-expanded="false" data-state="closed" data-moe-part="button" data-moe-owner="starlight-template" data-moe-dialog-trigger="" type="button" data-variant="primary" data-size="md"><span data-moe-part="button-content" data-moe-owner="starlight-template">檢視立繪與裝飾</span><span data-moe-part="button-decoration" data-moe-owner="starlight-template" aria-hidden="true" inert="" data-moe-decoration=""><span class="starlight-button-star">✦</span></span></button></div></div></div></div><div class="code-box"><div class="code-toolbar"><span>TSX</span><button type="button" data-copy>複製</button></div><pre><code><span class="syntax-keyword">import</span> { useState } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;react&#39;</span>;
+<span class="syntax-keyword">import</span> { <span class="syntax-component">Button</span>, <span class="syntax-component">Dialog</span>, <span class="syntax-component">List</span>, <span class="syntax-component">ListItem</span>, <span class="syntax-component">Stack</span>, <span class="syntax-component">ThemeProvider</span> } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;moe-ui&#39;</span>;
+<span class="syntax-keyword">import</span> { guestArt, starlightTheme } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;./theme.js&#39;</span>;
+
+<span class="syntax-keyword">export</span> <span class="syntax-keyword">function</span> <span class="syntax-component">TemplateOverrides</span>() {
+  <span class="syntax-keyword">const</span> [mode, setMode] = useState&lt;<span class="syntax-string">&#39;theme&#39;</span> | <span class="syntax-string">&#39;instance&#39;</span> | <span class="syntax-string">&#39;none&#39;</span>&gt;(<span class="syntax-string">&#39;theme&#39;</span>);
+  <span class="syntax-keyword">const</span> characterArt = mode === <span class="syntax-string">&#39;theme&#39;</span> ? <span class="syntax-keyword">undefined</span> : mode === <span class="syntax-string">&#39;instance&#39;</span> ? guestArt : <span class="syntax-keyword">null</span>;
+  <span class="syntax-keyword">const</span> decoration = mode === <span class="syntax-string">&#39;theme&#39;</span> ? <span class="syntax-keyword">undefined</span> : mode === <span class="syntax-string">&#39;instance&#39;</span> ? &lt;span className=<span class="syntax-string">&quot;starlight-button-star&quot;</span>&gt;☾&lt;/span&gt; : <span class="syntax-keyword">null</span>;
+  <span class="syntax-keyword">return</span> &lt;<span class="syntax-component">ThemeProvider</span> theme={starlightTheme} style={{ padding: <span class="syntax-number">20</span>, borderRadius: <span class="syntax-number">12</span> }}&gt;
+    &lt;<span class="syntax-component">Stack</span> gap=<span class="syntax-string">&quot;md&quot;</span>&gt;
+      &lt;<span class="syntax-component">Stack</span> direction=<span class="syntax-string">&quot;row&quot;</span> gap=<span class="syntax-string">&quot;xs&quot;</span> wrap role=<span class="syntax-string">&quot;group&quot;</span> aria-label=<span class="syntax-string">&quot;插槽設定&quot;</span>&gt;
+        &lt;<span class="syntax-component">Button</span> size=<span class="syntax-string">&quot;sm&quot;</span> onClick={() =&gt; setMode(<span class="syntax-string">&#39;theme&#39;</span>)} aria-pressed={mode === <span class="syntax-string">&#39;theme&#39;</span>}&gt;<span class="syntax-component">Theme</span> 預設&lt;/<span class="syntax-component">Button</span>&gt;
+        &lt;<span class="syntax-component">Button</span> size=<span class="syntax-string">&quot;sm&quot;</span> onClick={() =&gt; setMode(<span class="syntax-string">&#39;instance&#39;</span>)} aria-pressed={mode === <span class="syntax-string">&#39;instance&#39;</span>}&gt;實例覆寫&lt;/<span class="syntax-component">Button</span>&gt;
+        &lt;<span class="syntax-component">Button</span> size=<span class="syntax-string">&quot;sm&quot;</span> onClick={() =&gt; setMode(<span class="syntax-string">&#39;none&#39;</span>)} aria-pressed={mode === <span class="syntax-string">&#39;none&#39;</span>}&gt;清除插槽&lt;/<span class="syntax-component">Button</span>&gt;
+      &lt;/<span class="syntax-component">Stack</span>&gt;
+      &lt;<span class="syntax-component">List</span> characterArt={characterArt} aria-label=<span class="syntax-string">&quot;角色插槽範例&quot;</span>&gt;&lt;<span class="syntax-component">ListItem</span>&gt;午後咖啡館&lt;/<span class="syntax-component">ListItem</span>&gt;&lt;<span class="syntax-component">ListItem</span>&gt;星光書信&lt;/<span class="syntax-component">ListItem</span>&gt;&lt;/<span class="syntax-component">List</span>&gt;
+      &lt;<span class="syntax-component">Dialog</span>.<span class="syntax-component">Root</span>&gt;&lt;<span class="syntax-component">Dialog</span>.<span class="syntax-component">Trigger</span> asChild&gt;&lt;<span class="syntax-component">Button</span> variant=<span class="syntax-string">&quot;primary&quot;</span> decoration={decoration}&gt;檢視立繪與裝飾&lt;/<span class="syntax-component">Button</span>&gt;&lt;/<span class="syntax-component">Dialog</span>.<span class="syntax-component">Trigger</span>&gt;
+        &lt;<span class="syntax-component">Dialog</span>.<span class="syntax-component">Content</span> characterArt={characterArt}&gt;&lt;<span class="syntax-component">Dialog</span>.<span class="syntax-component">Title</span>&gt;實例設定&lt;/<span class="syntax-component">Dialog</span>.<span class="syntax-component">Title</span>&gt;&lt;<span class="syntax-component">Dialog</span>.<span class="syntax-component">Description</span>&gt;目前模式同時套用於清單、<span class="syntax-component">Dialog</span> 及觸發按鈕。&lt;/<span class="syntax-component">Dialog</span>.<span class="syntax-component">Description</span>&gt;
+          &lt;<span class="syntax-component">Dialog</span>.<span class="syntax-component">Actions</span>&gt;&lt;<span class="syntax-component">Dialog</span>.<span class="syntax-component">Close</span> asChild&gt;&lt;<span class="syntax-component">Button</span>&gt;關閉&lt;/<span class="syntax-component">Button</span>&gt;&lt;/<span class="syntax-component">Dialog</span>.<span class="syntax-component">Close</span>&gt;&lt;/<span class="syntax-component">Dialog</span>.<span class="syntax-component">Actions</span>&gt;
+        &lt;/<span class="syntax-component">Dialog</span>.<span class="syntax-component">Content</span>&gt;
+      &lt;/<span class="syntax-component">Dialog</span>.<span class="syntax-component">Root</span>&gt;
+    &lt;/<span class="syntax-component">Stack</span>&gt;
+  &lt;/<span class="syntax-component">ThemeProvider</span>&gt;;
+}</code></pre></div><details class="html-details"><summary>HTML 輸出 <span data-html-label>預設主題的初始 DOM</span></summary><div class="code-box"><div class="code-toolbar"><span>HTML</span><button type="button" data-copy>複製</button></div><pre><code>&lt;link rel=&quot;preload&quot; as=&quot;image&quot; href=&quot;./assets/theme-template/assets/guide.webp&quot;/&gt;
+&lt;div class=&quot;moe-theme doc-preview-theme&quot; data-moe-theme=&quot;slice-of-life&quot;&gt;
+  &lt;div class=&quot;moe-theme&quot; data-moe-theme=&quot;starlight-template&quot; style=&quot;--moe-bg:#f1edf9;--moe-surface:#fffdfd;--moe-input:#ffffff;--moe-ink:#302744;--moe-muted:#625672;--moe-border:#8e7fa6;--moe-soft-border:#d8cde8;--moe-accent:#654d90;--moe-on-accent:#ffffff;--moe-tint:#e8def5;--moe-focus:#365bb0;--moe-error:#a52b53;--moe-danger:#a52b53;--moe-on-danger:#ffffff;--moe-ornament:#996820;--moe-shadow:0 12px 28px #513b6d1a;--moe-control-radius:.65rem;--moe-card-radius:1.25rem .35rem 1.25rem .35rem;--moe-dialog-radius:1.4rem .45rem;--moe-motion:180ms;--moe-space-sm:.6rem;--moe-space-md:1rem;padding:20px;border-radius:12px&quot;&gt;
+    &lt;div data-moe-part=&quot;stack&quot; data-moe-owner=&quot;starlight-template&quot; data-wrap=&quot;false&quot; style=&quot;--moe-stack-gap:var(--moe-space-md)&quot;&gt;
+      &lt;div role=&quot;group&quot; aria-label=&quot;插槽設定&quot; data-moe-part=&quot;stack&quot; data-moe-owner=&quot;starlight-template&quot; data-wrap=&quot;true&quot; style=&quot;--moe-stack-direction:row;--moe-stack-gap:var(--moe-space-xs)&quot;&gt;
+        &lt;button aria-pressed=&quot;true&quot; data-moe-part=&quot;button&quot; data-moe-owner=&quot;starlight-template&quot; type=&quot;button&quot; data-variant=&quot;secondary&quot; data-size=&quot;sm&quot;&gt;
+          &lt;span data-moe-part=&quot;button-content&quot; data-moe-owner=&quot;starlight-template&quot;&gt;
+            Theme 預設
+          &lt;/span&gt;
+          &lt;span data-moe-part=&quot;button-decoration&quot; data-moe-owner=&quot;starlight-template&quot; aria-hidden=&quot;true&quot; inert=&quot;&quot; data-moe-decoration=&quot;&quot;&gt;
+            &lt;span class=&quot;starlight-button-star&quot;&gt;
+              ✦
+            &lt;/span&gt;
+          &lt;/span&gt;
+        &lt;/button&gt;
+        &lt;button aria-pressed=&quot;false&quot; data-moe-part=&quot;button&quot; data-moe-owner=&quot;starlight-template&quot; type=&quot;button&quot; data-variant=&quot;secondary&quot; data-size=&quot;sm&quot;&gt;
+          &lt;span data-moe-part=&quot;button-content&quot; data-moe-owner=&quot;starlight-template&quot;&gt;
+            實例覆寫
+          &lt;/span&gt;
+          &lt;span data-moe-part=&quot;button-decoration&quot; data-moe-owner=&quot;starlight-template&quot; aria-hidden=&quot;true&quot; inert=&quot;&quot; data-moe-decoration=&quot;&quot;&gt;
+            &lt;span class=&quot;starlight-button-star&quot;&gt;
+              ✦
+            &lt;/span&gt;
+          &lt;/span&gt;
+        &lt;/button&gt;
+        &lt;button aria-pressed=&quot;false&quot; data-moe-part=&quot;button&quot; data-moe-owner=&quot;starlight-template&quot; type=&quot;button&quot; data-variant=&quot;secondary&quot; data-size=&quot;sm&quot;&gt;
+          &lt;span data-moe-part=&quot;button-content&quot; data-moe-owner=&quot;starlight-template&quot;&gt;
+            清除插槽
+          &lt;/span&gt;
+          &lt;span data-moe-part=&quot;button-decoration&quot; data-moe-owner=&quot;starlight-template&quot; aria-hidden=&quot;true&quot; inert=&quot;&quot; data-moe-decoration=&quot;&quot;&gt;
+            &lt;span class=&quot;starlight-button-star&quot;&gt;
+              ✦
+            &lt;/span&gt;
+          &lt;/span&gt;
+        &lt;/button&gt;
+      &lt;/div&gt;
+      &lt;div data-moe-part=&quot;list-layout&quot; data-moe-owner=&quot;starlight-template&quot; data-has-character-art=&quot;true&quot;&gt;
+        &lt;ul aria-label=&quot;角色插槽範例&quot; data-moe-part=&quot;list&quot; data-moe-owner=&quot;starlight-template&quot; role=&quot;list&quot; data-density=&quot;compact&quot; data-divider=&quot;true&quot; data-markers=&quot;false&quot;&gt;
+          &lt;li data-moe-part=&quot;list-item&quot; data-moe-owner=&quot;starlight-template&quot;&gt;
+            &lt;div data-moe-part=&quot;list-item-layout&quot; data-moe-owner=&quot;starlight-template&quot;&gt;
+              &lt;div data-moe-part=&quot;list-item-content&quot; data-moe-owner=&quot;starlight-template&quot;&gt;
+                午後咖啡館
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/li&gt;
+          &lt;li data-moe-part=&quot;list-item&quot; data-moe-owner=&quot;starlight-template&quot;&gt;
+            &lt;div data-moe-part=&quot;list-item-layout&quot; data-moe-owner=&quot;starlight-template&quot;&gt;
+              &lt;div data-moe-part=&quot;list-item-content&quot; data-moe-owner=&quot;starlight-template&quot;&gt;
+                星光書信
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/li&gt;
+        &lt;/ul&gt;
+        &lt;div data-moe-part=&quot;list-character-art&quot; data-moe-owner=&quot;starlight-template&quot;&gt;
+          &lt;img src=&quot;./assets/theme-template/assets/guide.webp&quot; alt=&quot;觀星館員&quot;/&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;button aria-haspopup=&quot;dialog&quot; aria-expanded=&quot;false&quot; data-state=&quot;closed&quot; data-moe-part=&quot;button&quot; data-moe-owner=&quot;starlight-template&quot; data-moe-dialog-trigger=&quot;&quot; type=&quot;button&quot; data-variant=&quot;primary&quot; data-size=&quot;md&quot;&gt;
+        &lt;span data-moe-part=&quot;button-content&quot; data-moe-owner=&quot;starlight-template&quot;&gt;
+          檢視立繪與裝飾
+        &lt;/span&gt;
+        &lt;span data-moe-part=&quot;button-decoration&quot; data-moe-owner=&quot;starlight-template&quot; aria-hidden=&quot;true&quot; inert=&quot;&quot; data-moe-decoration=&quot;&quot;&gt;
+          &lt;span class=&quot;starlight-button-star&quot;&gt;
+            ✦
+          &lt;/span&gt;
+        &lt;/span&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div></details><details class="html-details expanded-html" hidden><summary>展開的浮層 HTML <span>最近一次開啟時的 DOM</span></summary><div class="code-box"><div class="code-toolbar"><span>HTML</span><button type="button" data-copy>複製</button></div><pre><code></code></pre></div></details></div></section></section>
+<section class="doc-section" id="scope"><h2>同頁多套 Theme、巢狀 Theme 與 Portal</h2><p>ThemeProvider 會建立自己的 data-moe-theme 容器；Moe UI 元件讀取最近的 ThemeProvider，所以同頁可以載入數個主題。Dialog、Select 與 Toast 的浮層也會掛載在對應的主題範圍，維持正確 tokens、parts 與角色預設值。切換 theme prop 時可保留原本 React 元件的狀態。</p>
+<p>自製 portal 元件可使用 <code>useMoeTheme().portal</code> 取得最近 provider 的 DOM 節點；第一次 render 可能為 null，應等容器掛載後才建立 portal。</p><div class="code-box"><div class="code-toolbar"><span>TSX</span><button type="button" data-copy>複製</button></div><pre><code><span class="syntax-keyword">import</span> { createPortal } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;react-dom&#39;</span>;
+<span class="syntax-keyword">import</span> { useMoePart, useMoeTheme } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;moe-ui&#39;</span>;
+
+<span class="syntax-keyword">function</span> <span class="syntax-component">MyOverlay</span>() {
+  <span class="syntax-keyword">const</span> { portal } = useMoeTheme();
+  <span class="syntax-keyword">const</span> part = useMoePart(<span class="syntax-string">&#39;my-overlay&#39;</span>);
+  <span class="syntax-keyword">return</span> portal ? createPortal(&lt;div {...part}&gt;自訂浮層&lt;/div&gt;, portal) : <span class="syntax-keyword">null</span>;
+}</code></pre></div>
+<section class="example" id="TemplateScope"><h3>內外兩層 Theme 與浮層</h3><p>輸入作品名稱並切換內層 Theme，外層維持 Starlight。開啟內層 Dialog、Select 與 Toast，觀察浮層是否套用內層主題。</p><div class="example-frame"><div class="preview" data-preview="TemplateScope"><div class="moe-theme doc-preview-theme" data-moe-theme="slice-of-life"><div class="moe-theme" data-moe-theme="starlight-template" style="--moe-bg:#f1edf9;--moe-surface:#fffdfd;--moe-input:#ffffff;--moe-ink:#302744;--moe-muted:#625672;--moe-border:#8e7fa6;--moe-soft-border:#d8cde8;--moe-accent:#654d90;--moe-on-accent:#ffffff;--moe-tint:#e8def5;--moe-focus:#365bb0;--moe-error:#a52b53;--moe-danger:#a52b53;--moe-on-danger:#ffffff;--moe-ornament:#996820;--moe-shadow:0 12px 28px #513b6d1a;--moe-control-radius:.65rem;--moe-card-radius:1.25rem .35rem 1.25rem .35rem;--moe-dialog-radius:1.4rem .45rem;--moe-motion:180ms;--moe-space-sm:.6rem;--moe-space-md:1rem;padding:20px;border-radius:12px"><div data-moe-part="stack" data-moe-owner="starlight-template" data-wrap="false" style="--moe-stack-gap:var(--moe-space-md)"><strong data-moe-part="starlight-work-label" data-moe-owner="starlight-template"><span data-moe-part="starlight-work-label-symbol" data-moe-owner="starlight-template" aria-hidden="true">✧</span>外層 · Starlight</strong><button data-moe-part="button" data-moe-owner="starlight-template" type="button" data-variant="primary" data-size="md"><span data-moe-part="button-content" data-moe-owner="starlight-template">切換內層 Theme</span><span data-moe-part="button-decoration" data-moe-owner="starlight-template" aria-hidden="true" inert="" data-moe-decoration=""><span class="starlight-button-star">✦</span></span></button><div class="moe-theme" data-moe-theme="slice-of-life" style="padding:16px;border-radius:var(--moe-card-radius)"><div data-moe-part="stack" data-moe-owner="slice-of-life" data-wrap="false" style="--moe-stack-gap:var(--moe-space-sm)"><strong data-moe-part="starlight-work-label" data-moe-owner="slice-of-life">內層 · Slice of life</strong><div data-moe-part="field" data-moe-owner="slice-of-life" data-layout="stacked"><label data-moe-part="field-label" data-moe-owner="slice-of-life" for="moe-field-_TemplateScope-R_17_">作品名稱</label><div data-moe-part="field-control" data-moe-owner="slice-of-life"><div data-moe-part="input" data-moe-owner="slice-of-life" data-size="md"><input id="moe-field-_TemplateScope-R_17_" data-moe-part="input-control" data-moe-owner="slice-of-life" value="午後咖啡館"/></div></div></div><div data-moe-part="field" data-moe-owner="slice-of-life" data-layout="stacked"><label data-moe-part="field-label" data-moe-owner="slice-of-life" for="moe-field-_TemplateScope-R_1n_">資料分類</label><div data-moe-part="field-control" data-moe-owner="slice-of-life"><button type="button" role="combobox" aria-expanded="false" aria-autocomplete="none" dir="ltr" data-state="closed" id="moe-field-_TemplateScope-R_1n_" class="" data-moe-part="select-trigger" data-moe-owner="slice-of-life" data-size="md"><span data-moe-part="select-value" data-moe-owner="slice-of-life" style="pointer-events:none"></span><span aria-hidden="true" data-moe-part="select-indicator" data-moe-owner="slice-of-life">⌄</span></button><select aria-hidden="true" tabindex="-1" style="position:absolute;border:0;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);white-space:nowrap;word-wrap:normal"></select></div></div><div data-moe-part="stack" data-moe-owner="slice-of-life" data-wrap="true" style="--moe-stack-direction:row;--moe-stack-gap:var(--moe-space-sm)"><button aria-haspopup="dialog" aria-expanded="false" data-state="closed" data-moe-part="button" data-moe-owner="slice-of-life" data-moe-dialog-trigger="" type="button" data-variant="primary" data-size="md"><span data-moe-part="button-content" data-moe-owner="slice-of-life">內層 Dialog</span></button><button data-moe-part="button" data-moe-owner="slice-of-life" type="button" data-variant="secondary" data-size="md"><span data-moe-part="button-content" data-moe-owner="slice-of-life">內層 Toast</span></button></div></div></div></div></div></div></div><div class="code-box"><div class="code-toolbar"><span>TSX</span><button type="button" data-copy>複製</button></div><pre><code><span class="syntax-keyword">import</span> { useState } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;react&#39;</span>;
+<span class="syntax-keyword">import</span> { <span class="syntax-component">Button</span>, <span class="syntax-component">Dialog</span>, <span class="syntax-component">Field</span>, <span class="syntax-component">Input</span>, <span class="syntax-component">Select</span>, <span class="syntax-component">Stack</span>, <span class="syntax-component">ThemeProvider</span>, <span class="syntax-component">Toast</span> } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;moe-ui&#39;</span>;
+<span class="syntax-keyword">import</span> { gothicLolita, sliceOfLife } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;moe-ui/themes&#39;</span>;
+<span class="syntax-keyword">import</span> { starlightTheme } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;./theme.js&#39;</span>;
+<span class="syntax-keyword">import</span> { <span class="syntax-component">WorkLabel</span> } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;./WorkLabel.js&#39;</span>;
+
+<span class="syntax-keyword">export</span> <span class="syntax-keyword">function</span> <span class="syntax-component">TemplateScope</span>() {
+  <span class="syntax-keyword">const</span> [dark, setDark] = useState(<span class="syntax-keyword">false</span>);
+  <span class="syntax-keyword">const</span> [toast, setToast] = useState(<span class="syntax-keyword">false</span>);
+  <span class="syntax-keyword">const</span> [title, setTitle] = useState(<span class="syntax-string">&#39;午後咖啡館&#39;</span>);
+  <span class="syntax-keyword">const</span> innerTheme = dark ? gothicLolita : sliceOfLife;
+  <span class="syntax-keyword">return</span> &lt;<span class="syntax-component">ThemeProvider</span> theme={starlightTheme} style={{ padding: <span class="syntax-number">20</span>, borderRadius: <span class="syntax-number">12</span> }}&gt;
+    &lt;<span class="syntax-component">Stack</span> gap=<span class="syntax-string">&quot;md&quot;</span>&gt;
+      &lt;<span class="syntax-component">WorkLabel</span>&gt;外層 · <span class="syntax-component">Starlight</span>&lt;/<span class="syntax-component">WorkLabel</span>&gt;
+      &lt;<span class="syntax-component">Button</span> variant=<span class="syntax-string">&quot;primary&quot;</span> onClick={() =&gt; setDark(!dark)}&gt;切換內層 <span class="syntax-component">Theme</span>&lt;/<span class="syntax-component">Button</span>&gt;
+      &lt;<span class="syntax-component">ThemeProvider</span> theme={innerTheme} style={{ padding: <span class="syntax-number">16</span>, borderRadius: <span class="syntax-string">&#39;var(--moe-card-radius)&#39;</span> }}&gt;
+        &lt;<span class="syntax-component">Toast</span>.<span class="syntax-component">Provider</span> duration={<span class="syntax-number">5000</span>}&gt;
+          &lt;<span class="syntax-component">Stack</span> gap=<span class="syntax-string">&quot;sm&quot;</span>&gt;
+            &lt;<span class="syntax-component">WorkLabel</span>&gt;內層 · {innerTheme.label}&lt;/<span class="syntax-component">WorkLabel</span>&gt;
+            &lt;<span class="syntax-component">Field</span> label=<span class="syntax-string">&quot;作品名稱&quot;</span>&gt;&lt;<span class="syntax-component">Input</span> value={title} onChange={event =&gt; setTitle(event.target.value)} /&gt;&lt;/<span class="syntax-component">Field</span>&gt;
+            &lt;<span class="syntax-component">Field</span> label=<span class="syntax-string">&quot;資料分類&quot;</span>&gt;&lt;<span class="syntax-component">Select</span> defaultValue=<span class="syntax-string">&quot;all&quot;</span> options={[{ value: <span class="syntax-string">&#39;all&#39;</span>, label: <span class="syntax-string">&#39;全部&#39;</span> }, { value: <span class="syntax-string">&#39;done&#39;</span>, label: <span class="syntax-string">&#39;已完成&#39;</span> }]} /&gt;&lt;/<span class="syntax-component">Field</span>&gt;
+            &lt;<span class="syntax-component">Stack</span> direction=<span class="syntax-string">&quot;row&quot;</span> gap=<span class="syntax-string">&quot;sm&quot;</span> wrap&gt;
+              &lt;<span class="syntax-component">Dialog</span>.<span class="syntax-component">Root</span>&gt;&lt;<span class="syntax-component">Dialog</span>.<span class="syntax-component">Trigger</span> asChild&gt;&lt;<span class="syntax-component">Button</span> variant=<span class="syntax-string">&quot;primary&quot;</span>&gt;內層 <span class="syntax-component">Dialog</span>&lt;/<span class="syntax-component">Button</span>&gt;&lt;/<span class="syntax-component">Dialog</span>.<span class="syntax-component">Trigger</span>&gt;
+                &lt;<span class="syntax-component">Dialog</span>.<span class="syntax-component">Content</span>&gt;&lt;<span class="syntax-component">Dialog</span>.<span class="syntax-component">Title</span>&gt;{title || <span class="syntax-string">&#39;作品名稱&#39;</span>}&lt;/<span class="syntax-component">Dialog</span>.<span class="syntax-component">Title</span>&gt;&lt;<span class="syntax-component">Dialog</span>.<span class="syntax-component">Description</span>&gt;<span class="syntax-component">Portal</span> 套用最近的內層 <span class="syntax-component">Theme</span>。&lt;/<span class="syntax-component">Dialog</span>.<span class="syntax-component">Description</span>&gt;
+                  &lt;<span class="syntax-component">Dialog</span>.<span class="syntax-component">Actions</span>&gt;&lt;<span class="syntax-component">Dialog</span>.<span class="syntax-component">Close</span> asChild&gt;&lt;<span class="syntax-component">Button</span>&gt;關閉&lt;/<span class="syntax-component">Button</span>&gt;&lt;/<span class="syntax-component">Dialog</span>.<span class="syntax-component">Close</span>&gt;&lt;/<span class="syntax-component">Dialog</span>.<span class="syntax-component">Actions</span>&gt;
+                &lt;/<span class="syntax-component">Dialog</span>.<span class="syntax-component">Content</span>&gt;
+              &lt;/<span class="syntax-component">Dialog</span>.<span class="syntax-component">Root</span>&gt;
+              &lt;<span class="syntax-component">Button</span> onClick={() =&gt; setToast(<span class="syntax-keyword">true</span>)}&gt;內層 <span class="syntax-component">Toast</span>&lt;/<span class="syntax-component">Button</span>&gt;
+            &lt;/<span class="syntax-component">Stack</span>&gt;
+          &lt;/<span class="syntax-component">Stack</span>&gt;
+          &lt;<span class="syntax-component">Toast</span>.<span class="syntax-component">Root</span> open={toast} onOpenChange={setToast} tone=<span class="syntax-string">&quot;success&quot;</span>&gt;&lt;<span class="syntax-component">Toast</span>.<span class="syntax-component">Title</span>&gt;內層通知&lt;/<span class="syntax-component">Toast</span>.<span class="syntax-component">Title</span>&gt;&lt;<span class="syntax-component">Toast</span>.<span class="syntax-component">Description</span>&gt;{innerTheme.label}&lt;/<span class="syntax-component">Toast</span>.<span class="syntax-component">Description</span>&gt;
+            &lt;<span class="syntax-component">Toast</span>.<span class="syntax-component">Actions</span>&gt;&lt;<span class="syntax-component">Toast</span>.<span class="syntax-component">Close</span> asChild&gt;&lt;<span class="syntax-component">Button</span> size=<span class="syntax-string">&quot;sm&quot;</span>&gt;關閉&lt;/<span class="syntax-component">Button</span>&gt;&lt;/<span class="syntax-component">Toast</span>.<span class="syntax-component">Close</span>&gt;&lt;/<span class="syntax-component">Toast</span>.<span class="syntax-component">Actions</span>&gt;
+          &lt;/<span class="syntax-component">Toast</span>.<span class="syntax-component">Root</span>&gt;&lt;<span class="syntax-component">Toast</span>.<span class="syntax-component">Viewport</span> /&gt;
+        &lt;/<span class="syntax-component">Toast</span>.<span class="syntax-component">Provider</span>&gt;
+      &lt;/<span class="syntax-component">ThemeProvider</span>&gt;
+    &lt;/<span class="syntax-component">Stack</span>&gt;
+  &lt;/<span class="syntax-component">ThemeProvider</span>&gt;;
+}</code></pre></div><details class="html-details"><summary>HTML 輸出 <span data-html-label>預設主題的初始 DOM</span></summary><div class="code-box"><div class="code-toolbar"><span>HTML</span><button type="button" data-copy>複製</button></div><pre><code>&lt;div class=&quot;moe-theme doc-preview-theme&quot; data-moe-theme=&quot;slice-of-life&quot;&gt;
+  &lt;div class=&quot;moe-theme&quot; data-moe-theme=&quot;starlight-template&quot; style=&quot;--moe-bg:#f1edf9;--moe-surface:#fffdfd;--moe-input:#ffffff;--moe-ink:#302744;--moe-muted:#625672;--moe-border:#8e7fa6;--moe-soft-border:#d8cde8;--moe-accent:#654d90;--moe-on-accent:#ffffff;--moe-tint:#e8def5;--moe-focus:#365bb0;--moe-error:#a52b53;--moe-danger:#a52b53;--moe-on-danger:#ffffff;--moe-ornament:#996820;--moe-shadow:0 12px 28px #513b6d1a;--moe-control-radius:.65rem;--moe-card-radius:1.25rem .35rem 1.25rem .35rem;--moe-dialog-radius:1.4rem .45rem;--moe-motion:180ms;--moe-space-sm:.6rem;--moe-space-md:1rem;padding:20px;border-radius:12px&quot;&gt;
+    &lt;div data-moe-part=&quot;stack&quot; data-moe-owner=&quot;starlight-template&quot; data-wrap=&quot;false&quot; style=&quot;--moe-stack-gap:var(--moe-space-md)&quot;&gt;
+      &lt;strong data-moe-part=&quot;starlight-work-label&quot; data-moe-owner=&quot;starlight-template&quot;&gt;
+        &lt;span data-moe-part=&quot;starlight-work-label-symbol&quot; data-moe-owner=&quot;starlight-template&quot; aria-hidden=&quot;true&quot;&gt;
+          ✧
+        &lt;/span&gt;
+        外層 · Starlight
+      &lt;/strong&gt;
+      &lt;button data-moe-part=&quot;button&quot; data-moe-owner=&quot;starlight-template&quot; type=&quot;button&quot; data-variant=&quot;primary&quot; data-size=&quot;md&quot;&gt;
+        &lt;span data-moe-part=&quot;button-content&quot; data-moe-owner=&quot;starlight-template&quot;&gt;
+          切換內層 Theme
+        &lt;/span&gt;
+        &lt;span data-moe-part=&quot;button-decoration&quot; data-moe-owner=&quot;starlight-template&quot; aria-hidden=&quot;true&quot; inert=&quot;&quot; data-moe-decoration=&quot;&quot;&gt;
+          &lt;span class=&quot;starlight-button-star&quot;&gt;
+            ✦
+          &lt;/span&gt;
+        &lt;/span&gt;
+      &lt;/button&gt;
+      &lt;div class=&quot;moe-theme&quot; data-moe-theme=&quot;slice-of-life&quot; style=&quot;padding:16px;border-radius:var(--moe-card-radius)&quot;&gt;
+        &lt;div data-moe-part=&quot;stack&quot; data-moe-owner=&quot;slice-of-life&quot; data-wrap=&quot;false&quot; style=&quot;--moe-stack-gap:var(--moe-space-sm)&quot;&gt;
+          &lt;strong data-moe-part=&quot;starlight-work-label&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+            內層 · Slice of life
+          &lt;/strong&gt;
+          &lt;div data-moe-part=&quot;field&quot; data-moe-owner=&quot;slice-of-life&quot; data-layout=&quot;stacked&quot;&gt;
+            &lt;label data-moe-part=&quot;field-label&quot; data-moe-owner=&quot;slice-of-life&quot; for=&quot;moe-field-_TemplateScope-R_17_&quot;&gt;
+              作品名稱
+            &lt;/label&gt;
+            &lt;div data-moe-part=&quot;field-control&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+              &lt;div data-moe-part=&quot;input&quot; data-moe-owner=&quot;slice-of-life&quot; data-size=&quot;md&quot;&gt;
+                &lt;input id=&quot;moe-field-_TemplateScope-R_17_&quot; data-moe-part=&quot;input-control&quot; data-moe-owner=&quot;slice-of-life&quot; value=&quot;午後咖啡館&quot;/&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div data-moe-part=&quot;field&quot; data-moe-owner=&quot;slice-of-life&quot; data-layout=&quot;stacked&quot;&gt;
+            &lt;label data-moe-part=&quot;field-label&quot; data-moe-owner=&quot;slice-of-life&quot; for=&quot;moe-field-_TemplateScope-R_1n_&quot;&gt;
+              資料分類
+            &lt;/label&gt;
+            &lt;div data-moe-part=&quot;field-control&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+              &lt;button type=&quot;button&quot; role=&quot;combobox&quot; aria-expanded=&quot;false&quot; aria-autocomplete=&quot;none&quot; dir=&quot;ltr&quot; data-state=&quot;closed&quot; id=&quot;moe-field-_TemplateScope-R_1n_&quot; class=&quot;&quot; data-moe-part=&quot;select-trigger&quot; data-moe-owner=&quot;slice-of-life&quot; data-size=&quot;md&quot;&gt;
+                &lt;span data-moe-part=&quot;select-value&quot; data-moe-owner=&quot;slice-of-life&quot; style=&quot;pointer-events:none&quot;&gt;
+                &lt;/span&gt;
+                &lt;span aria-hidden=&quot;true&quot; data-moe-part=&quot;select-indicator&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+                  ⌄
+                &lt;/span&gt;
+              &lt;/button&gt;
+              &lt;select aria-hidden=&quot;true&quot; tabindex=&quot;-1&quot; style=&quot;position:absolute;border:0;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);white-space:nowrap;word-wrap:normal&quot;&gt;
+              &lt;/select&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div data-moe-part=&quot;stack&quot; data-moe-owner=&quot;slice-of-life&quot; data-wrap=&quot;true&quot; style=&quot;--moe-stack-direction:row;--moe-stack-gap:var(--moe-space-sm)&quot;&gt;
+            &lt;button aria-haspopup=&quot;dialog&quot; aria-expanded=&quot;false&quot; data-state=&quot;closed&quot; data-moe-part=&quot;button&quot; data-moe-owner=&quot;slice-of-life&quot; data-moe-dialog-trigger=&quot;&quot; type=&quot;button&quot; data-variant=&quot;primary&quot; data-size=&quot;md&quot;&gt;
+              &lt;span data-moe-part=&quot;button-content&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+                內層 Dialog
+              &lt;/span&gt;
+            &lt;/button&gt;
+            &lt;button data-moe-part=&quot;button&quot; data-moe-owner=&quot;slice-of-life&quot; type=&quot;button&quot; data-variant=&quot;secondary&quot; data-size=&quot;md&quot;&gt;
+              &lt;span data-moe-part=&quot;button-content&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+                內層 Toast
+              &lt;/span&gt;
+            &lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div></details><details class="html-details expanded-html" hidden><summary>展開的浮層 HTML <span>最近一次開啟時的 DOM</span></summary><div class="code-box"><div class="code-toolbar"><span>HTML</span><button type="button" data-copy>複製</button></div><pre><code></code></pre></div></details></div></section></section>
+<section class="doc-section" id="extension"><h2>讓外部自訂元件支援 Theme</h2><p>用 TypeScript module augmentation 擴充 <a class="type-link" href="./types.html#type-ComponentThemeMap"><code>ComponentThemeMap</code></a>，宣告外部元件接受的主題設定。以帶有作者或套件名稱的 key 避免與其他擴充衝突。範本的 <code>starlight.workLabel</code> 設定可被任意 Theme 採用。</p>
+<div class="code-box"><div class="code-toolbar"><span>TSX</span><button type="button" data-copy>複製</button></div><pre><code><span class="syntax-keyword">import</span> <span class="syntax-keyword">type</span> { <span class="syntax-component">ReactNode</span> } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;react&#39;</span>;
+
+<span class="syntax-keyword">declare</span> <span class="syntax-keyword">module</span> <span class="syntax-string">&#39;moe-ui&#39;</span> {
+  <span class="syntax-keyword">interface</span> <span class="syntax-component">ComponentThemeMap</span> {
+    <span class="syntax-string">&#39;starlight.workLabel&#39;</span>: { <span class="syntax-keyword">symbol</span>?: <span class="syntax-component">ReactNode</span> };
+  }
+}</code></pre></div>
+<p>在元件內透過 <code>useMoeTheme</code> 讀取主題設定，並以 <code>useMoePart</code> 標記可公開造型的部位。以下是範本中的完整 WorkLabel 實作。它在沒有設定自訂 symbol 的 Theme 內仍能顯示文字。</p><div class="code-box"><div class="code-toolbar"><span>TSX</span><button type="button" data-copy>複製</button></div><pre><code><span class="syntax-keyword">import</span> <span class="syntax-keyword">type</span> { <span class="syntax-component">ReactNode</span> } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;react&#39;</span>;
+<span class="syntax-keyword">import</span> { useMoePart, useMoeTheme } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;moe-ui&#39;</span>;
+
+<span class="syntax-keyword">export</span> <span class="syntax-keyword">function</span> <span class="syntax-component">WorkLabel</span>({ children }: { children: <span class="syntax-component">ReactNode</span> }) {
+  <span class="syntax-keyword">const</span> { theme } = useMoeTheme();
+  <span class="syntax-keyword">const</span> part = useMoePart(<span class="syntax-string">&#39;starlight-work-label&#39;</span>);
+  <span class="syntax-keyword">const</span> symbolPart = useMoePart(<span class="syntax-string">&#39;starlight-work-label-symbol&#39;</span>);
+  <span class="syntax-keyword">const</span> <span class="syntax-keyword">symbol</span> = theme.components?.[<span class="syntax-string">&#39;starlight.workLabel&#39;</span>]?.<span class="syntax-keyword">symbol</span>;
+  <span class="syntax-keyword">return</span> &lt;strong {...part}&gt;{<span class="syntax-keyword">symbol</span> != <span class="syntax-keyword">null</span> &amp;&amp; &lt;span {...symbolPart} aria-hidden=<span class="syntax-string">&quot;true&quot;</span>&gt;{<span class="syntax-keyword">symbol</span>}&lt;/span&gt;}{children}&lt;/strong&gt;;
+}
+</code></pre></div>
+<p>搭配自己的 <code>theme.css</code> 定義新部位與狀態。其他主題作者可以設定同一個 key、自訂相同 parts，或使用元件預設呈現。</p></section>
+<section class="doc-section" id="source"><h2>完整範本原始碼</h2><p>以下內容與上方下載的檔案相同。可逐一展開、複製或下載使用。</p><details class="template-source"><summary><code>theme.tsx</code> · Theme 定義、tokens、元件預設值、角色素材與型別擴充</summary><div class="code-box"><div class="code-toolbar"><span>TSX</span><button type="button" data-copy>複製</button></div><pre><code><span class="syntax-keyword">import</span> <span class="syntax-keyword">type</span> { <span class="syntax-component">ReactNode</span> } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;react&#39;</span>;
+<span class="syntax-keyword">import</span> <span class="syntax-keyword">type</span> { <span class="syntax-component">DialogCharacterArt</span>, <span class="syntax-component">Theme</span> } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;moe-ui&#39;</span>;
+<span class="syntax-keyword">import</span> guide <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;./assets/guide.webp&#39;</span>;
+<span class="syntax-keyword">import</span> guest <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;./assets/guest.webp&#39;</span>;
+<span class="syntax-keyword">import</span> <span class="syntax-string">&#39;./theme.css&#39;</span>;
+
+<span class="syntax-comment">// 自訂元件的設定鍵由主題作者宣告，可與其他主題並存。</span>
+<span class="syntax-keyword">declare</span> <span class="syntax-keyword">module</span> <span class="syntax-string">&#39;moe-ui&#39;</span> {
+  <span class="syntax-keyword">interface</span> <span class="syntax-component">ComponentThemeMap</span> {
+    <span class="syntax-string">&#39;starlight.workLabel&#39;</span>: { <span class="syntax-keyword">symbol</span>?: <span class="syntax-component">ReactNode</span> };
+  }
+}
+
+<span class="syntax-keyword">const</span> guideArt = { src: guide, alt: <span class="syntax-string">&#39;觀星館員&#39;</span>, label: <span class="syntax-string">&#39;觀星館員&#39;</span> };
+<span class="syntax-keyword">export</span> <span class="syntax-keyword">const</span> guestArt: <span class="syntax-component">DialogCharacterArt</span> = { src: guest, alt: <span class="syntax-string">&#39;咖啡店員&#39;</span>, label: <span class="syntax-string">&#39;咖啡店員&#39;</span>, side: <span class="syntax-string">&#39;right&#39;</span> };
+
+<span class="syntax-comment">// 換成自己的 id 時，記得一起修改 theme.css 中的 data-moe-theme 與 data-moe-owner。</span>
+<span class="syntax-keyword">export</span> <span class="syntax-keyword">const</span> starlightTheme = {
+  id: <span class="syntax-string">&#39;starlight-template&#39;</span>,
+  label: <span class="syntax-string">&#39;Starlight · 作者範本&#39;</span>,
+  tokens: {
+    <span class="syntax-string">&#39;--moe-bg&#39;</span>: <span class="syntax-string">&#39;#f1edf9&#39;</span>,
+    <span class="syntax-string">&#39;--moe-surface&#39;</span>: <span class="syntax-string">&#39;#fffdfd&#39;</span>,
+    <span class="syntax-string">&#39;--moe-input&#39;</span>: <span class="syntax-string">&#39;#ffffff&#39;</span>,
+    <span class="syntax-string">&#39;--moe-ink&#39;</span>: <span class="syntax-string">&#39;#302744&#39;</span>,
+    <span class="syntax-string">&#39;--moe-muted&#39;</span>: <span class="syntax-string">&#39;#625672&#39;</span>,
+    <span class="syntax-string">&#39;--moe-border&#39;</span>: <span class="syntax-string">&#39;#8e7fa6&#39;</span>,
+    <span class="syntax-string">&#39;--moe-soft-border&#39;</span>: <span class="syntax-string">&#39;#d8cde8&#39;</span>,
+    <span class="syntax-string">&#39;--moe-accent&#39;</span>: <span class="syntax-string">&#39;#654d90&#39;</span>,
+    <span class="syntax-string">&#39;--moe-on-accent&#39;</span>: <span class="syntax-string">&#39;#ffffff&#39;</span>,
+    <span class="syntax-string">&#39;--moe-tint&#39;</span>: <span class="syntax-string">&#39;#e8def5&#39;</span>,
+    <span class="syntax-string">&#39;--moe-focus&#39;</span>: <span class="syntax-string">&#39;#365bb0&#39;</span>,
+    <span class="syntax-string">&#39;--moe-error&#39;</span>: <span class="syntax-string">&#39;#a52b53&#39;</span>,
+    <span class="syntax-string">&#39;--moe-danger&#39;</span>: <span class="syntax-string">&#39;#a52b53&#39;</span>,
+    <span class="syntax-string">&#39;--moe-on-danger&#39;</span>: <span class="syntax-string">&#39;#ffffff&#39;</span>,
+    <span class="syntax-string">&#39;--moe-ornament&#39;</span>: <span class="syntax-string">&#39;#996820&#39;</span>,
+    <span class="syntax-string">&#39;--moe-shadow&#39;</span>: <span class="syntax-string">&#39;0 12px 28px #513b6d1a&#39;</span>,
+    <span class="syntax-string">&#39;--moe-control-radius&#39;</span>: <span class="syntax-string">&#39;.65rem&#39;</span>,
+    <span class="syntax-string">&#39;--moe-card-radius&#39;</span>: <span class="syntax-string">&#39;1.25rem .35rem 1.25rem .35rem&#39;</span>,
+    <span class="syntax-string">&#39;--moe-dialog-radius&#39;</span>: <span class="syntax-string">&#39;1.4rem .45rem&#39;</span>,
+    <span class="syntax-string">&#39;--moe-motion&#39;</span>: <span class="syntax-string">&#39;180ms&#39;</span>,
+    <span class="syntax-string">&#39;--moe-space-sm&#39;</span>: <span class="syntax-string">&#39;.6rem&#39;</span>,
+    <span class="syntax-string">&#39;--moe-space-md&#39;</span>: <span class="syntax-string">&#39;1rem&#39;</span>,
+  },
+  components: {
+    container: { maxWidth: <span class="syntax-string">&#39;lg&#39;</span>, padding: <span class="syntax-string">&#39;md&#39;</span> },
+    stack: { gap: <span class="syntax-string">&#39;md&#39;</span> },
+    grid: { gap: <span class="syntax-string">&#39;md&#39;</span> },
+    button: { decoration: &lt;span className=<span class="syntax-string">&quot;starlight-button-star&quot;</span>&gt;✦&lt;/span&gt; },
+    iconButton: { decoration: <span class="syntax-keyword">null</span> },
+    card: { decoration: &lt;span className=<span class="syntax-string">&quot;starlight-card-crest&quot;</span>&gt;✧&lt;/span&gt; },
+    tabs: {
+      layout: <span class="syntax-string">&#39;horizontal&#39;</span>,
+      renderLabel: ({ label, count }) =&gt; &lt;span className=<span class="syntax-string">&quot;starlight-tab-label&quot;</span>&gt;
+        &lt;span aria-hidden=<span class="syntax-string">&quot;true&quot;</span>&gt;✧&lt;/span&gt;&lt;span&gt;{label}&lt;/span&gt;
+        {count !== <span class="syntax-keyword">undefined</span> &amp;&amp; &lt;span className=<span class="syntax-string">&quot;starlight-tab-count&quot;</span> aria-hidden=<span class="syntax-string">&quot;true&quot;</span>&gt;{count}&lt;/span&gt;}
+      &lt;/span&gt;,
+    },
+    select: { indicator: <span class="syntax-string">&#39;▾&#39;</span>, itemIndicator: <span class="syntax-string">&#39;✦&#39;</span> },
+    checkbox: { checkedIndicator: <span class="syntax-string">&#39;✦&#39;</span>, indeterminateIndicator: <span class="syntax-string">&#39;−&#39;</span> },
+    <span class="syntax-keyword">switch</span>: { thumb: <span class="syntax-string">&#39;☾&#39;</span> },
+    dialog: { characterArt: { ...guideArt, side: <span class="syntax-string">&#39;left&#39;</span> }, presentation: <span class="syntax-string">&#39;standard&#39;</span> },
+    emptyState: { characterArt: guideArt },
+    list: { density: <span class="syntax-string">&#39;compact&#39;</span>, divider: <span class="syntax-keyword">true</span>, characterArt: guideArt },
+    loading: { indicator: <span class="syntax-string">&#39;✦&#39;</span> },
+    <span class="syntax-string">&#39;starlight.workLabel&#39;</span>: { <span class="syntax-keyword">symbol</span>: <span class="syntax-string">&#39;✧&#39;</span> },
+  },
+} <span class="syntax-keyword">satisfies</span> <span class="syntax-component">Theme</span>;
+</code></pre></div></details><details class="template-source"><summary><code>theme.css</code> · 主題根節點、public parts 及互動狀態的樣式</summary><div class="code-box"><div class="code-toolbar"><span>CSS</span><button type="button" data-copy>複製</button></div><pre><code>/* Theme 色彩也可在這個 provider selector 設定；theme.tsx 的 inline tokens 優先。 */
+[data-moe-theme=&#39;starlight-template&#39;] {
+  color-scheme: light;
+  background-image: radial-gradient(ellipse at 80% 0%, #ded4efaa, transparent 50%), radial-gradient(#75619b19 1px, transparent 1px);
+  background-size: auto, 29px 29px;
+}
+
+/* 每個部位限定最近的 ThemeProvider，支援同頁相鄰及巢狀主題。 */
+[data-moe-owner=&#39;starlight-template&#39;][data-moe-part=&#39;button&#39;] {
+  border-radius: .75rem .25rem .75rem .25rem;
+}
+[data-moe-owner=&#39;starlight-template&#39;][data-moe-part=&#39;button&#39;][data-variant=&#39;primary&#39;] {
+  background: linear-gradient(140deg, #7257a0, var(--moe-accent));
+  box-shadow: inset 0 0 0 2px #ffffff28;
+}
+[data-moe-owner=&#39;starlight-template&#39;][data-moe-part=&#39;button&#39;][data-variant=&#39;primary&#39;]:hover:not(:disabled) {
+  background: #4f3e79;
+}
+[data-moe-owner=&#39;starlight-template&#39;][data-moe-part=&#39;button-decoration&#39;] .starlight-button-star {
+  position: absolute;
+  inset: -.55rem .1rem auto auto;
+  color: var(--moe-ornament);
+  font-size: .95rem;
+  line-height: 1;
+}
+
+[data-moe-owner=&#39;starlight-template&#39;][data-moe-part=&#39;card&#39;] {
+  border: 1px solid var(--moe-border);
+  border-top: 3px double var(--moe-ornament);
+}
+[data-moe-owner=&#39;starlight-template&#39;][data-moe-part=&#39;card-decoration&#39;] .starlight-card-crest {
+  position: absolute;
+  inset: .45rem .65rem auto auto;
+  color: var(--moe-ornament);
+  font-size: 1.1rem;
+}
+[data-moe-owner=&#39;starlight-template&#39;][data-moe-part=&#39;card-header&#39;] { padding-inline-end: 2rem; }
+
+[data-moe-owner=&#39;starlight-template&#39;][data-moe-part=&#39;tab&#39;] {
+  border-radius: .65rem .25rem 0 0;
+}
+[data-moe-owner=&#39;starlight-template&#39;][data-moe-part=&#39;tab&#39;][data-state=&#39;active&#39;] {
+  box-shadow: inset 0 -3px var(--moe-accent);
+}
+[data-moe-owner=&#39;starlight-template&#39;][data-moe-part=&#39;tab&#39;] .starlight-tab-label {
+  display: inline-flex; flex-wrap: wrap; align-items: center; gap: .35rem;
+}
+[data-moe-owner=&#39;starlight-template&#39;][data-moe-part=&#39;tab&#39;] .starlight-tab-count {
+  font-size: .75em; padding: 0 .35em; border: 1px solid var(--moe-border); border-radius: 1em;
+}
+
+[data-moe-owner=&#39;starlight-template&#39;]:is([data-moe-part=&#39;input&#39;], [data-moe-part=&#39;textarea&#39;], [data-moe-part=&#39;select-trigger&#39;], [data-moe-part=&#39;select-content&#39;]) {
+  border-radius: .75rem .25rem;
+}
+[data-moe-owner=&#39;starlight-template&#39;][data-moe-part=&#39;select-item&#39;][data-state=&#39;checked&#39;] {
+  color: var(--moe-accent);
+  font-weight: 700;
+}
+[data-moe-owner=&#39;starlight-template&#39;][data-moe-part=&#39;checkbox&#39;][data-state=&#39;checked&#39;] {
+  border-radius: .4rem .1rem;
+}
+[data-moe-owner=&#39;starlight-template&#39;][data-moe-part=&#39;switch-thumb&#39;] {
+  border-radius: .4rem .15rem;
+}
+
+[data-moe-owner=&#39;starlight-template&#39;][data-moe-part=&#39;dialog&#39;] {
+  border: 2px solid var(--moe-border);
+  box-shadow: inset 0 0 0 4px var(--moe-surface), inset 0 0 0 5px var(--moe-soft-border), var(--moe-shadow);
+}
+[data-moe-owner=&#39;starlight-template&#39;][data-moe-part=&#39;dialog-character-art&#39;] {
+  background: radial-gradient(ellipse at 50% 65%, #ded4ef99, transparent 70%);
+}
+[data-moe-owner=&#39;starlight-template&#39;][data-moe-part=&#39;list-item&#39;][data-selected=&#39;true&#39;] &gt; [data-moe-part=&#39;list-item-layout&#39;] {
+  box-shadow: inset 3px 0 var(--moe-accent), inset 0 0 0 1px var(--moe-border);
+}
+[data-moe-owner=&#39;starlight-template&#39;][data-moe-part=&#39;loading-indicator&#39;] {
+  color: var(--moe-accent);
+  font-size: 1.5rem;
+}
+
+/* 自訂元件使用同一套 tokens 和 public parts。 */
+[data-moe-owner=&#39;starlight-template&#39;][data-moe-part=&#39;starlight-work-label&#39;] {
+  color: var(--moe-accent); letter-spacing: .04em;
+}
+[data-moe-owner=&#39;starlight-template&#39;][data-moe-part=&#39;starlight-work-label-symbol&#39;] {
+  color: var(--moe-ornament); margin-inline-end: .35em;
+}
+</code></pre></div></details><details class="template-source"><summary><code>WorkLabel.tsx</code> · 讀取自訂 Theme 設定的外部元件</summary><div class="code-box"><div class="code-toolbar"><span>TSX</span><button type="button" data-copy>複製</button></div><pre><code><span class="syntax-keyword">import</span> <span class="syntax-keyword">type</span> { <span class="syntax-component">ReactNode</span> } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;react&#39;</span>;
+<span class="syntax-keyword">import</span> { useMoePart, useMoeTheme } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;moe-ui&#39;</span>;
+
+<span class="syntax-keyword">export</span> <span class="syntax-keyword">function</span> <span class="syntax-component">WorkLabel</span>({ children }: { children: <span class="syntax-component">ReactNode</span> }) {
+  <span class="syntax-keyword">const</span> { theme } = useMoeTheme();
+  <span class="syntax-keyword">const</span> part = useMoePart(<span class="syntax-string">&#39;starlight-work-label&#39;</span>);
+  <span class="syntax-keyword">const</span> symbolPart = useMoePart(<span class="syntax-string">&#39;starlight-work-label-symbol&#39;</span>);
+  <span class="syntax-keyword">const</span> <span class="syntax-keyword">symbol</span> = theme.components?.[<span class="syntax-string">&#39;starlight.workLabel&#39;</span>]?.<span class="syntax-keyword">symbol</span>;
+  <span class="syntax-keyword">return</span> &lt;strong {...part}&gt;{<span class="syntax-keyword">symbol</span> != <span class="syntax-keyword">null</span> &amp;&amp; &lt;span {...symbolPart} aria-hidden=<span class="syntax-string">&quot;true&quot;</span>&gt;{<span class="syntax-keyword">symbol</span>}&lt;/span&gt;}{children}&lt;/strong&gt;;
+}
+</code></pre></div></details><details class="template-source"><summary><code>Demo.tsx</code> · 可直接執行的三組互動範例</summary><div class="code-box"><div class="code-toolbar"><span>TSX</span><button type="button" data-copy>複製</button></div><pre><code><span class="syntax-keyword">import</span> { useState } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;react&#39;</span>;
+<span class="syntax-keyword">import</span> { <span class="syntax-component">Badge</span>, <span class="syntax-component">Button</span>, <span class="syntax-component">Card</span>, <span class="syntax-component">Checkbox</span>, <span class="syntax-component">Dialog</span>, <span class="syntax-component">EmptyState</span>, <span class="syntax-component">Field</span>, <span class="syntax-component">Grid</span>, <span class="syntax-component">Input</span>, <span class="syntax-component">List</span>, <span class="syntax-component">ListItem</span>, <span class="syntax-component">Select</span>, <span class="syntax-component">Stack</span>, <span class="syntax-component">Switch</span>, <span class="syntax-component">Tabs</span>, <span class="syntax-component">ThemeProvider</span>, <span class="syntax-component">Toast</span> } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;moe-ui&#39;</span>;
+<span class="syntax-keyword">import</span> { gothicLolita, sliceOfLife } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;moe-ui/themes&#39;</span>;
+<span class="syntax-keyword">import</span> { guestArt, starlightTheme } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;./theme.js&#39;</span>;
+<span class="syntax-keyword">import</span> { <span class="syntax-component">WorkLabel</span> } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;./WorkLabel.js&#39;</span>;
+
+<span class="syntax-keyword">export</span> <span class="syntax-keyword">function</span> <span class="syntax-component">TemplatePreview</span>() {
+  <span class="syntax-keyword">const</span> [saved, setSaved] = useState(<span class="syntax-keyword">false</span>);
+  <span class="syntax-keyword">return</span> &lt;<span class="syntax-component">ThemeProvider</span> theme={starlightTheme} style={{ padding: <span class="syntax-number">20</span>, borderRadius: <span class="syntax-number">12</span> }}&gt;
+    &lt;<span class="syntax-component">Stack</span> gap=<span class="syntax-string">&quot;md&quot;</span>&gt;
+      &lt;<span class="syntax-component">WorkLabel</span>&gt;星見手帳&lt;/<span class="syntax-component">WorkLabel</span>&gt;
+      &lt;<span class="syntax-component">Tabs</span>.<span class="syntax-component">Root</span> defaultValue=<span class="syntax-string">&quot;works&quot;</span>&gt;
+        &lt;<span class="syntax-component">Tabs</span>.<span class="syntax-component">List</span> aria-label=<span class="syntax-string">&quot;作品分類&quot;</span>&gt;&lt;<span class="syntax-component">Tabs</span>.<span class="syntax-component">Trigger</span> value=<span class="syntax-string">&quot;works&quot;</span> label=<span class="syntax-string">&quot;收藏&quot;</span> count={<span class="syntax-number">2</span>} /&gt;&lt;<span class="syntax-component">Tabs</span>.<span class="syntax-component">Trigger</span> value=<span class="syntax-string">&quot;later&quot;</span> label=<span class="syntax-string">&quot;待遊玩&quot;</span> count={<span class="syntax-number">0</span>} /&gt;&lt;/<span class="syntax-component">Tabs</span>.<span class="syntax-component">List</span>&gt;
+        &lt;<span class="syntax-component">Tabs</span>.<span class="syntax-component">Content</span> value=<span class="syntax-string">&quot;works&quot;</span>&gt;
+          &lt;<span class="syntax-component">Grid</span> columns={{ base: <span class="syntax-number">1</span>, md: <span class="syntax-number">2</span> }} gap=<span class="syntax-string">&quot;md&quot;</span> style={{ marginBlockStart: <span class="syntax-number">16</span> }}&gt;
+            &lt;<span class="syntax-component">Card</span>&gt;&lt;<span class="syntax-component">Card</span>.<span class="syntax-component">Header</span>&gt;&lt;<span class="syntax-component">WorkLabel</span>&gt;午後咖啡館&lt;/<span class="syntax-component">WorkLabel</span>&gt;&lt;/<span class="syntax-component">Card</span>.<span class="syntax-component">Header</span>&gt;&lt;<span class="syntax-component">Card</span>.<span class="syntax-component">Body</span>&gt;
+              &lt;<span class="syntax-component">Stack</span> gap=<span class="syntax-string">&quot;sm&quot;</span>&gt;
+                &lt;<span class="syntax-component">Field</span> label=<span class="syntax-string">&quot;遊玩狀態&quot;</span>&gt;&lt;<span class="syntax-component">Select</span> defaultValue=<span class="syntax-string">&quot;playing&quot;</span> options={[{ value: <span class="syntax-string">&#39;playing&#39;</span>, label: <span class="syntax-string">&#39;遊玩中&#39;</span> }, { value: <span class="syntax-string">&#39;done&#39;</span>, label: <span class="syntax-string">&#39;已完成&#39;</span> }]} /&gt;&lt;/<span class="syntax-component">Field</span>&gt;
+                &lt;<span class="syntax-component">Field</span> label=<span class="syntax-string">&quot;最愛&quot;</span> layout=<span class="syntax-string">&quot;inline&quot;</span>&gt;&lt;<span class="syntax-component">Checkbox</span> defaultChecked /&gt;&lt;/<span class="syntax-component">Field</span>&gt;
+                &lt;<span class="syntax-component">Field</span> label=<span class="syntax-string">&quot;自動同步&quot;</span> layout=<span class="syntax-string">&quot;inline&quot;</span>&gt;&lt;<span class="syntax-component">Switch</span> defaultChecked /&gt;&lt;/<span class="syntax-component">Field</span>&gt;
+              &lt;/<span class="syntax-component">Stack</span>&gt;
+            &lt;/<span class="syntax-component">Card</span>.<span class="syntax-component">Body</span>&gt;&lt;<span class="syntax-component">Card</span>.<span class="syntax-component">Actions</span>&gt;&lt;<span class="syntax-component">Button</span> variant=<span class="syntax-string">&quot;primary&quot;</span> aria-pressed={saved} onClick={() =&gt; setSaved(!saved)}&gt;{saved ? <span class="syntax-string">&#39;已收藏&#39;</span> : <span class="syntax-string">&#39;收藏作品&#39;</span>}&lt;/<span class="syntax-component">Button</span>&gt;&lt;/<span class="syntax-component">Card</span>.<span class="syntax-component">Actions</span>&gt;&lt;/<span class="syntax-component">Card</span>&gt;
+            &lt;<span class="syntax-component">Card</span>&gt;&lt;<span class="syntax-component">Card</span>.<span class="syntax-component">Header</span>&gt;&lt;<span class="syntax-component">WorkLabel</span>&gt;觀星館推薦&lt;/<span class="syntax-component">WorkLabel</span>&gt;&lt;/<span class="syntax-component">Card</span>.<span class="syntax-component">Header</span>&gt;&lt;<span class="syntax-component">Card</span>.<span class="syntax-component">Body</span>&gt;
+              &lt;<span class="syntax-component">List</span> aria-label=<span class="syntax-string">&quot;範本作品清單&quot;</span>&gt;&lt;<span class="syntax-component">ListItem</span> trailing={&lt;<span class="syntax-component">Badge</span> tone=<span class="syntax-string">&quot;success&quot;</span>&gt;推薦&lt;/<span class="syntax-component">Badge</span>&gt;}&gt;星光書信&lt;/<span class="syntax-component">ListItem</span>&gt;&lt;<span class="syntax-component">ListItem</span>&gt;雨天車站&lt;/<span class="syntax-component">ListItem</span>&gt;&lt;/<span class="syntax-component">List</span>&gt;
+            &lt;/<span class="syntax-component">Card</span>.<span class="syntax-component">Body</span>&gt;&lt;/<span class="syntax-component">Card</span>&gt;
+          &lt;/<span class="syntax-component">Grid</span>&gt;
+        &lt;/<span class="syntax-component">Tabs</span>.<span class="syntax-component">Content</span>&gt;
+        &lt;<span class="syntax-component">Tabs</span>.<span class="syntax-component">Content</span> value=<span class="syntax-string">&quot;later&quot;</span>&gt;&lt;<span class="syntax-component">EmptyState</span> title=<span class="syntax-string">&quot;尚未加入待玩作品&quot;</span> description=<span class="syntax-string">&quot;從作品清單開始收藏。&quot;</span> /&gt;&lt;/<span class="syntax-component">Tabs</span>.<span class="syntax-component">Content</span>&gt;
+      &lt;/<span class="syntax-component">Tabs</span>.<span class="syntax-component">Root</span>&gt;
+      &lt;<span class="syntax-component">Dialog</span>.<span class="syntax-component">Root</span>&gt;&lt;<span class="syntax-component">Dialog</span>.<span class="syntax-component">Trigger</span> asChild&gt;&lt;<span class="syntax-component">Button</span>&gt;開啟範本 <span class="syntax-component">Dialog</span>&lt;/<span class="syntax-component">Button</span>&gt;&lt;/<span class="syntax-component">Dialog</span>.<span class="syntax-component">Trigger</span>&gt;
+        &lt;<span class="syntax-component">Dialog</span>.<span class="syntax-component">Content</span>&gt;&lt;<span class="syntax-component">Dialog</span>.<span class="syntax-component">Title</span>&gt;觀星館的新作品&lt;/<span class="syntax-component">Dialog</span>.<span class="syntax-component">Title</span>&gt;&lt;<span class="syntax-component">Dialog</span>.<span class="syntax-component">Description</span>&gt;立繪與位置由範本 <span class="syntax-component">Theme</span> 提供。&lt;/<span class="syntax-component">Dialog</span>.<span class="syntax-component">Description</span>&gt;
+          &lt;<span class="syntax-component">Field</span> label=<span class="syntax-string">&quot;作品名稱&quot;</span>&gt;&lt;<span class="syntax-component">Input</span> defaultValue=<span class="syntax-string">&quot;星光書信&quot;</span> /&gt;&lt;/<span class="syntax-component">Field</span>&gt;
+          &lt;<span class="syntax-component">Dialog</span>.<span class="syntax-component">Actions</span>&gt;&lt;<span class="syntax-component">Dialog</span>.<span class="syntax-component">Close</span> asChild&gt;&lt;<span class="syntax-component">Button</span> variant=<span class="syntax-string">&quot;primary&quot;</span>&gt;確定&lt;/<span class="syntax-component">Button</span>&gt;&lt;/<span class="syntax-component">Dialog</span>.<span class="syntax-component">Close</span>&gt;&lt;/<span class="syntax-component">Dialog</span>.<span class="syntax-component">Actions</span>&gt;
+        &lt;/<span class="syntax-component">Dialog</span>.<span class="syntax-component">Content</span>&gt;
+      &lt;/<span class="syntax-component">Dialog</span>.<span class="syntax-component">Root</span>&gt;
+    &lt;/<span class="syntax-component">Stack</span>&gt;
+  &lt;/<span class="syntax-component">ThemeProvider</span>&gt;;
+}
+
+<span class="syntax-keyword">export</span> <span class="syntax-keyword">function</span> <span class="syntax-component">TemplateOverrides</span>() {
+  <span class="syntax-keyword">const</span> [mode, setMode] = useState&lt;<span class="syntax-string">&#39;theme&#39;</span> | <span class="syntax-string">&#39;instance&#39;</span> | <span class="syntax-string">&#39;none&#39;</span>&gt;(<span class="syntax-string">&#39;theme&#39;</span>);
+  <span class="syntax-keyword">const</span> characterArt = mode === <span class="syntax-string">&#39;theme&#39;</span> ? <span class="syntax-keyword">undefined</span> : mode === <span class="syntax-string">&#39;instance&#39;</span> ? guestArt : <span class="syntax-keyword">null</span>;
+  <span class="syntax-keyword">const</span> decoration = mode === <span class="syntax-string">&#39;theme&#39;</span> ? <span class="syntax-keyword">undefined</span> : mode === <span class="syntax-string">&#39;instance&#39;</span> ? &lt;span className=<span class="syntax-string">&quot;starlight-button-star&quot;</span>&gt;☾&lt;/span&gt; : <span class="syntax-keyword">null</span>;
+  <span class="syntax-keyword">return</span> &lt;<span class="syntax-component">ThemeProvider</span> theme={starlightTheme} style={{ padding: <span class="syntax-number">20</span>, borderRadius: <span class="syntax-number">12</span> }}&gt;
+    &lt;<span class="syntax-component">Stack</span> gap=<span class="syntax-string">&quot;md&quot;</span>&gt;
+      &lt;<span class="syntax-component">Stack</span> direction=<span class="syntax-string">&quot;row&quot;</span> gap=<span class="syntax-string">&quot;xs&quot;</span> wrap role=<span class="syntax-string">&quot;group&quot;</span> aria-label=<span class="syntax-string">&quot;插槽設定&quot;</span>&gt;
+        &lt;<span class="syntax-component">Button</span> size=<span class="syntax-string">&quot;sm&quot;</span> onClick={() =&gt; setMode(<span class="syntax-string">&#39;theme&#39;</span>)} aria-pressed={mode === <span class="syntax-string">&#39;theme&#39;</span>}&gt;<span class="syntax-component">Theme</span> 預設&lt;/<span class="syntax-component">Button</span>&gt;
+        &lt;<span class="syntax-component">Button</span> size=<span class="syntax-string">&quot;sm&quot;</span> onClick={() =&gt; setMode(<span class="syntax-string">&#39;instance&#39;</span>)} aria-pressed={mode === <span class="syntax-string">&#39;instance&#39;</span>}&gt;實例覆寫&lt;/<span class="syntax-component">Button</span>&gt;
+        &lt;<span class="syntax-component">Button</span> size=<span class="syntax-string">&quot;sm&quot;</span> onClick={() =&gt; setMode(<span class="syntax-string">&#39;none&#39;</span>)} aria-pressed={mode === <span class="syntax-string">&#39;none&#39;</span>}&gt;清除插槽&lt;/<span class="syntax-component">Button</span>&gt;
+      &lt;/<span class="syntax-component">Stack</span>&gt;
+      &lt;<span class="syntax-component">List</span> characterArt={characterArt} aria-label=<span class="syntax-string">&quot;角色插槽範例&quot;</span>&gt;&lt;<span class="syntax-component">ListItem</span>&gt;午後咖啡館&lt;/<span class="syntax-component">ListItem</span>&gt;&lt;<span class="syntax-component">ListItem</span>&gt;星光書信&lt;/<span class="syntax-component">ListItem</span>&gt;&lt;/<span class="syntax-component">List</span>&gt;
+      &lt;<span class="syntax-component">Dialog</span>.<span class="syntax-component">Root</span>&gt;&lt;<span class="syntax-component">Dialog</span>.<span class="syntax-component">Trigger</span> asChild&gt;&lt;<span class="syntax-component">Button</span> variant=<span class="syntax-string">&quot;primary&quot;</span> decoration={decoration}&gt;檢視立繪與裝飾&lt;/<span class="syntax-component">Button</span>&gt;&lt;/<span class="syntax-component">Dialog</span>.<span class="syntax-component">Trigger</span>&gt;
+        &lt;<span class="syntax-component">Dialog</span>.<span class="syntax-component">Content</span> characterArt={characterArt}&gt;&lt;<span class="syntax-component">Dialog</span>.<span class="syntax-component">Title</span>&gt;實例設定&lt;/<span class="syntax-component">Dialog</span>.<span class="syntax-component">Title</span>&gt;&lt;<span class="syntax-component">Dialog</span>.<span class="syntax-component">Description</span>&gt;目前模式同時套用於清單、<span class="syntax-component">Dialog</span> 及觸發按鈕。&lt;/<span class="syntax-component">Dialog</span>.<span class="syntax-component">Description</span>&gt;
+          &lt;<span class="syntax-component">Dialog</span>.<span class="syntax-component">Actions</span>&gt;&lt;<span class="syntax-component">Dialog</span>.<span class="syntax-component">Close</span> asChild&gt;&lt;<span class="syntax-component">Button</span>&gt;關閉&lt;/<span class="syntax-component">Button</span>&gt;&lt;/<span class="syntax-component">Dialog</span>.<span class="syntax-component">Close</span>&gt;&lt;/<span class="syntax-component">Dialog</span>.<span class="syntax-component">Actions</span>&gt;
+        &lt;/<span class="syntax-component">Dialog</span>.<span class="syntax-component">Content</span>&gt;
+      &lt;/<span class="syntax-component">Dialog</span>.<span class="syntax-component">Root</span>&gt;
+    &lt;/<span class="syntax-component">Stack</span>&gt;
+  &lt;/<span class="syntax-component">ThemeProvider</span>&gt;;
+}
+
+<span class="syntax-keyword">export</span> <span class="syntax-keyword">function</span> <span class="syntax-component">TemplateScope</span>() {
+  <span class="syntax-keyword">const</span> [dark, setDark] = useState(<span class="syntax-keyword">false</span>);
+  <span class="syntax-keyword">const</span> [toast, setToast] = useState(<span class="syntax-keyword">false</span>);
+  <span class="syntax-keyword">const</span> [title, setTitle] = useState(<span class="syntax-string">&#39;午後咖啡館&#39;</span>);
+  <span class="syntax-keyword">const</span> innerTheme = dark ? gothicLolita : sliceOfLife;
+  <span class="syntax-keyword">return</span> &lt;<span class="syntax-component">ThemeProvider</span> theme={starlightTheme} style={{ padding: <span class="syntax-number">20</span>, borderRadius: <span class="syntax-number">12</span> }}&gt;
+    &lt;<span class="syntax-component">Stack</span> gap=<span class="syntax-string">&quot;md&quot;</span>&gt;
+      &lt;<span class="syntax-component">WorkLabel</span>&gt;外層 · <span class="syntax-component">Starlight</span>&lt;/<span class="syntax-component">WorkLabel</span>&gt;
+      &lt;<span class="syntax-component">Button</span> variant=<span class="syntax-string">&quot;primary&quot;</span> onClick={() =&gt; setDark(!dark)}&gt;切換內層 <span class="syntax-component">Theme</span>&lt;/<span class="syntax-component">Button</span>&gt;
+      &lt;<span class="syntax-component">ThemeProvider</span> theme={innerTheme} style={{ padding: <span class="syntax-number">16</span>, borderRadius: <span class="syntax-string">&#39;var(--moe-card-radius)&#39;</span> }}&gt;
+        &lt;<span class="syntax-component">Toast</span>.<span class="syntax-component">Provider</span> duration={<span class="syntax-number">5000</span>}&gt;
+          &lt;<span class="syntax-component">Stack</span> gap=<span class="syntax-string">&quot;sm&quot;</span>&gt;
+            &lt;<span class="syntax-component">WorkLabel</span>&gt;內層 · {innerTheme.label}&lt;/<span class="syntax-component">WorkLabel</span>&gt;
+            &lt;<span class="syntax-component">Field</span> label=<span class="syntax-string">&quot;作品名稱&quot;</span>&gt;&lt;<span class="syntax-component">Input</span> value={title} onChange={event =&gt; setTitle(event.target.value)} /&gt;&lt;/<span class="syntax-component">Field</span>&gt;
+            &lt;<span class="syntax-component">Field</span> label=<span class="syntax-string">&quot;資料分類&quot;</span>&gt;&lt;<span class="syntax-component">Select</span> defaultValue=<span class="syntax-string">&quot;all&quot;</span> options={[{ value: <span class="syntax-string">&#39;all&#39;</span>, label: <span class="syntax-string">&#39;全部&#39;</span> }, { value: <span class="syntax-string">&#39;done&#39;</span>, label: <span class="syntax-string">&#39;已完成&#39;</span> }]} /&gt;&lt;/<span class="syntax-component">Field</span>&gt;
+            &lt;<span class="syntax-component">Stack</span> direction=<span class="syntax-string">&quot;row&quot;</span> gap=<span class="syntax-string">&quot;sm&quot;</span> wrap&gt;
+              &lt;<span class="syntax-component">Dialog</span>.<span class="syntax-component">Root</span>&gt;&lt;<span class="syntax-component">Dialog</span>.<span class="syntax-component">Trigger</span> asChild&gt;&lt;<span class="syntax-component">Button</span> variant=<span class="syntax-string">&quot;primary&quot;</span>&gt;內層 <span class="syntax-component">Dialog</span>&lt;/<span class="syntax-component">Button</span>&gt;&lt;/<span class="syntax-component">Dialog</span>.<span class="syntax-component">Trigger</span>&gt;
+                &lt;<span class="syntax-component">Dialog</span>.<span class="syntax-component">Content</span>&gt;&lt;<span class="syntax-component">Dialog</span>.<span class="syntax-component">Title</span>&gt;{title || <span class="syntax-string">&#39;作品名稱&#39;</span>}&lt;/<span class="syntax-component">Dialog</span>.<span class="syntax-component">Title</span>&gt;&lt;<span class="syntax-component">Dialog</span>.<span class="syntax-component">Description</span>&gt;<span class="syntax-component">Portal</span> 套用最近的內層 <span class="syntax-component">Theme</span>。&lt;/<span class="syntax-component">Dialog</span>.<span class="syntax-component">Description</span>&gt;
+                  &lt;<span class="syntax-component">Dialog</span>.<span class="syntax-component">Actions</span>&gt;&lt;<span class="syntax-component">Dialog</span>.<span class="syntax-component">Close</span> asChild&gt;&lt;<span class="syntax-component">Button</span>&gt;關閉&lt;/<span class="syntax-component">Button</span>&gt;&lt;/<span class="syntax-component">Dialog</span>.<span class="syntax-component">Close</span>&gt;&lt;/<span class="syntax-component">Dialog</span>.<span class="syntax-component">Actions</span>&gt;
+                &lt;/<span class="syntax-component">Dialog</span>.<span class="syntax-component">Content</span>&gt;
+              &lt;/<span class="syntax-component">Dialog</span>.<span class="syntax-component">Root</span>&gt;
+              &lt;<span class="syntax-component">Button</span> onClick={() =&gt; setToast(<span class="syntax-keyword">true</span>)}&gt;內層 <span class="syntax-component">Toast</span>&lt;/<span class="syntax-component">Button</span>&gt;
+            &lt;/<span class="syntax-component">Stack</span>&gt;
+          &lt;/<span class="syntax-component">Stack</span>&gt;
+          &lt;<span class="syntax-component">Toast</span>.<span class="syntax-component">Root</span> open={toast} onOpenChange={setToast} tone=<span class="syntax-string">&quot;success&quot;</span>&gt;&lt;<span class="syntax-component">Toast</span>.<span class="syntax-component">Title</span>&gt;內層通知&lt;/<span class="syntax-component">Toast</span>.<span class="syntax-component">Title</span>&gt;&lt;<span class="syntax-component">Toast</span>.<span class="syntax-component">Description</span>&gt;{innerTheme.label}&lt;/<span class="syntax-component">Toast</span>.<span class="syntax-component">Description</span>&gt;
+            &lt;<span class="syntax-component">Toast</span>.<span class="syntax-component">Actions</span>&gt;&lt;<span class="syntax-component">Toast</span>.<span class="syntax-component">Close</span> asChild&gt;&lt;<span class="syntax-component">Button</span> size=<span class="syntax-string">&quot;sm&quot;</span>&gt;關閉&lt;/<span class="syntax-component">Button</span>&gt;&lt;/<span class="syntax-component">Toast</span>.<span class="syntax-component">Close</span>&gt;&lt;/<span class="syntax-component">Toast</span>.<span class="syntax-component">Actions</span>&gt;
+          &lt;/<span class="syntax-component">Toast</span>.<span class="syntax-component">Root</span>&gt;&lt;<span class="syntax-component">Toast</span>.<span class="syntax-component">Viewport</span> /&gt;
+        &lt;/<span class="syntax-component">Toast</span>.<span class="syntax-component">Provider</span>&gt;
+      &lt;/<span class="syntax-component">ThemeProvider</span>&gt;
+    &lt;/<span class="syntax-component">Stack</span>&gt;
+  &lt;/<span class="syntax-component">ThemeProvider</span>&gt;;
+}
+
+<span class="syntax-keyword">export</span> <span class="syntax-keyword">function</span> <span class="syntax-component">ThemeTemplateDemo</span>() {
+  <span class="syntax-keyword">return</span> &lt;<span class="syntax-component">ThemeProvider</span> theme={starlightTheme} style={{ minHeight: <span class="syntax-string">&#39;100dvh&#39;</span>, padding: <span class="syntax-number">16</span> }}&gt;
+    &lt;<span class="syntax-component">Stack</span> gap=<span class="syntax-string">&quot;xl&quot;</span> style={{ maxWidth: <span class="syntax-number">900</span>, marginInline: <span class="syntax-string">&#39;auto&#39;</span> }}&gt;
+      &lt;h1&gt;<span class="syntax-component">Starlight</span> <span class="syntax-component">Theme</span>&lt;/h1&gt;
+      &lt;section&gt;&lt;h2&gt;主題預覽&lt;/h2&gt;&lt;<span class="syntax-component">TemplatePreview</span> /&gt;&lt;/section&gt;
+      &lt;section&gt;&lt;h2&gt;實例覆寫&lt;/h2&gt;&lt;<span class="syntax-component">TemplateOverrides</span> /&gt;&lt;/section&gt;
+      &lt;section&gt;&lt;h2&gt;巢狀 <span class="syntax-component">Theme</span>&lt;/h2&gt;&lt;<span class="syntax-component">TemplateScope</span> /&gt;&lt;/section&gt;
+    &lt;/<span class="syntax-component">Stack</span>&gt;
+  &lt;/<span class="syntax-component">ThemeProvider</span>&gt;;
+}
+</code></pre></div></details></section>
+<section class="doc-section" id="checklist"><h2>完成 Theme 前的驗收方式</h2><ul class="author-checklist"><li>改好唯一 id、label 與 CSS scope；替換自己的角色素材，確認打包後能載入。</li><li>在元件文件與作品清單試看一般、選取、hover、focus、disabled、loading、錯誤等狀態。</li><li>用 360px 手機及桌面檢查長中日英文字、表單、角色圖片、內容捲動以及鍵盤操作。</li><li>驗證角色與 decoration 的預設、實例覆寫與明確清空，確認插槽內容沒有遮住操作區。</li><li>同頁放置不同 ThemeProvider，測試 Dialog、Select、Toast 和自訂元件；確認內外層樣式及狀態。</li><li>檢查文字與背景對比，以及 prefers-reduced-motion；最後在獨立 React 專案執行 typecheck 與 production build。</li></ul><p>可使用 <a href="../index.html" data-site-link>Galgame 作品清單</a>、<a href="./index.html">元件文件</a> 和 <a href="#scope">巢狀 Theme 範例</a>逐項檢查。</p></section>
+<footer class="page-footer"><a href="./getting-started.html">← 快速開始</a><a href="./theme.html">Theme API 與完整 tokens →</a></footer></main></div></body></html>

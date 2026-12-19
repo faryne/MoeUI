@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Grid · Moe UI</title><link rel="stylesheet" href="./assets/demos.css"><script defer src="./assets/demos.js"></script></head>
+<body><header class="topbar"><a class="brand" href="./index.html" data-site-link><span class="brand-mark">✦</span><span>Moe UI</span></a><nav class="site-nav" aria-label="網站導覽"><a data-site-link href="../index.html">作品清單</a><a data-site-link href="./index.html" aria-current="page">元件文件</a><a data-site-link href="./getting-started.html">快速開始</a></nav><div class="theme-chooser"><label for="preview-theme">範例主題</label><select id="preview-theme"><option value="slice-of-life">Slice of life</option><option value="gothic-lolita">Gothic lolita</option><option value="observatory">Observatory</option><option value="observatory-stage">Observatory · Stage</option><option value="starlight-template">Starlight · 作者範本</option><option value="base">Base</option></select></div></header>
+<div class="doc-layout"><aside class="sidebar"><nav aria-label="元件導覽"><a class="overview" href="./index.html">總覽</a><div class="nav-group"><p>開始使用</p><a href="./getting-started.html">快速開始</a><a href="./theme-author.html">Theme 作者指南</a><a href="./theme.html">Theme</a></div><div class="nav-group"><p>型別說明</p><a href="./types.html">共用型別</a><a href="./types.html#component-types">元件 Props</a></div><div class="nav-group"><p>排版元件</p><a href="./container.html">Container</a><a href="./stack.html">Stack</a><a href="./grid.html" aria-current="page">Grid</a><a href="./list.html">List</a></div><div class="nav-group"><p>基礎元件</p><a href="./button.html">Button</a><a href="./icon-button.html">IconButton</a><a href="./card.html">Card</a><a href="./tabs.html">Tabs</a><a href="./dialog.html">Dialog</a></div><div class="nav-group"><p>表單元件</p><a href="./field.html">Field</a><a href="./input.html">Input</a><a href="./textarea.html">Textarea</a><a href="./select.html">Select</a><a href="./checkbox.html">Checkbox</a><a href="./switch.html">Switch</a></div><div class="nav-group"><p>回饋元件</p><a href="./badge.html">Badge</a><a href="./alert.html">Alert</a><a href="./loading.html">Loading</a><a href="./empty-state.html">EmptyState</a><a href="./toast.html">Toast</a></div></nav></aside><main class="doc-main"><div class="breadcrumb"><a href="./index.html">元件文件</a><span>/</span>排版元件</div><div class="page-heading"><h1>Grid</h1><p>使用 CSS Grid 形成響應式欄列、可依容器寬度自動排列的作品網格及跨距版型。</p></div><nav class="page-nav" aria-label="頁面區段"><a href="#usage">使用方式</a><a href="#examples">範例</a><a href="#props">屬性</a><a href="#related-types">相關型別</a><a href="#customization">擴充方式</a></nav>
+<section class="doc-section" id="usage"><h2>使用方式</h2><p>可用 columns 指定固定或響應式欄數，minItemWidth 則依容器可用寬度自動排列。當同層同時提供 columns 與 minItemWidth 時優先使用 columns。Grid.Item 可控制欄列跨距。</p><pre class="import-line"><code><span class="syntax-keyword">import</span> { <span class="syntax-component">Grid</span> } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;moe-ui&#39;</span>;</code></pre><p class="small-note">範例置於 ThemeProvider 內執行。 <a href="./theme.html">Theme 設定與範例排列樣式</a></p></section>
+<section class="doc-section" id="examples"><h2>範例</h2><p class="section-description">使用頁首選單切換主題，展開 HTML 輸出可檢視目前 DOM。</p><section class="example" id="GridResponsiveExample"><h3>響應式欄數</h3><p>隨螢幕寬度變為一、二或三欄。</p><div class="example-frame"><div class="preview" data-preview="GridResponsiveExample"><div class="moe-theme doc-preview-theme" data-moe-theme="slice-of-life"><div data-moe-part="grid" data-moe-owner="slice-of-life" data-layout="columns" style="--moe-grid-columns:1;--moe-grid-columns-sm:2;--moe-grid-columns-lg:3;--moe-grid-gap:var(--moe-space-md)"><article data-moe-part="card" data-moe-owner="slice-of-life" data-has-character-art="false"><div data-moe-part="card-body" data-moe-owner="slice-of-life"><strong>午後咖啡館</strong><p>作品 1</p></div></article><article data-moe-part="card" data-moe-owner="slice-of-life" data-has-character-art="false"><div data-moe-part="card-body" data-moe-owner="slice-of-life"><strong>星光書信</strong><p>作品 2</p></div></article><article data-moe-part="card" data-moe-owner="slice-of-life" data-has-character-art="false"><div data-moe-part="card-body" data-moe-owner="slice-of-life"><strong>雨天的車站</strong><p>作品 3</p></div></article></div></div></div><div class="code-box"><div class="code-toolbar"><span>TSX</span><button type="button" data-copy>複製</button></div><pre><code><span class="syntax-keyword">import</span> { <span class="syntax-component">Card</span>, <span class="syntax-component">Grid</span> } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;moe-ui&#39;</span>;
+
+<span class="syntax-keyword">export</span> <span class="syntax-keyword">function</span> <span class="syntax-component">GridResponsiveExample</span>() {
+  <span class="syntax-keyword">return</span> &lt;<span class="syntax-component">Grid</span> columns={{ base: <span class="syntax-number">1</span>, sm: <span class="syntax-number">2</span>, lg: <span class="syntax-number">3</span> }} gap=<span class="syntax-string">&quot;md&quot;</span>&gt;
+    {[<span class="syntax-string">&#39;午後咖啡館&#39;</span>, <span class="syntax-string">&#39;星光書信&#39;</span>, <span class="syntax-string">&#39;雨天的車站&#39;</span>].map((title, i) =&gt; &lt;<span class="syntax-component">Card</span> key={title}&gt;
+      &lt;<span class="syntax-component">Card</span>.<span class="syntax-component">Body</span>&gt;&lt;strong&gt;{title}&lt;/strong&gt;&lt;p&gt;作品 {i + <span class="syntax-number">1</span>}&lt;/p&gt;&lt;/<span class="syntax-component">Card</span>.<span class="syntax-component">Body</span>&gt;
+    &lt;/<span class="syntax-component">Card</span>&gt;)}
+  &lt;/<span class="syntax-component">Grid</span>&gt;;
+}</code></pre></div><details class="html-details"><summary>HTML 輸出 <span data-html-label>預設主題的初始 DOM</span></summary><div class="code-box"><div class="code-toolbar"><span>HTML</span><button type="button" data-copy>複製</button></div><pre><code>&lt;div class=&quot;moe-theme doc-preview-theme&quot; data-moe-theme=&quot;slice-of-life&quot;&gt;
+  &lt;div data-moe-part=&quot;grid&quot; data-moe-owner=&quot;slice-of-life&quot; data-layout=&quot;columns&quot; style=&quot;--moe-grid-columns:1;--moe-grid-columns-sm:2;--moe-grid-columns-lg:3;--moe-grid-gap:var(--moe-space-md)&quot;&gt;
+    &lt;article data-moe-part=&quot;card&quot; data-moe-owner=&quot;slice-of-life&quot; data-has-character-art=&quot;false&quot;&gt;
+      &lt;div data-moe-part=&quot;card-body&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+        &lt;strong&gt;
+          午後咖啡館
+        &lt;/strong&gt;
+        &lt;p&gt;
+          作品 1
+        &lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/article&gt;
+    &lt;article data-moe-part=&quot;card&quot; data-moe-owner=&quot;slice-of-life&quot; data-has-character-art=&quot;false&quot;&gt;
+      &lt;div data-moe-part=&quot;card-body&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+        &lt;strong&gt;
+          星光書信
+        &lt;/strong&gt;
+        &lt;p&gt;
+          作品 2
+        &lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/article&gt;
+    &lt;article data-moe-part=&quot;card&quot; data-moe-owner=&quot;slice-of-life&quot; data-has-character-art=&quot;false&quot;&gt;
+      &lt;div data-moe-part=&quot;card-body&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+        &lt;strong&gt;
+          雨天的車站
+        &lt;/strong&gt;
+        &lt;p&gt;
+          作品 3
+        &lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/article&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div></details><details class="html-details expanded-html" hidden><summary>展開的浮層 HTML <span>最近一次開啟時的 DOM</span></summary><div class="code-box"><div class="code-toolbar"><span>HTML</span><button type="button" data-copy>複製</button></div><pre><code></code></pre></div></details></div></section><section class="example" id="GridAutoExample"><h3>依可用寬度自動排列</h3><p>縮小 Container，Grid 自動重新排列。</p><div class="example-frame"><div class="preview" data-preview="GridAutoExample"><div class="moe-theme doc-preview-theme" data-moe-theme="slice-of-life"><div data-moe-part="stack" data-moe-owner="slice-of-life" data-wrap="false" style="--moe-stack-gap:var(--moe-space-sm)"><button aria-pressed="false" data-moe-part="button" data-moe-owner="slice-of-life" type="button" data-variant="secondary" data-size="md"><span data-moe-part="button-content" data-moe-owner="slice-of-life">縮小容器</span></button><div data-moe-part="container" data-moe-owner="slice-of-life" data-fluid="false" style="--moe-container-max-width:none;--moe-container-padding:var(--moe-space-none)"><div data-moe-part="grid" data-moe-owner="slice-of-life" data-layout="auto" style="--moe-grid-min-item-width:170px;--moe-grid-gap:var(--moe-space-sm)"><article data-moe-part="card" data-moe-owner="slice-of-life" data-has-character-art="false"><div data-moe-part="card-body" data-moe-owner="slice-of-life">收藏</div></article><article data-moe-part="card" data-moe-owner="slice-of-life" data-has-character-art="false"><div data-moe-part="card-body" data-moe-owner="slice-of-life">遊玩中</div></article><article data-moe-part="card" data-moe-owner="slice-of-life" data-has-character-art="false"><div data-moe-part="card-body" data-moe-owner="slice-of-life">已完成</div></article><article data-moe-part="card" data-moe-owner="slice-of-life" data-has-character-art="false"><div data-moe-part="card-body" data-moe-owner="slice-of-life">待遊玩</div></article></div></div></div></div></div><div class="code-box"><div class="code-toolbar"><span>TSX</span><button type="button" data-copy>複製</button></div><pre><code><span class="syntax-keyword">import</span> { useState } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;react&#39;</span>;
+<span class="syntax-keyword">import</span> { <span class="syntax-component">Button</span>, <span class="syntax-component">Card</span>, <span class="syntax-component">Container</span>, <span class="syntax-component">Grid</span>, <span class="syntax-component">Stack</span> } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;moe-ui&#39;</span>;
+
+<span class="syntax-keyword">export</span> <span class="syntax-keyword">function</span> <span class="syntax-component">GridAutoExample</span>() {
+  <span class="syntax-keyword">const</span> [narrow, setNarrow] = useState(<span class="syntax-keyword">false</span>);
+  <span class="syntax-keyword">return</span> &lt;<span class="syntax-component">Stack</span> gap=<span class="syntax-string">&quot;sm&quot;</span>&gt;
+    &lt;<span class="syntax-component">Button</span> aria-pressed={narrow} onClick={() =&gt; setNarrow(!narrow)}&gt;{narrow ? <span class="syntax-string">&#39;恢復容器寬度&#39;</span> : <span class="syntax-string">&#39;縮小容器&#39;</span>}&lt;/<span class="syntax-component">Button</span>&gt;
+    &lt;<span class="syntax-component">Container</span> maxWidth={narrow ? <span class="syntax-number">340</span> : <span class="syntax-string">&#39;none&#39;</span>} padding=<span class="syntax-string">&quot;none&quot;</span>&gt;
+      &lt;<span class="syntax-component">Grid</span> minItemWidth={<span class="syntax-number">170</span>} gap=<span class="syntax-string">&quot;sm&quot;</span>&gt;
+        {[<span class="syntax-string">&#39;收藏&#39;</span>, <span class="syntax-string">&#39;遊玩中&#39;</span>, <span class="syntax-string">&#39;已完成&#39;</span>, <span class="syntax-string">&#39;待遊玩&#39;</span>].map(title =&gt; &lt;<span class="syntax-component">Card</span> key={title}&gt;&lt;<span class="syntax-component">Card</span>.<span class="syntax-component">Body</span>&gt;{title}&lt;/<span class="syntax-component">Card</span>.<span class="syntax-component">Body</span>&gt;&lt;/<span class="syntax-component">Card</span>&gt;)}
+      &lt;/<span class="syntax-component">Grid</span>&gt;
+    &lt;/<span class="syntax-component">Container</span>&gt;
+  &lt;/<span class="syntax-component">Stack</span>&gt;;
+}</code></pre></div><details class="html-details"><summary>HTML 輸出 <span data-html-label>預設主題的初始 DOM</span></summary><div class="code-box"><div class="code-toolbar"><span>HTML</span><button type="button" data-copy>複製</button></div><pre><code>&lt;div class=&quot;moe-theme doc-preview-theme&quot; data-moe-theme=&quot;slice-of-life&quot;&gt;
+  &lt;div data-moe-part=&quot;stack&quot; data-moe-owner=&quot;slice-of-life&quot; data-wrap=&quot;false&quot; style=&quot;--moe-stack-gap:var(--moe-space-sm)&quot;&gt;
+    &lt;button aria-pressed=&quot;false&quot; data-moe-part=&quot;button&quot; data-moe-owner=&quot;slice-of-life&quot; type=&quot;button&quot; data-variant=&quot;secondary&quot; data-size=&quot;md&quot;&gt;
+      &lt;span data-moe-part=&quot;button-content&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+        縮小容器
+      &lt;/span&gt;
+    &lt;/button&gt;
+    &lt;div data-moe-part=&quot;container&quot; data-moe-owner=&quot;slice-of-life&quot; data-fluid=&quot;false&quot; style=&quot;--moe-container-max-width:none;--moe-container-padding:var(--moe-space-none)&quot;&gt;
+      &lt;div data-moe-part=&quot;grid&quot; data-moe-owner=&quot;slice-of-life&quot; data-layout=&quot;auto&quot; style=&quot;--moe-grid-min-item-width:170px;--moe-grid-gap:var(--moe-space-sm)&quot;&gt;
+        &lt;article data-moe-part=&quot;card&quot; data-moe-owner=&quot;slice-of-life&quot; data-has-character-art=&quot;false&quot;&gt;
+          &lt;div data-moe-part=&quot;card-body&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+            收藏
+          &lt;/div&gt;
+        &lt;/article&gt;
+        &lt;article data-moe-part=&quot;card&quot; data-moe-owner=&quot;slice-of-life&quot; data-has-character-art=&quot;false&quot;&gt;
+          &lt;div data-moe-part=&quot;card-body&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+            遊玩中
+          &lt;/div&gt;
+        &lt;/article&gt;
+        &lt;article data-moe-part=&quot;card&quot; data-moe-owner=&quot;slice-of-life&quot; data-has-character-art=&quot;false&quot;&gt;
+          &lt;div data-moe-part=&quot;card-body&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+            已完成
+          &lt;/div&gt;
+        &lt;/article&gt;
+        &lt;article data-moe-part=&quot;card&quot; data-moe-owner=&quot;slice-of-life&quot; data-has-character-art=&quot;false&quot;&gt;
+          &lt;div data-moe-part=&quot;card-body&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+            待遊玩
+          &lt;/div&gt;
+        &lt;/article&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div></details><details class="html-details expanded-html" hidden><summary>展開的浮層 HTML <span>最近一次開啟時的 DOM</span></summary><div class="code-box"><div class="code-toolbar"><span>HTML</span><button type="button" data-copy>複製</button></div><pre><code></code></pre></div></details></div></section><section class="example" id="GridSpansExample"><h3>欄列跨距</h3><p>切換焦點作品的欄跨距，並展示 rowSpan 與 full。</p><div class="example-frame"><div class="preview" data-preview="GridSpansExample"><div class="moe-theme doc-preview-theme" data-moe-theme="slice-of-life"><div data-moe-part="stack" data-moe-owner="slice-of-life" data-wrap="false" style="--moe-stack-gap:var(--moe-space-sm)"><button aria-pressed="false" data-moe-part="button" data-moe-owner="slice-of-life" type="button" data-variant="secondary" data-size="md"><span data-moe-part="button-content" data-moe-owner="slice-of-life">滿列焦點作品</span></button><div data-moe-part="grid" data-moe-owner="slice-of-life" data-layout="columns" style="--moe-grid-columns:2;--moe-grid-columns-md:3;--moe-grid-gap:var(--moe-space-sm)"><div data-moe-part="grid-item" data-moe-owner="slice-of-life" style="--moe-grid-col-span:span min(1, var(--moe-grid-column-count, 1));--moe-grid-col-span-md:span min(2, var(--moe-grid-column-count, 2));--moe-grid-row-span:span 2"><article style="height:100%" data-moe-part="card" data-moe-owner="slice-of-life" data-has-character-art="false"><div data-moe-part="card-body" data-moe-owner="slice-of-life">焦點作品</div></article></div><div data-moe-part="grid-item" data-moe-owner="slice-of-life"><article data-moe-part="card" data-moe-owner="slice-of-life" data-has-character-art="false"><div data-moe-part="card-body" data-moe-owner="slice-of-life">星光書信</div></article></div><div data-moe-part="grid-item" data-moe-owner="slice-of-life"><article data-moe-part="card" data-moe-owner="slice-of-life" data-has-character-art="false"><div data-moe-part="card-body" data-moe-owner="slice-of-life">雨天車站</div></article></div><div data-moe-part="grid-item" data-moe-owner="slice-of-life" style="--moe-grid-col-span:1 / -1"><article data-moe-part="card" data-moe-owner="slice-of-life" data-has-character-art="false"><div data-moe-part="card-body" data-moe-owner="slice-of-life">滿列的作品說明</div></article></div></div></div></div></div><div class="code-box"><div class="code-toolbar"><span>TSX</span><button type="button" data-copy>複製</button></div><pre><code><span class="syntax-keyword">import</span> { useState } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;react&#39;</span>;
+<span class="syntax-keyword">import</span> { <span class="syntax-component">Button</span>, <span class="syntax-component">Card</span>, <span class="syntax-component">Grid</span>, <span class="syntax-component">Stack</span> } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;moe-ui&#39;</span>;
+
+<span class="syntax-keyword">export</span> <span class="syntax-keyword">function</span> <span class="syntax-component">GridSpansExample</span>() {
+  <span class="syntax-keyword">const</span> [expanded, setExpanded] = useState(<span class="syntax-keyword">false</span>);
+  <span class="syntax-keyword">return</span> &lt;<span class="syntax-component">Stack</span> gap=<span class="syntax-string">&quot;sm&quot;</span>&gt;
+    &lt;<span class="syntax-component">Button</span> onClick={() =&gt; setExpanded(!expanded)} aria-pressed={expanded}&gt;{expanded ? <span class="syntax-string">&#39;還原欄寬&#39;</span> : <span class="syntax-string">&#39;滿列焦點作品&#39;</span>}&lt;/<span class="syntax-component">Button</span>&gt;
+    &lt;<span class="syntax-component">Grid</span> columns={{ base: <span class="syntax-number">2</span>, md: <span class="syntax-number">3</span> }} gap=<span class="syntax-string">&quot;sm&quot;</span>&gt;
+      &lt;<span class="syntax-component">Grid</span>.<span class="syntax-component">Item</span> colSpan={expanded ? <span class="syntax-string">&#39;full&#39;</span> : { base: <span class="syntax-number">1</span>, md: <span class="syntax-number">2</span> }} rowSpan={expanded ? <span class="syntax-number">1</span> : <span class="syntax-number">2</span>}&gt;
+        &lt;<span class="syntax-component">Card</span> style={{ height: <span class="syntax-string">&#39;100%&#39;</span> }}&gt;&lt;<span class="syntax-component">Card</span>.<span class="syntax-component">Body</span>&gt;焦點作品&lt;/<span class="syntax-component">Card</span>.<span class="syntax-component">Body</span>&gt;&lt;/<span class="syntax-component">Card</span>&gt;
+      &lt;/<span class="syntax-component">Grid</span>.<span class="syntax-component">Item</span>&gt;
+      &lt;<span class="syntax-component">Grid</span>.<span class="syntax-component">Item</span>&gt;&lt;<span class="syntax-component">Card</span>&gt;&lt;<span class="syntax-component">Card</span>.<span class="syntax-component">Body</span>&gt;星光書信&lt;/<span class="syntax-component">Card</span>.<span class="syntax-component">Body</span>&gt;&lt;/<span class="syntax-component">Card</span>&gt;&lt;/<span class="syntax-component">Grid</span>.<span class="syntax-component">Item</span>&gt;
+      &lt;<span class="syntax-component">Grid</span>.<span class="syntax-component">Item</span>&gt;&lt;<span class="syntax-component">Card</span>&gt;&lt;<span class="syntax-component">Card</span>.<span class="syntax-component">Body</span>&gt;雨天車站&lt;/<span class="syntax-component">Card</span>.<span class="syntax-component">Body</span>&gt;&lt;/<span class="syntax-component">Card</span>&gt;&lt;/<span class="syntax-component">Grid</span>.<span class="syntax-component">Item</span>&gt;
+      &lt;<span class="syntax-component">Grid</span>.<span class="syntax-component">Item</span> colSpan=<span class="syntax-string">&quot;full&quot;</span>&gt;&lt;<span class="syntax-component">Card</span>&gt;&lt;<span class="syntax-component">Card</span>.<span class="syntax-component">Body</span>&gt;滿列的作品說明&lt;/<span class="syntax-component">Card</span>.<span class="syntax-component">Body</span>&gt;&lt;/<span class="syntax-component">Card</span>&gt;&lt;/<span class="syntax-component">Grid</span>.<span class="syntax-component">Item</span>&gt;
+    &lt;/<span class="syntax-component">Grid</span>&gt;
+  &lt;/<span class="syntax-component">Stack</span>&gt;;
+}</code></pre></div><details class="html-details"><summary>HTML 輸出 <span data-html-label>預設主題的初始 DOM</span></summary><div class="code-box"><div class="code-toolbar"><span>HTML</span><button type="button" data-copy>複製</button></div><pre><code>&lt;div class=&quot;moe-theme doc-preview-theme&quot; data-moe-theme=&quot;slice-of-life&quot;&gt;
+  &lt;div data-moe-part=&quot;stack&quot; data-moe-owner=&quot;slice-of-life&quot; data-wrap=&quot;false&quot; style=&quot;--moe-stack-gap:var(--moe-space-sm)&quot;&gt;
+    &lt;button aria-pressed=&quot;false&quot; data-moe-part=&quot;button&quot; data-moe-owner=&quot;slice-of-life&quot; type=&quot;button&quot; data-variant=&quot;secondary&quot; data-size=&quot;md&quot;&gt;
+      &lt;span data-moe-part=&quot;button-content&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+        滿列焦點作品
+      &lt;/span&gt;
+    &lt;/button&gt;
+    &lt;div data-moe-part=&quot;grid&quot; data-moe-owner=&quot;slice-of-life&quot; data-layout=&quot;columns&quot; style=&quot;--moe-grid-columns:2;--moe-grid-columns-md:3;--moe-grid-gap:var(--moe-space-sm)&quot;&gt;
+      &lt;div data-moe-part=&quot;grid-item&quot; data-moe-owner=&quot;slice-of-life&quot; style=&quot;--moe-grid-col-span:span min(1, var(--moe-grid-column-count, 1));--moe-grid-col-span-md:span min(2, var(--moe-grid-column-count, 2));--moe-grid-row-span:span 2&quot;&gt;
+        &lt;article style=&quot;height:100%&quot; data-moe-part=&quot;card&quot; data-moe-owner=&quot;slice-of-life&quot; data-has-character-art=&quot;false&quot;&gt;
+          &lt;div data-moe-part=&quot;card-body&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+            焦點作品
+          &lt;/div&gt;
+        &lt;/article&gt;
+      &lt;/div&gt;
+      &lt;div data-moe-part=&quot;grid-item&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+        &lt;article data-moe-part=&quot;card&quot; data-moe-owner=&quot;slice-of-life&quot; data-has-character-art=&quot;false&quot;&gt;
+          &lt;div data-moe-part=&quot;card-body&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+            星光書信
+          &lt;/div&gt;
+        &lt;/article&gt;
+      &lt;/div&gt;
+      &lt;div data-moe-part=&quot;grid-item&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+        &lt;article data-moe-part=&quot;card&quot; data-moe-owner=&quot;slice-of-life&quot; data-has-character-art=&quot;false&quot;&gt;
+          &lt;div data-moe-part=&quot;card-body&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+            雨天車站
+          &lt;/div&gt;
+        &lt;/article&gt;
+      &lt;/div&gt;
+      &lt;div data-moe-part=&quot;grid-item&quot; data-moe-owner=&quot;slice-of-life&quot; style=&quot;--moe-grid-col-span:1 / -1&quot;&gt;
+        &lt;article data-moe-part=&quot;card&quot; data-moe-owner=&quot;slice-of-life&quot; data-has-character-art=&quot;false&quot;&gt;
+          &lt;div data-moe-part=&quot;card-body&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+            滿列的作品說明
+          &lt;/div&gt;
+        &lt;/article&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div></details><details class="html-details expanded-html" hidden><summary>展開的浮層 HTML <span>最近一次開啟時的 DOM</span></summary><div class="code-box"><div class="code-toolbar"><span>HTML</span><button type="button" data-copy>複製</button></div><pre><code></code></pre></div></details></div></section></section>
+<section class="doc-section" id="props"><h2>屬性</h2><div class="table-scroll"><table><thead><tr><th>屬性</th><th>型別</th><th>預設值</th><th>說明</th></tr></thead><tbody><tr><th scope="row"><code>columns</code></th><td><code><a class="type-link" href="./types.html#type-Responsive">Responsive</a>&lt;number&gt;</code></td><td>1</td><td>固定欄數或斷點欄數，正整數。</td></tr><tr><th scope="row"><code>minItemWidth</code></th><td><code><a class="type-link" href="./types.html#type-LayoutLength">LayoutLength</a></code></td><td>—</td><td>自動欄數的最小項目寬度；未指定 columns 時生效。</td></tr><tr><th scope="row"><code>gap</code></th><td><code><a class="type-link" href="./types.html#type-Spacing">Spacing</a></code></td><td>md</td><td>欄列共同間距。</td></tr><tr><th scope="row"><code>rowGap / columnGap</code></th><td><code><a class="type-link" href="./types.html#type-Spacing">Spacing</a></code></td><td>gap</td><td>分別覆寫列與欄的間距。</td></tr><tr><th scope="row"><code>align</code></th><td><code>CSSProperties[&quot;alignItems&quot;]</code></td><td>stretch</td><td>項目垂直方向對齊。</td></tr><tr><th scope="row"><code>justify</code></th><td><code>CSSProperties[&quot;justifyItems&quot;]</code></td><td>stretch</td><td>項目水平方向對齊。</td></tr><tr><th scope="row"><code>Grid.Item.colSpan</code></th><td><code><a class="type-link" href="./types.html#type-Responsive">Responsive</a>&lt;number / &quot;full&quot;&gt;</code></td><td>auto</td><td>欄跨距；full 佔據完整一列，可依斷點設定。</td></tr><tr><th scope="row"><code>Grid.Item.rowSpan</code></th><td><code><a class="type-link" href="./types.html#type-Responsive">Responsive</a>&lt;number&gt;</code></td><td>auto</td><td>列跨距，可依斷點設定。</td></tr><tr><th scope="row"><code>其他屬性</code></th><td><code>ComponentPropsWithRef&lt;&quot;div&quot;&gt;</code></td><td>—</td><td>Grid 與 Grid.Item 均承接原生 HTML 屬性、事件與 ref。</td></tr></tbody></table></div><p class="small-note">原生 HTML 與 Radix 繼承的屬性以對應 TypeScript 型別為準。</p></section>
+<section class="doc-section" id="related-types"><h2>相關型別</h2><div class="part-list"><a class="type-link" href="./types.html#type-GridOptions"><code>GridOptions</code></a><a class="type-link" href="./types.html#type-Responsive"><code>Responsive</code></a><a class="type-link" href="./types.html#type-LayoutBreakpoint"><code>LayoutBreakpoint</code></a><a class="type-link" href="./types.html#type-LayoutLength"><code>LayoutLength</code></a><a class="type-link" href="./types.html#type-Spacing"><code>Spacing</code></a><a class="type-link" href="./types.html#type-GridProps"><code>GridProps</code></a><a class="type-link" href="./types.html#type-ThemeTokens"><code>ThemeTokens</code></a><a class="type-link" href="./types.html#type-GridItemOptions"><code>GridItemOptions</code></a><a class="type-link" href="./types.html#type-GridItemProps"><code>GridItemProps</code></a></div></section>
+<section class="doc-section" id="customization"><h2>擴充方式</h2><p>可透過 components.grid 與 components.gridItem 提供預設欄數、間距與跨距。<a class="type-link" href="./types.html#type-Responsive">Responsive</a> 使用 base、sm（36rem）、md（54rem）、lg（72rem）、xl（90rem）斷點。省略斷點沿用上一個值。data-layout 為 columns 或 auto；CSS 可自訂 --moe-grid-gap、--moe-grid-columns 等變數。</p><h3><a class="type-link" href="./types.html#type-Theme">Theme</a> 設定</h3><div class="code-box"><div class="code-toolbar"><span>TSX</span><button type="button" data-copy>複製</button></div><pre><code><span class="syntax-keyword">import</span> <span class="syntax-keyword">type</span> { <span class="syntax-component">Theme</span> } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;moe-ui&#39;</span>;
+
+<span class="syntax-keyword">const</span> myTheme: <span class="syntax-component">Theme</span> = {
+  id: <span class="syntax-string">&#39;my-theme&#39;</span>,
+  label: <span class="syntax-string">&#39;My theme&#39;</span>,
+  components: {
+    grid: { columns: { base: <span class="syntax-number">1</span>, sm: <span class="syntax-number">2</span>, lg: <span class="syntax-number">3</span> }, gap: <span class="syntax-string">&quot;lg&quot;</span> }, gridItem: { colSpan: <span class="syntax-number">1</span> }
+  },
+};</code></pre></div><h3>公開樣式部位</h3><div class="part-list"><code>grid</code><code>grid-item</code></div><p>使用 data-moe-part 選取部位，以 data-moe-owner 將樣式限定於指定主題。 </p><div class="code-box"><div class="code-toolbar"><span>CSS</span><button type="button" data-copy>複製</button></div><pre><code>[data-moe-owner=&quot;my-theme&quot;][data-moe-part=&quot;grid&quot;] { --moe-grid-gap: var(--moe-space-lg); }</code></pre></div></section>
+<footer class="page-footer"><a href="./stack.html">← Stack</a><a href="./list.html">List →</a></footer></main></div></body></html>

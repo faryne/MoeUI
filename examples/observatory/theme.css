@@ -1,0 +1,56 @@
+/* 外部主題全部透過公開的 theme 範圍、token 和部位套用。 */
+[data-moe-theme='observatory'] {
+  color-scheme: dark;
+  --moe-bg: #11192e;
+  --moe-surface: #202d49;
+  --moe-input: #152039;
+  --moe-ink: #f5edda;
+  --moe-muted: #c0cae0;
+  --moe-border: #8592b3;
+  --moe-soft-border: #526183;
+  --moe-accent: #eac37c;
+  --moe-on-accent: #212238;
+  --moe-tint: #344366;
+  --moe-focus: #f5d792;
+  --moe-error: #ffb3bd;
+  --moe-tone-info: #a9d4ff;
+  --moe-tone-success: #a6dbc0;
+  --moe-tone-warning: #ffda8f;
+  --moe-shadow: 0 14px 45px #050a17a3;
+  --moe-font-title: 'Songti TC', 'Noto Serif TC', Georgia, serif;
+  --moe-title-weight: 700;
+  --moe-card-radius: 1.9rem .25rem 1.9rem .25rem;
+  --moe-cover-radius: 1.3rem .1rem 1.3rem .1rem;
+  --moe-control-radius: .3rem;
+  --moe-dialog-radius: 2rem .35rem 2rem .35rem;
+  --moe-character-art-width: 38%;
+  --moe-ornament: #eac37c;
+  --moe-status: #344366;
+  background-image: radial-gradient(ellipse at 70% -15%, #415783aa, transparent 55%), radial-gradient(#dce2ff35 1px, transparent 1.7px), radial-gradient(#eac37c60 1px, transparent 1.6px);
+  background-size: auto, 47px 47px, 113px 113px;
+  background-position: center, 5px 8px, 37px 24px;
+}
+
+[data-moe-owner='observatory'][data-moe-part='card'] { border-top: 2px solid #b79a65; }
+[data-moe-owner='observatory'][data-moe-part='card']::after {
+  position: absolute;
+  inset: .25rem .25rem auto auto;
+  width: 1.8rem;
+  height: 1.8rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid #b79a65;
+  border-radius: 50%;
+  background: #202d49;
+  color: #eac37c;
+  content: '✧';
+  pointer-events: none;
+}
+
+[data-moe-owner='observatory'][data-moe-part='button'][data-variant='primary'] { border-radius: 100vw; }
+[data-moe-owner='observatory'][data-moe-part='button'][data-variant='primary']:hover { background: #f0d39c; }
+[data-moe-owner='observatory'][data-moe-part='tab'][aria-selected='true'] { color: var(--moe-accent); }
+[data-moe-owner='observatory'][data-moe-part='dialog'] { border: 1px solid #b79a65; }
+[data-moe-owner='observatory'][data-moe-part='dialog-character-art'] {
+  background: radial-gradient(ellipse at 55% 55%, #9dc0ef3d, transparent 69%);
+}

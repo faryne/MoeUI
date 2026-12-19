@@ -1,0 +1,7 @@
+body { margin: 0; }
+.consumer-app { min-height: 100dvh; }
+.consumer-app h1 { margin: 0; font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.1; font-weight: 780; }
+.consumer-app p { margin-block: .5rem; }
+.consumer-app .muted { color: var(--moe-muted); }
+.consumer-app [data-moe-part='tab-panel'] { padding-block: 1.25rem; }
+.consumer-app [data-moe-part='card-body'] { overflow-wrap: anywhere; }

@@ -1,0 +1,101 @@
+import { createContext, useContext, useMemo, useState, type ComponentPropsWithoutRef, type CSSProperties, type ReactNode } from 'react';
+
+import type { ContainerOptions } from './components/Container.js';
+import type { StackOptions } from './components/Stack.js';
+import type { GridOptions, GridItemOptions } from './components/Grid.js';
+import type { ListOptions } from './components/List.js';
+
+export interface CharacterArt {
+  src: string;
+  alt?: string;
+  label?: string;
+}
+
+export type CharacterArtSide = 'left' | 'right';
+
+export interface DialogCharacterArt extends CharacterArt {
+  side?: CharacterArtSide;
+}
+
+export type DialogPresentation = 'standard' | 'stage';
+
+export interface TabOption {
+  value: string;
+  label: string;
+  count?: number;
+}
+
+// 外部元件可以透過 module augmentation 加上自己的元件名稱和設定。
+export interface ComponentThemeMap {
+  container: ContainerOptions;
+  stack: StackOptions;
+  grid: GridOptions;
+  gridItem: GridItemOptions;
+  list: ListOptions;
+  listItem: { decoration?: ReactNode };
+  button: { decoration?: ReactNode };
+  iconButton: { decoration?: ReactNode };
+  card: { decoration?: ReactNode; characterArt?: CharacterArt | null };
+  field: { decoration?: ReactNode };
+  input: { decoration?: ReactNode };
+  textarea: { decoration?: ReactNode };
+  select: { decoration?: ReactNode; indicator?: ReactNode; itemIndicator?: ReactNode };
+  checkbox: { decoration?: ReactNode; checkedIndicator?: ReactNode; indeterminateIndicator?: ReactNode };
+  switch: { decoration?: ReactNode; thumb?: ReactNode };
+  badge: { decoration?: ReactNode; icon?: ReactNode };
+  alert: { decoration?: ReactNode; icon?: ReactNode; characterArt?: CharacterArt | null };
+  toast: { decoration?: ReactNode; icon?: ReactNode; characterArt?: CharacterArt | null };
+  loading: { decoration?: ReactNode; indicator?: ReactNode; characterArt?: CharacterArt | null };
+  emptyState: { decoration?: ReactNode; icon?: ReactNode; characterArt?: CharacterArt | null };
+  tabs: { layout?: 'rail' | 'horizontal'; renderLabel?: (option: TabOption) => ReactNode };
+  dialog: { characterArt?: DialogCharacterArt | null; presentation?: DialogPresentation };
+}
+
+export type ThemeTokens = { [key: `--moe-${string}`]: string | number | undefined };
+
+export interface Theme {
+  id: string;
+  label: string;
+  tokens?: ThemeTokens;
+  components?: Partial<ComponentThemeMap>;
+}
+
+export const baseTheme = { id: 'base', label: 'Base' } satisfies Theme;
+
+export interface ThemeProviderProps extends ComponentPropsWithoutRef<'div'> {
+  theme?: Theme;
+  style?: CSSProperties & ThemeTokens;
+}
+
+interface ThemeContextValue {
+  theme: Theme;
+  portal: HTMLDivElement | null;
+}
+
+const ThemeContext = createContext<ThemeContextValue | null>(null);
+
+export function ThemeProvider({ theme = baseTheme, className, style, children, ...props }: ThemeProviderProps) {
+  const [portal, setPortal] = useState<HTMLDivElement | null>(null);
+  const value = useMemo(() => ({ theme, portal }), [theme, portal]);
+
+  return (
+    <ThemeContext.Provider value={value}>
+      <div {...props} ref={setPortal} className={className ? `moe-theme ${className}` : 'moe-theme'}
+        data-moe-theme={theme.id} style={{ ...theme.tokens, ...style }}>
+        {children}
+      </div>
+    </ThemeContext.Provider>
+  );
+}
+
+export function useMoeTheme() {
+  const value = useContext(ThemeContext);
+  if (!value) throw new Error('Moe UI components require a ThemeProvider.');
+  return value;
+}
+
+// 在可自訂的部位標記最近的 ThemeProvider，避免巢狀 theme 的樣式互相影響。
+export function useMoePart(part: string) {
+  const { theme } = useMoeTheme();
+  return { 'data-moe-part': part, 'data-moe-owner': theme.id } as const;
+}

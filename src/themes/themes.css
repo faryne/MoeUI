@@ -1,0 +1,134 @@
+[data-moe-theme='slice-of-life'] {
+  --moe-bg: #fff6e8;
+  --moe-surface: #fffaf3;
+  --moe-input: #fffcf8;
+  --moe-ink: #442b29;
+  --moe-muted: #746058;
+  --moe-border: #9b8272;
+  --moe-soft-border: #e9d0bf;
+  --moe-accent: #a84262;
+  --moe-on-accent: #fffaf7;
+  --moe-tint: #f8e1e4;
+  --moe-focus: #3b58be;
+  --moe-shadow: 0 10px 24px #78432913, 0 2px 3px #78432912;
+  --moe-card-radius: 1.08rem;
+  --moe-cover-radius: .64rem;
+  --moe-dialog-radius: 1.35rem;
+  --moe-control-radius: .8rem;
+  --moe-ornament: #a84262;
+  --moe-status: #e7edd9;
+  background-image: radial-gradient(ellipse at 80% 0%, #f9d5d8aa, transparent 44%), radial-gradient(#b97d6919 1px, transparent 1px);
+  background-size: auto, 17px 17px;
+}
+
+[data-moe-owner='slice-of-life'][data-moe-part='card']::before {
+  position: absolute;
+  z-index: 1;
+  top: -.38rem;
+  left: .72rem;
+  width: 3.1rem;
+  height: 1rem;
+  transform: rotate(-13deg);
+  background: repeating-linear-gradient(90deg, #f8dee098 0 5px, #ecb1b879 5px 10px), #f2c3ca;
+  border-radius: .1rem;
+  content: '';
+  pointer-events: none;
+}
+
+[data-moe-owner='slice-of-life'][data-moe-part='card']:nth-child(2)::before { filter: hue-rotate(82deg) saturate(.65); }
+[data-moe-owner='slice-of-life'][data-moe-part='card']:nth-child(3)::before { left: auto; right: .72rem; transform: rotate(13deg); }
+
+[data-moe-owner='slice-of-life'][data-moe-part='dialog'] { border: 1px solid #c58f91; }
+[data-moe-owner='slice-of-life'][data-moe-part='dialog-layout'] { position: relative; }
+[data-moe-owner='slice-of-life'][data-moe-part='dialog-layout']::before {
+  position: absolute;
+  inset: -.72rem;
+  border: 1px dashed #e4b9b0;
+  border-radius: .85rem;
+  content: '';
+  pointer-events: none;
+}
+
+[data-moe-theme='gothic-lolita'] {
+  color-scheme: dark;
+  --moe-bg: #1c1423;
+  --moe-surface: #2b2032;
+  --moe-input: #24192b;
+  --moe-ink: #f5e9f6;
+  --moe-muted: #d5bfd6;
+  --moe-border: #a88ba6;
+  --moe-soft-border: #755e79;
+  --moe-accent: #863652;
+  --moe-on-accent: #fff5f9;
+  --moe-tint: #473049;
+  --moe-focus: #c0b5ff;
+  --moe-error: #ffb3ca;
+  --moe-tone-info: #c3c8ff;
+  --moe-tone-success: #a8dcc1;
+  --moe-tone-warning: #f8dea5;
+  --moe-shadow: 0 16px 44px #08050c6b;
+  --moe-font-title: 'Songti TC', 'Noto Serif TC', 'Hiragino Mincho ProN', Georgia, serif;
+  --moe-title-weight: 700;
+  --moe-control-radius: .13rem;
+  --moe-card-radius: .16rem;
+  --moe-cover-radius: .08rem;
+  --moe-dialog-radius: .22rem;
+  --moe-ornament: #c7a5be;
+  --moe-status: #46354f;
+  --moe-motion: 210ms;
+  background-image: radial-gradient(ellipse at 48% -15%, #5f365a 0%, transparent 45%), repeating-linear-gradient(125deg, #d8bad207 0 1px, transparent 1px 14px);
+}
+
+[data-moe-owner='gothic-lolita'][data-moe-part='card'] { border: 3px double #ad8cab; }
+[data-moe-owner='gothic-lolita'][data-moe-part='card']::before,
+[data-moe-owner='gothic-lolita'][data-moe-part='card']::after {
+  position: absolute;
+  bottom: -.46rem;
+  z-index: 1;
+  width: .85rem;
+  height: .85rem;
+  border: 1px solid #ad8cab;
+  background: #3b2945;
+  transform: rotate(45deg) scale(.7);
+  content: '';
+  pointer-events: none;
+}
+[data-moe-owner='gothic-lolita'][data-moe-part='card']::before { left: .5rem; }
+[data-moe-owner='gothic-lolita'][data-moe-part='card']::after { right: .5rem; }
+
+[data-moe-owner='gothic-lolita'][data-moe-part='button'][data-variant='primary'] {
+  outline: 1px solid #dbb9cf;
+  outline-offset: -4px;
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+}
+[data-moe-owner='gothic-lolita'][data-moe-part='button'][data-variant='primary']:focus-visible {
+  outline: 2px solid var(--moe-focus);
+  outline-offset: -4px;
+}
+
+[data-moe-owner='gothic-lolita'][data-moe-part='tab'][aria-selected='true'] { background: #632c4a; box-shadow: inset 0 -2px var(--moe-ornament); }
+[data-moe-owner='gothic-lolita'][data-moe-part='dialog'] { border: 4px double #bd9db7; }
+[data-moe-owner='gothic-lolita'][data-moe-part='dialog-title']::after { margin-inline-start: .8rem; color: #bc99bf; font-size: .85rem; content: '◇'; }
+
+[data-moe-owner='slice-of-life']:is([data-moe-part='input'], [data-moe-part='textarea'], [data-moe-part='select-trigger']) {
+  border-radius: .9rem;
+}
+[data-moe-owner='slice-of-life'][data-moe-part='select-content'] { border-radius: .8rem; box-shadow: 0 8px 18px #7f524326; }
+[data-moe-owner='slice-of-life'][data-moe-part='checkbox'] { border-radius: .42rem; }
+[data-moe-owner='slice-of-life'][data-moe-part='switch-thumb'] { color: #a84262; }
+
+[data-moe-owner='gothic-lolita']:is([data-moe-part='input'], [data-moe-part='textarea'], [data-moe-part='select-trigger'], [data-moe-part='select-content']) {
+  border-width: 3px;
+  border-style: double;
+  border-radius: .12rem;
+}
+[data-moe-owner='gothic-lolita'][data-moe-part='checkbox'] { border-radius: 0; }
+[data-moe-owner='gothic-lolita'][data-moe-part='switch'] { border-radius: .18rem; }
+[data-moe-owner='gothic-lolita'][data-moe-part='switch-thumb'] { border-radius: .12rem; color: #c7a5be; }
+[data-moe-owner='gothic-lolita']:is([data-moe-part='checkbox'], [data-moe-part='switch']):is([data-state='checked'], [data-state='indeterminate']):not([data-invalid]) { border-color: var(--moe-ornament); }
+[data-moe-owner='gothic-lolita']:is([data-moe-part='select-item-indicator'], [data-moe-part='empty-state-icon']) { color: var(--moe-ornament); }
+[data-moe-owner='gothic-lolita'][data-moe-part='loading-spinner'] { border-inline-end-color: var(--moe-ornament); }
+[data-moe-owner='gothic-lolita'][data-moe-part='list-item'][data-selected='true'] > [data-moe-part='list-item-layout'] { box-shadow: inset 3px 0 var(--moe-ornament); }
+[data-moe-owner='gothic-lolita'][data-moe-part='badge'] { border-radius: .12rem; }
+[data-moe-owner='gothic-lolita']:is([data-moe-part='alert'], [data-moe-part='toast'], [data-moe-part='empty-state']) { border-width: 3px; border-style: double; }
+[data-moe-owner='slice-of-life'][data-moe-part='empty-state'] { border-radius: 1.1rem; }

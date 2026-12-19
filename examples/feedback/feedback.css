@@ -1,0 +1,5 @@
+.feedback-example-section { padding-block: 1.5rem; border-top: 1px solid var(--moe-soft-border); }
+.feedback-example-section h2 { margin: 0 0 1rem; font: var(--moe-title-weight) 1.35rem/1.25 var(--moe-font-title); }
+.feedback-examples-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 1rem; }
+.feedback-examples-row { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+@media (max-width: 38rem) { .feedback-examples-grid { grid-template-columns: minmax(0, 1fr); } }

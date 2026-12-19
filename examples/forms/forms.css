@@ -1,0 +1,10 @@
+.form-examples-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 1.2rem; align-items: start; }
+.form-examples h2 { margin: .2rem 0 .25rem; font: var(--moe-title-weight) 1.4rem/1.2 var(--moe-font-title); }
+.form-example-fields { display: grid; gap: 1rem; }
+.form-example-checks { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+.form-example-tags { min-width: 0; margin: 0; padding: .75rem; border: 1px solid var(--moe-soft-border); border-radius: var(--moe-control-radius); display: grid; gap: .65rem; }
+.form-example-tags legend { padding-inline: .3rem; color: var(--moe-muted); font-size: .83rem; }
+.form-example-result { margin-top: 1rem; }
+.form-example-result h3 { font-size: .92rem; margin: 0 0 .5rem; }
+.form-example-result pre { margin: 0; background: var(--moe-input); color: var(--moe-ink); border: 1px solid var(--moe-border); border-radius: var(--moe-control-radius); padding: .75rem; font-size: .82rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 48rem) { .form-examples-grid { grid-template-columns: minmax(0, 1fr); } }

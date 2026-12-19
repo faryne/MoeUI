@@ -1,0 +1,80 @@
+{
+  "name": "moe-ui",
+  "private": true,
+  "version": "0.1.0-alpha.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && npm run docs:build -- --site",
+    "preview": "vite preview",
+    "docs:build": "node scripts/build-docs.mjs",
+    "build:lib": "vite build --config vite.lib.config.ts && tsc -p tsconfig.lib.json && node scripts/finalize-library.mjs",
+    "pack:lib": "node -e \"require('node:fs').mkdirSync('artifacts', { recursive: true })\" && npm pack --pack-destination artifacts",
+    "prepack": "npm run build:lib"
+  },
+  "dependencies": {
+    "@radix-ui/react-checkbox": "^1.4.6",
+    "@radix-ui/react-dialog": "^1.3.6",
+    "@radix-ui/react-select": "^2.5.1",
+    "@radix-ui/react-switch": "^1.4.6",
+    "@radix-ui/react-tabs": "^1.2.6",
+    "@radix-ui/react-toast": "^1.3.6"
+  },
+  "devDependencies": {
+    "@rjsf/utils": "^6.0.0",
+    "@rjsf/validator-ajv8": "^6.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.0"
+  },
+  "description": "Themeable React UI components for character-inspired applications.",
+  "main": "./dist-lib/index.js",
+  "module": "./dist-lib/index.js",
+  "types": "./dist-lib/types/moe/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist-lib/types/moe/index.d.ts",
+      "import": "./dist-lib/index.js",
+      "default": "./dist-lib/index.js"
+    },
+    "./themes": {
+      "types": "./dist-lib/types/themes/index.d.ts",
+      "import": "./dist-lib/themes.js",
+      "default": "./dist-lib/themes.js"
+    },
+    "./styles.css": {
+      "types": "./dist-lib/styles.css.d.ts",
+      "default": "./dist-lib/styles.css"
+    },
+    "./themes.css": {
+      "types": "./dist-lib/themes.css.d.ts",
+      "default": "./dist-lib/themes.css"
+    },
+    "./assets/*": "./dist-lib/themes/artwork/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist-lib"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@types/react": {
+      "optional": true
+    },
+    "@types/react-dom": {
+      "optional": true
+    }
+  }
+}

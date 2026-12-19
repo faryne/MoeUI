@@ -1,0 +1,7 @@
+[data-moe-theme='consumer-twilight'] {
+  background-image: radial-gradient(ellipse at 100% 0%, #d0dce777, transparent 48%);
+}
+[data-moe-owner='consumer-twilight'][data-moe-part='button'] { border-radius: 1.1rem .3rem; }
+[data-moe-owner='consumer-twilight'] .consumer-button-spark { position: absolute; top: -.55rem; right: -.25rem; color: var(--moe-ornament); }
+[data-moe-owner='consumer-twilight'][data-moe-part='consumer-work-label'] { color: var(--moe-accent); letter-spacing: .035em; }
+[data-moe-owner='consumer-twilight'][data-moe-part='dialog'] { border: 2px solid #70a4a1; }

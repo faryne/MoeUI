@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>List · Moe UI</title><link rel="stylesheet" href="./assets/demos.css"><script defer src="./assets/demos.js"></script></head>
+<body><header class="topbar"><a class="brand" href="./index.html" data-site-link><span class="brand-mark">✦</span><span>Moe UI</span></a><nav class="site-nav" aria-label="網站導覽"><a data-site-link href="../index.html">作品清單</a><a data-site-link href="./index.html" aria-current="page">元件文件</a><a data-site-link href="./getting-started.html">快速開始</a></nav><div class="theme-chooser"><label for="preview-theme">範例主題</label><select id="preview-theme"><option value="slice-of-life">Slice of life</option><option value="gothic-lolita">Gothic lolita</option><option value="observatory">Observatory</option><option value="observatory-stage">Observatory · Stage</option><option value="starlight-template">Starlight · 作者範本</option><option value="base">Base</option></select></div></header>
+<div class="doc-layout"><aside class="sidebar"><nav aria-label="元件導覽"><a class="overview" href="./index.html">總覽</a><div class="nav-group"><p>開始使用</p><a href="./getting-started.html">快速開始</a><a href="./theme-author.html">Theme 作者指南</a><a href="./theme.html">Theme</a></div><div class="nav-group"><p>型別說明</p><a href="./types.html">共用型別</a><a href="./types.html#component-types">元件 Props</a></div><div class="nav-group"><p>排版元件</p><a href="./container.html">Container</a><a href="./stack.html">Stack</a><a href="./grid.html">Grid</a><a href="./list.html" aria-current="page">List</a></div><div class="nav-group"><p>基礎元件</p><a href="./button.html">Button</a><a href="./icon-button.html">IconButton</a><a href="./card.html">Card</a><a href="./tabs.html">Tabs</a><a href="./dialog.html">Dialog</a></div><div class="nav-group"><p>表單元件</p><a href="./field.html">Field</a><a href="./input.html">Input</a><a href="./textarea.html">Textarea</a><a href="./select.html">Select</a><a href="./checkbox.html">Checkbox</a><a href="./switch.html">Switch</a></div><div class="nav-group"><p>回饋元件</p><a href="./badge.html">Badge</a><a href="./alert.html">Alert</a><a href="./loading.html">Loading</a><a href="./empty-state.html">EmptyState</a><a href="./toast.html">Toast</a></div></nav></aside><main class="doc-main"><div class="breadcrumb"><a href="./index.html">元件文件</a><span>/</span>排版元件</div><div class="page-heading"><h1>List</h1><p>以原生清單語意呈現多筆作品、設定或其他資料，搭配 ListItem 組合內容及操作。</p></div><nav class="page-nav" aria-label="頁面區段"><a href="#usage">使用方式</a><a href="#examples">範例</a><a href="#props">屬性</a><a href="#related-types">相關型別</a><a href="#customization">擴充方式</a></nav>
+<section class="doc-section" id="usage"><h2>使用方式</h2><p>預設使用 ul，可指定 as="ol" 取得有序清單。ListItem 的 leading、children 與 trailing 分別放置圖示、內容及操作。可點擊項目使用 Button 或連結，selected 可表達選取外觀。characterArt 可在整份清單旁顯示角色立繪。</p><pre class="import-line"><code><span class="syntax-keyword">import</span> { <span class="syntax-component">List</span>, <span class="syntax-component">ListItem</span> } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;moe-ui&#39;</span>;</code></pre><p class="small-note">範例置於 ThemeProvider 內執行。 <a href="./theme.html">Theme 設定與範例排列樣式</a></p></section>
+<section class="doc-section" id="examples"><h2>範例</h2><p class="section-description">使用頁首選單切換主題，展開 HTML 輸出可檢視目前 DOM。</p><section class="example" id="ListBasicExample"><h3>作品清單與插槽</h3><p>使用 leading 封面、內容及 trailing 狀態。</p><div class="example-frame"><div class="preview" data-preview="ListBasicExample"><link rel="preload" as="image" href="./assets/cafe-cover.webp"/><link rel="preload" as="image" href="./assets/bookshop-cover.webp"/><link rel="preload" as="image" href="./assets/station-cover.webp"/><div class="moe-theme doc-preview-theme" data-moe-theme="slice-of-life"><div data-moe-part="list-layout" data-moe-owner="slice-of-life" data-has-character-art="false"><ul aria-label="作品清單" data-moe-part="list" data-moe-owner="slice-of-life" role="list" data-density="comfortable" data-divider="true" data-markers="false"><li data-moe-part="list-item" data-moe-owner="slice-of-life"><div data-moe-part="list-item-layout" data-moe-owner="slice-of-life"><div data-moe-part="list-item-leading" data-moe-owner="slice-of-life"><img src="./assets/cafe-cover.webp" alt="" style="width:64px;aspect-ratio:1.6;object-fit:cover;border-radius:var(--moe-cover-radius);display:block"/></div><div data-moe-part="list-item-content" data-moe-owner="slice-of-life"><strong>午後咖啡館</strong><div style="color:var(--moe-muted);font-size:.85rem">戀愛冒險</div></div><div data-moe-part="list-item-trailing" data-moe-owner="slice-of-life"><span data-moe-part="badge" data-moe-owner="slice-of-life" data-tone="neutral" data-size="md"><span data-moe-part="badge-label" data-moe-owner="slice-of-life">遊玩中</span></span></div></div></li><li data-moe-part="list-item" data-moe-owner="slice-of-life"><div data-moe-part="list-item-layout" data-moe-owner="slice-of-life"><div data-moe-part="list-item-leading" data-moe-owner="slice-of-life"><img src="./assets/bookshop-cover.webp" alt="" style="width:64px;aspect-ratio:1.6;object-fit:cover;border-radius:var(--moe-cover-radius);display:block"/></div><div data-moe-part="list-item-content" data-moe-owner="slice-of-life"><strong>星光書信</strong><div style="color:var(--moe-muted);font-size:.85rem">戀愛冒險</div></div><div data-moe-part="list-item-trailing" data-moe-owner="slice-of-life"><span data-moe-part="badge" data-moe-owner="slice-of-life" data-tone="neutral" data-size="md"><span data-moe-part="badge-label" data-moe-owner="slice-of-life">未開始</span></span></div></div></li><li data-moe-part="list-item" data-moe-owner="slice-of-life"><div data-moe-part="list-item-layout" data-moe-owner="slice-of-life"><div data-moe-part="list-item-leading" data-moe-owner="slice-of-life"><img src="./assets/station-cover.webp" alt="" style="width:64px;aspect-ratio:1.6;object-fit:cover;border-radius:var(--moe-cover-radius);display:block"/></div><div data-moe-part="list-item-content" data-moe-owner="slice-of-life"><strong>雨天的車站</strong><div style="color:var(--moe-muted);font-size:.85rem">戀愛冒險</div></div><div data-moe-part="list-item-trailing" data-moe-owner="slice-of-life"><span data-moe-part="badge" data-moe-owner="slice-of-life" data-tone="success" data-size="md"><span data-moe-part="badge-label" data-moe-owner="slice-of-life">已完成</span></span></div></div></li></ul></div></div></div><div class="code-box"><div class="code-toolbar"><span>TSX</span><button type="button" data-copy>複製</button></div><pre><code><span class="syntax-keyword">import</span> { <span class="syntax-component">Badge</span>, <span class="syntax-component">List</span>, <span class="syntax-component">ListItem</span> } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;moe-ui&#39;</span>;
+
+<span class="syntax-keyword">export</span> <span class="syntax-keyword">function</span> <span class="syntax-component">ListBasicExample</span>() {
+  <span class="syntax-keyword">const</span> works = [
+    { title: <span class="syntax-string">&#39;午後咖啡館&#39;</span>, cover: <span class="syntax-string">&#39;./assets/cafe-cover.webp&#39;</span>, state: <span class="syntax-string">&#39;遊玩中&#39;</span> },
+    { title: <span class="syntax-string">&#39;星光書信&#39;</span>, cover: <span class="syntax-string">&#39;./assets/bookshop-cover.webp&#39;</span>, state: <span class="syntax-string">&#39;未開始&#39;</span> },
+    { title: <span class="syntax-string">&#39;雨天的車站&#39;</span>, cover: <span class="syntax-string">&#39;./assets/station-cover.webp&#39;</span>, state: <span class="syntax-string">&#39;已完成&#39;</span> },
+  ];
+  <span class="syntax-keyword">return</span> &lt;<span class="syntax-component">List</span> divider aria-label=<span class="syntax-string">&quot;作品清單&quot;</span>&gt;
+    {works.map(work =&gt; &lt;<span class="syntax-component">ListItem</span> key={work.title} leading={&lt;img src={work.cover} alt=<span class="syntax-string">&quot;&quot;</span> style={{ width: <span class="syntax-number">64</span>, aspectRatio: <span class="syntax-number">1.6</span>, objectFit: <span class="syntax-string">&#39;cover&#39;</span>, borderRadius: <span class="syntax-string">&#39;var(--moe-cover-radius)&#39;</span>, display: <span class="syntax-string">&#39;block&#39;</span> }} /&gt;}
+      trailing={&lt;<span class="syntax-component">Badge</span> tone={work.state === <span class="syntax-string">&#39;已完成&#39;</span> ? <span class="syntax-string">&#39;success&#39;</span> : <span class="syntax-string">&#39;neutral&#39;</span>}&gt;{work.state}&lt;/<span class="syntax-component">Badge</span>&gt;}&gt;
+      &lt;strong&gt;{work.title}&lt;/strong&gt;&lt;div style={{ color: <span class="syntax-string">&#39;var(--moe-muted)&#39;</span>, fontSize: <span class="syntax-string">&#39;.85rem&#39;</span> }}&gt;戀愛冒險&lt;/div&gt;
+    &lt;/<span class="syntax-component">ListItem</span>&gt;)}
+  &lt;/<span class="syntax-component">List</span>&gt;;
+}</code></pre></div><details class="html-details"><summary>HTML 輸出 <span data-html-label>預設主題的初始 DOM</span></summary><div class="code-box"><div class="code-toolbar"><span>HTML</span><button type="button" data-copy>複製</button></div><pre><code>&lt;link rel=&quot;preload&quot; as=&quot;image&quot; href=&quot;./assets/cafe-cover.webp&quot;/&gt;
+&lt;link rel=&quot;preload&quot; as=&quot;image&quot; href=&quot;./assets/bookshop-cover.webp&quot;/&gt;
+&lt;link rel=&quot;preload&quot; as=&quot;image&quot; href=&quot;./assets/station-cover.webp&quot;/&gt;
+&lt;div class=&quot;moe-theme doc-preview-theme&quot; data-moe-theme=&quot;slice-of-life&quot;&gt;
+  &lt;div data-moe-part=&quot;list-layout&quot; data-moe-owner=&quot;slice-of-life&quot; data-has-character-art=&quot;false&quot;&gt;
+    &lt;ul aria-label=&quot;作品清單&quot; data-moe-part=&quot;list&quot; data-moe-owner=&quot;slice-of-life&quot; role=&quot;list&quot; data-density=&quot;comfortable&quot; data-divider=&quot;true&quot; data-markers=&quot;false&quot;&gt;
+      &lt;li data-moe-part=&quot;list-item&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+        &lt;div data-moe-part=&quot;list-item-layout&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+          &lt;div data-moe-part=&quot;list-item-leading&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+            &lt;img src=&quot;./assets/cafe-cover.webp&quot; alt=&quot;&quot; style=&quot;width:64px;aspect-ratio:1.6;object-fit:cover;border-radius:var(--moe-cover-radius);display:block&quot;/&gt;
+          &lt;/div&gt;
+          &lt;div data-moe-part=&quot;list-item-content&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+            &lt;strong&gt;
+              午後咖啡館
+            &lt;/strong&gt;
+            &lt;div style=&quot;color:var(--moe-muted);font-size:.85rem&quot;&gt;
+              戀愛冒險
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div data-moe-part=&quot;list-item-trailing&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+            &lt;span data-moe-part=&quot;badge&quot; data-moe-owner=&quot;slice-of-life&quot; data-tone=&quot;neutral&quot; data-size=&quot;md&quot;&gt;
+              &lt;span data-moe-part=&quot;badge-label&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+                遊玩中
+              &lt;/span&gt;
+            &lt;/span&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/li&gt;
+      &lt;li data-moe-part=&quot;list-item&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+        &lt;div data-moe-part=&quot;list-item-layout&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+          &lt;div data-moe-part=&quot;list-item-leading&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+            &lt;img src=&quot;./assets/bookshop-cover.webp&quot; alt=&quot;&quot; style=&quot;width:64px;aspect-ratio:1.6;object-fit:cover;border-radius:var(--moe-cover-radius);display:block&quot;/&gt;
+          &lt;/div&gt;
+          &lt;div data-moe-part=&quot;list-item-content&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+            &lt;strong&gt;
+              星光書信
+            &lt;/strong&gt;
+            &lt;div style=&quot;color:var(--moe-muted);font-size:.85rem&quot;&gt;
+              戀愛冒險
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div data-moe-part=&quot;list-item-trailing&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+            &lt;span data-moe-part=&quot;badge&quot; data-moe-owner=&quot;slice-of-life&quot; data-tone=&quot;neutral&quot; data-size=&quot;md&quot;&gt;
+              &lt;span data-moe-part=&quot;badge-label&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+                未開始
+              &lt;/span&gt;
+            &lt;/span&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/li&gt;
+      &lt;li data-moe-part=&quot;list-item&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+        &lt;div data-moe-part=&quot;list-item-layout&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+          &lt;div data-moe-part=&quot;list-item-leading&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+            &lt;img src=&quot;./assets/station-cover.webp&quot; alt=&quot;&quot; style=&quot;width:64px;aspect-ratio:1.6;object-fit:cover;border-radius:var(--moe-cover-radius);display:block&quot;/&gt;
+          &lt;/div&gt;
+          &lt;div data-moe-part=&quot;list-item-content&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+            &lt;strong&gt;
+              雨天的車站
+            &lt;/strong&gt;
+            &lt;div style=&quot;color:var(--moe-muted);font-size:.85rem&quot;&gt;
+              戀愛冒險
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div data-moe-part=&quot;list-item-trailing&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+            &lt;span data-moe-part=&quot;badge&quot; data-moe-owner=&quot;slice-of-life&quot; data-tone=&quot;success&quot; data-size=&quot;md&quot;&gt;
+              &lt;span data-moe-part=&quot;badge-label&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+                已完成
+              &lt;/span&gt;
+            &lt;/span&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div></details><details class="html-details expanded-html" hidden><summary>展開的浮層 HTML <span>最近一次開啟時的 DOM</span></summary><div class="code-box"><div class="code-toolbar"><span>HTML</span><button type="button" data-copy>複製</button></div><pre><code></code></pre></div></details></div></section><section class="example" id="ListMarkersExample"><h3>有序清單與密度</h3><p>切換有序、無序及密度，保留原生清單語意。</p><div class="example-frame"><div class="preview" data-preview="ListMarkersExample"><div class="moe-theme doc-preview-theme" data-moe-theme="slice-of-life"><div data-moe-part="stack" data-moe-owner="slice-of-life" data-wrap="false" style="--moe-stack-gap:var(--moe-space-sm)"><div data-moe-part="stack" data-moe-owner="slice-of-life" data-wrap="true" style="--moe-stack-direction:row;--moe-stack-gap:var(--moe-space-sm)"><button data-moe-part="button" data-moe-owner="slice-of-life" type="button" data-variant="secondary" data-size="md"><span data-moe-part="button-content" data-moe-owner="slice-of-life">有序清單</span></button><button data-moe-part="button" data-moe-owner="slice-of-life" type="button" data-variant="secondary" data-size="md"><span data-moe-part="button-content" data-moe-owner="slice-of-life">舒適間距</span></button></div><div data-moe-part="list-layout" data-moe-owner="slice-of-life" data-has-character-art="false"><ol data-moe-part="list" data-moe-owner="slice-of-life" role="list" data-density="comfortable" data-divider="false" data-markers="true"><li data-moe-part="list-item" data-moe-owner="slice-of-life"><div data-moe-part="list-item-layout" data-moe-owner="slice-of-life"><div data-moe-part="list-item-content" data-moe-owner="slice-of-life">新增作品</div></div></li><li data-moe-part="list-item" data-moe-owner="slice-of-life"><div data-moe-part="list-item-layout" data-moe-owner="slice-of-life"><div data-moe-part="list-item-content" data-moe-owner="slice-of-life">設定遊玩狀態</div></div></li><li data-moe-part="list-item" data-moe-owner="slice-of-life"><div data-moe-part="list-item-layout" data-moe-owner="slice-of-life"><div data-moe-part="list-item-content" data-moe-owner="slice-of-life">完成收藏</div></div></li></ol></div></div></div></div><div class="code-box"><div class="code-toolbar"><span>TSX</span><button type="button" data-copy>複製</button></div><pre><code><span class="syntax-keyword">import</span> { useState } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;react&#39;</span>;
+<span class="syntax-keyword">import</span> { <span class="syntax-component">Button</span>, <span class="syntax-component">List</span>, <span class="syntax-component">ListItem</span>, <span class="syntax-component">Stack</span>, <span class="syntax-keyword">type</span> <span class="syntax-component">ListDensity</span> } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;moe-ui&#39;</span>;
+
+<span class="syntax-keyword">export</span> <span class="syntax-keyword">function</span> <span class="syntax-component">ListMarkersExample</span>() {
+  <span class="syntax-keyword">const</span> [ordered, setOrdered] = useState(<span class="syntax-keyword">true</span>);
+  <span class="syntax-keyword">const</span> [density, setDensity] = useState&lt;<span class="syntax-component">ListDensity</span>&gt;(<span class="syntax-string">&#39;comfortable&#39;</span>);
+  <span class="syntax-keyword">const</span> items = [<span class="syntax-string">&#39;新增作品&#39;</span>, <span class="syntax-string">&#39;設定遊玩狀態&#39;</span>, <span class="syntax-string">&#39;完成收藏&#39;</span>];
+  <span class="syntax-keyword">return</span> &lt;<span class="syntax-component">Stack</span> gap=<span class="syntax-string">&quot;sm&quot;</span>&gt;
+    &lt;<span class="syntax-component">Stack</span> direction=<span class="syntax-string">&quot;row&quot;</span> gap=<span class="syntax-string">&quot;sm&quot;</span> wrap&gt;
+      &lt;<span class="syntax-component">Button</span> onClick={() =&gt; setOrdered(!ordered)}&gt;{ordered ? <span class="syntax-string">&#39;有序清單&#39;</span> : <span class="syntax-string">&#39;無序清單&#39;</span>}&lt;/<span class="syntax-component">Button</span>&gt;
+      &lt;<span class="syntax-component">Button</span> onClick={() =&gt; setDensity(density === <span class="syntax-string">&#39;compact&#39;</span> ? <span class="syntax-string">&#39;comfortable&#39;</span> : <span class="syntax-string">&#39;compact&#39;</span>)}&gt;{density === <span class="syntax-string">&#39;compact&#39;</span> ? <span class="syntax-string">&#39;精簡間距&#39;</span> : <span class="syntax-string">&#39;舒適間距&#39;</span>}&lt;/<span class="syntax-component">Button</span>&gt;
+    &lt;/<span class="syntax-component">Stack</span>&gt;
+    {ordered ? &lt;<span class="syntax-component">List</span> <span class="syntax-keyword">as</span>=<span class="syntax-string">&quot;ol&quot;</span> markers density={density}&gt;{items.map(item =&gt; &lt;<span class="syntax-component">ListItem</span> key={item}&gt;{item}&lt;/<span class="syntax-component">ListItem</span>&gt;)}&lt;/<span class="syntax-component">List</span>&gt;
+      : &lt;<span class="syntax-component">List</span> markers density={density}&gt;{items.map(item =&gt; &lt;<span class="syntax-component">ListItem</span> key={item}&gt;{item}&lt;/<span class="syntax-component">ListItem</span>&gt;)}&lt;/<span class="syntax-component">List</span>&gt;}
+  &lt;/<span class="syntax-component">Stack</span>&gt;;
+}</code></pre></div><details class="html-details"><summary>HTML 輸出 <span data-html-label>預設主題的初始 DOM</span></summary><div class="code-box"><div class="code-toolbar"><span>HTML</span><button type="button" data-copy>複製</button></div><pre><code>&lt;div class=&quot;moe-theme doc-preview-theme&quot; data-moe-theme=&quot;slice-of-life&quot;&gt;
+  &lt;div data-moe-part=&quot;stack&quot; data-moe-owner=&quot;slice-of-life&quot; data-wrap=&quot;false&quot; style=&quot;--moe-stack-gap:var(--moe-space-sm)&quot;&gt;
+    &lt;div data-moe-part=&quot;stack&quot; data-moe-owner=&quot;slice-of-life&quot; data-wrap=&quot;true&quot; style=&quot;--moe-stack-direction:row;--moe-stack-gap:var(--moe-space-sm)&quot;&gt;
+      &lt;button data-moe-part=&quot;button&quot; data-moe-owner=&quot;slice-of-life&quot; type=&quot;button&quot; data-variant=&quot;secondary&quot; data-size=&quot;md&quot;&gt;
+        &lt;span data-moe-part=&quot;button-content&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+          有序清單
+        &lt;/span&gt;
+      &lt;/button&gt;
+      &lt;button data-moe-part=&quot;button&quot; data-moe-owner=&quot;slice-of-life&quot; type=&quot;button&quot; data-variant=&quot;secondary&quot; data-size=&quot;md&quot;&gt;
+        &lt;span data-moe-part=&quot;button-content&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+          舒適間距
+        &lt;/span&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div data-moe-part=&quot;list-layout&quot; data-moe-owner=&quot;slice-of-life&quot; data-has-character-art=&quot;false&quot;&gt;
+      &lt;ol data-moe-part=&quot;list&quot; data-moe-owner=&quot;slice-of-life&quot; role=&quot;list&quot; data-density=&quot;comfortable&quot; data-divider=&quot;false&quot; data-markers=&quot;true&quot;&gt;
+        &lt;li data-moe-part=&quot;list-item&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+          &lt;div data-moe-part=&quot;list-item-layout&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+            &lt;div data-moe-part=&quot;list-item-content&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+              新增作品
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/li&gt;
+        &lt;li data-moe-part=&quot;list-item&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+          &lt;div data-moe-part=&quot;list-item-layout&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+            &lt;div data-moe-part=&quot;list-item-content&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+              設定遊玩狀態
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/li&gt;
+        &lt;li data-moe-part=&quot;list-item&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+          &lt;div data-moe-part=&quot;list-item-layout&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+            &lt;div data-moe-part=&quot;list-item-content&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+              完成收藏
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/li&gt;
+      &lt;/ol&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div></details><details class="html-details expanded-html" hidden><summary>展開的浮層 HTML <span>最近一次開啟時的 DOM</span></summary><div class="code-box"><div class="code-toolbar"><span>HTML</span><button type="button" data-copy>複製</button></div><pre><code></code></pre></div></details></div></section><section class="example" id="ListSelectionExample"><h3>選取狀態與操作</h3><p>使用 Button 管理選取狀態並呈現 selected 外觀。</p><div class="example-frame"><div class="preview" data-preview="ListSelectionExample"><div class="moe-theme doc-preview-theme" data-moe-theme="slice-of-life"><div data-moe-part="list-layout" data-moe-owner="slice-of-life" data-has-character-art="false"><ul aria-label="選擇作品" data-moe-part="list" data-moe-owner="slice-of-life" role="list" data-density="compact" data-divider="true" data-markers="false"><li aria-current="true" data-moe-part="list-item" data-moe-owner="slice-of-life" data-selected="true"><div data-moe-part="list-item-layout" data-moe-owner="slice-of-life"><div data-moe-part="list-item-content" data-moe-owner="slice-of-life">午後咖啡館</div><div data-moe-part="list-item-trailing" data-moe-owner="slice-of-life"><button aria-pressed="true" data-moe-part="button" data-moe-owner="slice-of-life" type="button" data-variant="primary" data-size="sm"><span data-moe-part="button-content" data-moe-owner="slice-of-life">已選取</span></button></div></div></li><li data-moe-part="list-item" data-moe-owner="slice-of-life"><div data-moe-part="list-item-layout" data-moe-owner="slice-of-life"><div data-moe-part="list-item-content" data-moe-owner="slice-of-life">星光書信</div><div data-moe-part="list-item-trailing" data-moe-owner="slice-of-life"><button aria-pressed="false" data-moe-part="button" data-moe-owner="slice-of-life" type="button" data-variant="quiet" data-size="sm"><span data-moe-part="button-content" data-moe-owner="slice-of-life">選取</span></button></div></div></li><li data-moe-part="list-item" data-moe-owner="slice-of-life"><div data-moe-part="list-item-layout" data-moe-owner="slice-of-life"><div data-moe-part="list-item-content" data-moe-owner="slice-of-life">雨天車站</div><div data-moe-part="list-item-trailing" data-moe-owner="slice-of-life"><button aria-pressed="false" data-moe-part="button" data-moe-owner="slice-of-life" type="button" data-variant="quiet" data-size="sm"><span data-moe-part="button-content" data-moe-owner="slice-of-life">選取</span></button></div></div></li></ul></div></div></div><div class="code-box"><div class="code-toolbar"><span>TSX</span><button type="button" data-copy>複製</button></div><pre><code><span class="syntax-keyword">import</span> { useState } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;react&#39;</span>;
+<span class="syntax-keyword">import</span> { <span class="syntax-component">Button</span>, <span class="syntax-component">List</span>, <span class="syntax-component">ListItem</span> } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;moe-ui&#39;</span>;
+
+<span class="syntax-keyword">export</span> <span class="syntax-keyword">function</span> <span class="syntax-component">ListSelectionExample</span>() {
+  <span class="syntax-keyword">const</span> [selected, setSelected] = useState(<span class="syntax-string">&#39;午後咖啡館&#39;</span>);
+  <span class="syntax-keyword">return</span> &lt;<span class="syntax-component">List</span> divider density=<span class="syntax-string">&quot;compact&quot;</span> aria-label=<span class="syntax-string">&quot;選擇作品&quot;</span>&gt;
+    {[<span class="syntax-string">&#39;午後咖啡館&#39;</span>, <span class="syntax-string">&#39;星光書信&#39;</span>, <span class="syntax-string">&#39;雨天車站&#39;</span>].map(title =&gt; &lt;<span class="syntax-component">ListItem</span> key={title} selected={selected === title}
+      aria-current={selected === title ? <span class="syntax-string">&#39;true&#39;</span> : <span class="syntax-keyword">undefined</span>} trailing={&lt;<span class="syntax-component">Button</span> size=<span class="syntax-string">&quot;sm&quot;</span> aria-pressed={selected === title}
+        onClick={() =&gt; setSelected(title)} variant={selected === title ? <span class="syntax-string">&#39;primary&#39;</span> : <span class="syntax-string">&#39;quiet&#39;</span>}&gt;{selected === title ? <span class="syntax-string">&#39;已選取&#39;</span> : <span class="syntax-string">&#39;選取&#39;</span>}&lt;/<span class="syntax-component">Button</span>&gt;}&gt;
+      {title}
+    &lt;/<span class="syntax-component">ListItem</span>&gt;)}
+  &lt;/<span class="syntax-component">List</span>&gt;;
+}</code></pre></div><details class="html-details"><summary>HTML 輸出 <span data-html-label>預設主題的初始 DOM</span></summary><div class="code-box"><div class="code-toolbar"><span>HTML</span><button type="button" data-copy>複製</button></div><pre><code>&lt;div class=&quot;moe-theme doc-preview-theme&quot; data-moe-theme=&quot;slice-of-life&quot;&gt;
+  &lt;div data-moe-part=&quot;list-layout&quot; data-moe-owner=&quot;slice-of-life&quot; data-has-character-art=&quot;false&quot;&gt;
+    &lt;ul aria-label=&quot;選擇作品&quot; data-moe-part=&quot;list&quot; data-moe-owner=&quot;slice-of-life&quot; role=&quot;list&quot; data-density=&quot;compact&quot; data-divider=&quot;true&quot; data-markers=&quot;false&quot;&gt;
+      &lt;li aria-current=&quot;true&quot; data-moe-part=&quot;list-item&quot; data-moe-owner=&quot;slice-of-life&quot; data-selected=&quot;true&quot;&gt;
+        &lt;div data-moe-part=&quot;list-item-layout&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+          &lt;div data-moe-part=&quot;list-item-content&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+            午後咖啡館
+          &lt;/div&gt;
+          &lt;div data-moe-part=&quot;list-item-trailing&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+            &lt;button aria-pressed=&quot;true&quot; data-moe-part=&quot;button&quot; data-moe-owner=&quot;slice-of-life&quot; type=&quot;button&quot; data-variant=&quot;primary&quot; data-size=&quot;sm&quot;&gt;
+              &lt;span data-moe-part=&quot;button-content&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+                已選取
+              &lt;/span&gt;
+            &lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/li&gt;
+      &lt;li data-moe-part=&quot;list-item&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+        &lt;div data-moe-part=&quot;list-item-layout&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+          &lt;div data-moe-part=&quot;list-item-content&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+            星光書信
+          &lt;/div&gt;
+          &lt;div data-moe-part=&quot;list-item-trailing&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+            &lt;button aria-pressed=&quot;false&quot; data-moe-part=&quot;button&quot; data-moe-owner=&quot;slice-of-life&quot; type=&quot;button&quot; data-variant=&quot;quiet&quot; data-size=&quot;sm&quot;&gt;
+              &lt;span data-moe-part=&quot;button-content&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+                選取
+              &lt;/span&gt;
+            &lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/li&gt;
+      &lt;li data-moe-part=&quot;list-item&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+        &lt;div data-moe-part=&quot;list-item-layout&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+          &lt;div data-moe-part=&quot;list-item-content&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+            雨天車站
+          &lt;/div&gt;
+          &lt;div data-moe-part=&quot;list-item-trailing&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+            &lt;button aria-pressed=&quot;false&quot; data-moe-part=&quot;button&quot; data-moe-owner=&quot;slice-of-life&quot; type=&quot;button&quot; data-variant=&quot;quiet&quot; data-size=&quot;sm&quot;&gt;
+              &lt;span data-moe-part=&quot;button-content&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+                選取
+              &lt;/span&gt;
+            &lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div></details><details class="html-details expanded-html" hidden><summary>展開的浮層 HTML <span>最近一次開啟時的 DOM</span></summary><div class="code-box"><div class="code-toolbar"><span>HTML</span><button type="button" data-copy>複製</button></div><pre><code></code></pre></div></details></div></section><section class="example" id="ListCharacterArtExample"><h3>清單角色立繪</h3><p>切換 Theme 預設立繪、實例角色與無立繪狀態。</p><div class="example-frame"><div class="preview" data-preview="ListCharacterArtExample"><link rel="preload" as="image" href="./assets/cafe-character.webp"/><div class="moe-theme doc-preview-theme" data-moe-theme="slice-of-life"><div class="moe-theme" data-moe-theme="slice-of-life" style="background:transparent"><div data-moe-part="stack" data-moe-owner="slice-of-life" data-wrap="false" style="--moe-stack-gap:var(--moe-space-md)"><div data-moe-part="stack" data-moe-owner="slice-of-life" data-wrap="true" style="--moe-stack-direction:row;--moe-stack-gap:var(--moe-space-xs)"><button aria-pressed="true" data-moe-part="button" data-moe-owner="slice-of-life" type="button" data-variant="secondary" data-size="sm"><span data-moe-part="button-content" data-moe-owner="slice-of-life">主題立繪</span></button><button aria-pressed="false" data-moe-part="button" data-moe-owner="slice-of-life" type="button" data-variant="secondary" data-size="sm"><span data-moe-part="button-content" data-moe-owner="slice-of-life">替換立繪</span></button><button aria-pressed="false" data-moe-part="button" data-moe-owner="slice-of-life" type="button" data-variant="secondary" data-size="sm"><span data-moe-part="button-content" data-moe-owner="slice-of-life">取消立繪</span></button></div><div data-moe-part="list-layout" data-moe-owner="slice-of-life" data-has-character-art="true"><ol aria-label="觀星館推薦作品" data-moe-part="list" data-moe-owner="slice-of-life" role="list" data-density="comfortable" data-divider="true" data-markers="true"><li data-moe-part="list-item" data-moe-owner="slice-of-life"><div data-moe-part="list-item-layout" data-moe-owner="slice-of-life"><div data-moe-part="list-item-content" data-moe-owner="slice-of-life">午後咖啡館</div><div data-moe-part="list-item-trailing" data-moe-owner="slice-of-life"><span data-moe-part="badge" data-moe-owner="slice-of-life" data-tone="success" data-size="md"><span data-moe-part="badge-label" data-moe-owner="slice-of-life">推薦</span></span></div></div></li><li data-moe-part="list-item" data-moe-owner="slice-of-life"><div data-moe-part="list-item-layout" data-moe-owner="slice-of-life"><div data-moe-part="list-item-content" data-moe-owner="slice-of-life">星光書信</div></div></li><li data-moe-part="list-item" data-moe-owner="slice-of-life"><div data-moe-part="list-item-layout" data-moe-owner="slice-of-life"><div data-moe-part="list-item-content" data-moe-owner="slice-of-life">雨天的車站</div></div></li></ol><div data-moe-part="list-character-art" data-moe-owner="slice-of-life"><img src="./assets/cafe-character.webp" alt=""/></div></div></div></div></div></div><div class="code-box"><div class="code-toolbar"><span>TSX</span><button type="button" data-copy>複製</button></div><pre><code><span class="syntax-keyword">import</span> { useState } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;react&#39;</span>;
+<span class="syntax-keyword">import</span> { <span class="syntax-component">Badge</span>, <span class="syntax-component">Button</span>, <span class="syntax-component">List</span>, <span class="syntax-component">ListItem</span>, <span class="syntax-component">Stack</span>, <span class="syntax-component">ThemeProvider</span>, useMoeTheme, <span class="syntax-keyword">type</span> <span class="syntax-component">Theme</span> } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;moe-ui&#39;</span>;
+
+<span class="syntax-keyword">export</span> <span class="syntax-keyword">function</span> <span class="syntax-component">ListCharacterArtExample</span>() {
+  <span class="syntax-keyword">const</span> { theme } = useMoeTheme();
+  <span class="syntax-keyword">const</span> [mode, setMode] = useState&lt;<span class="syntax-string">&#39;theme&#39;</span> | <span class="syntax-string">&#39;custom&#39;</span> | <span class="syntax-string">&#39;none&#39;</span>&gt;(<span class="syntax-string">&#39;theme&#39;</span>);
+  <span class="syntax-keyword">const</span> listTheme: <span class="syntax-component">Theme</span> = {
+    ...theme,
+    components: { ...theme.components, list: {
+      ...theme.components?.list,
+      characterArt: theme.components?.dialog?.characterArt ?? { src: <span class="syntax-string">&#39;./assets/cafe-character.webp&#39;</span>, alt: <span class="syntax-string">&#39;咖啡店員&#39;</span> },
+    } },
+  };
+  <span class="syntax-keyword">const</span> characterArt = mode === <span class="syntax-string">&#39;theme&#39;</span> ? <span class="syntax-keyword">undefined</span> : mode === <span class="syntax-string">&#39;none&#39;</span> ? <span class="syntax-keyword">null</span>
+    : { src: <span class="syntax-string">&#39;./assets/curator.webp&#39;</span>, alt: <span class="syntax-string">&#39;觀星館員&#39;</span> };
+  <span class="syntax-keyword">return</span> &lt;<span class="syntax-component">ThemeProvider</span> theme={listTheme} style={{ background: <span class="syntax-string">&#39;transparent&#39;</span> }}&gt;
+    &lt;<span class="syntax-component">Stack</span> gap=<span class="syntax-string">&quot;md&quot;</span>&gt;
+      &lt;<span class="syntax-component">Stack</span> direction=<span class="syntax-string">&quot;row&quot;</span> gap=<span class="syntax-string">&quot;xs&quot;</span> wrap&gt;
+        &lt;<span class="syntax-component">Button</span> size=<span class="syntax-string">&quot;sm&quot;</span> aria-pressed={mode === <span class="syntax-string">&#39;theme&#39;</span>} onClick={() =&gt; setMode(<span class="syntax-string">&#39;theme&#39;</span>)}&gt;主題立繪&lt;/<span class="syntax-component">Button</span>&gt;
+        &lt;<span class="syntax-component">Button</span> size=<span class="syntax-string">&quot;sm&quot;</span> aria-pressed={mode === <span class="syntax-string">&#39;custom&#39;</span>} onClick={() =&gt; setMode(<span class="syntax-string">&#39;custom&#39;</span>)}&gt;替換立繪&lt;/<span class="syntax-component">Button</span>&gt;
+        &lt;<span class="syntax-component">Button</span> size=<span class="syntax-string">&quot;sm&quot;</span> aria-pressed={mode === <span class="syntax-string">&#39;none&#39;</span>} onClick={() =&gt; setMode(<span class="syntax-string">&#39;none&#39;</span>)}&gt;取消立繪&lt;/<span class="syntax-component">Button</span>&gt;
+      &lt;/<span class="syntax-component">Stack</span>&gt;
+      &lt;<span class="syntax-component">List</span> <span class="syntax-keyword">as</span>=<span class="syntax-string">&quot;ol&quot;</span> divider characterArt={characterArt} aria-label=<span class="syntax-string">&quot;觀星館推薦作品&quot;</span>&gt;
+        &lt;<span class="syntax-component">ListItem</span> trailing={&lt;<span class="syntax-component">Badge</span> tone=<span class="syntax-string">&quot;success&quot;</span>&gt;推薦&lt;/<span class="syntax-component">Badge</span>&gt;}&gt;午後咖啡館&lt;/<span class="syntax-component">ListItem</span>&gt;
+        &lt;<span class="syntax-component">ListItem</span>&gt;星光書信&lt;/<span class="syntax-component">ListItem</span>&gt;
+        &lt;<span class="syntax-component">ListItem</span>&gt;雨天的車站&lt;/<span class="syntax-component">ListItem</span>&gt;
+      &lt;/<span class="syntax-component">List</span>&gt;
+    &lt;/<span class="syntax-component">Stack</span>&gt;
+  &lt;/<span class="syntax-component">ThemeProvider</span>&gt;;
+}</code></pre></div><details class="html-details"><summary>HTML 輸出 <span data-html-label>預設主題的初始 DOM</span></summary><div class="code-box"><div class="code-toolbar"><span>HTML</span><button type="button" data-copy>複製</button></div><pre><code>&lt;link rel=&quot;preload&quot; as=&quot;image&quot; href=&quot;./assets/cafe-character.webp&quot;/&gt;
+&lt;div class=&quot;moe-theme doc-preview-theme&quot; data-moe-theme=&quot;slice-of-life&quot;&gt;
+  &lt;div class=&quot;moe-theme&quot; data-moe-theme=&quot;slice-of-life&quot; style=&quot;background:transparent&quot;&gt;
+    &lt;div data-moe-part=&quot;stack&quot; data-moe-owner=&quot;slice-of-life&quot; data-wrap=&quot;false&quot; style=&quot;--moe-stack-gap:var(--moe-space-md)&quot;&gt;
+      &lt;div data-moe-part=&quot;stack&quot; data-moe-owner=&quot;slice-of-life&quot; data-wrap=&quot;true&quot; style=&quot;--moe-stack-direction:row;--moe-stack-gap:var(--moe-space-xs)&quot;&gt;
+        &lt;button aria-pressed=&quot;true&quot; data-moe-part=&quot;button&quot; data-moe-owner=&quot;slice-of-life&quot; type=&quot;button&quot; data-variant=&quot;secondary&quot; data-size=&quot;sm&quot;&gt;
+          &lt;span data-moe-part=&quot;button-content&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+            主題立繪
+          &lt;/span&gt;
+        &lt;/button&gt;
+        &lt;button aria-pressed=&quot;false&quot; data-moe-part=&quot;button&quot; data-moe-owner=&quot;slice-of-life&quot; type=&quot;button&quot; data-variant=&quot;secondary&quot; data-size=&quot;sm&quot;&gt;
+          &lt;span data-moe-part=&quot;button-content&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+            替換立繪
+          &lt;/span&gt;
+        &lt;/button&gt;
+        &lt;button aria-pressed=&quot;false&quot; data-moe-part=&quot;button&quot; data-moe-owner=&quot;slice-of-life&quot; type=&quot;button&quot; data-variant=&quot;secondary&quot; data-size=&quot;sm&quot;&gt;
+          &lt;span data-moe-part=&quot;button-content&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+            取消立繪
+          &lt;/span&gt;
+        &lt;/button&gt;
+      &lt;/div&gt;
+      &lt;div data-moe-part=&quot;list-layout&quot; data-moe-owner=&quot;slice-of-life&quot; data-has-character-art=&quot;true&quot;&gt;
+        &lt;ol aria-label=&quot;觀星館推薦作品&quot; data-moe-part=&quot;list&quot; data-moe-owner=&quot;slice-of-life&quot; role=&quot;list&quot; data-density=&quot;comfortable&quot; data-divider=&quot;true&quot; data-markers=&quot;true&quot;&gt;
+          &lt;li data-moe-part=&quot;list-item&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+            &lt;div data-moe-part=&quot;list-item-layout&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+              &lt;div data-moe-part=&quot;list-item-content&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+                午後咖啡館
+              &lt;/div&gt;
+              &lt;div data-moe-part=&quot;list-item-trailing&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+                &lt;span data-moe-part=&quot;badge&quot; data-moe-owner=&quot;slice-of-life&quot; data-tone=&quot;success&quot; data-size=&quot;md&quot;&gt;
+                  &lt;span data-moe-part=&quot;badge-label&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+                    推薦
+                  &lt;/span&gt;
+                &lt;/span&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/li&gt;
+          &lt;li data-moe-part=&quot;list-item&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+            &lt;div data-moe-part=&quot;list-item-layout&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+              &lt;div data-moe-part=&quot;list-item-content&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+                星光書信
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/li&gt;
+          &lt;li data-moe-part=&quot;list-item&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+            &lt;div data-moe-part=&quot;list-item-layout&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+              &lt;div data-moe-part=&quot;list-item-content&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+                雨天的車站
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/li&gt;
+        &lt;/ol&gt;
+        &lt;div data-moe-part=&quot;list-character-art&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+          &lt;img src=&quot;./assets/cafe-character.webp&quot; alt=&quot;&quot;/&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div></details><details class="html-details expanded-html" hidden><summary>展開的浮層 HTML <span>最近一次開啟時的 DOM</span></summary><div class="code-box"><div class="code-toolbar"><span>HTML</span><button type="button" data-copy>複製</button></div><pre><code></code></pre></div></details></div></section></section>
+<section class="doc-section" id="props"><h2>屬性</h2><div class="table-scroll"><table><thead><tr><th>屬性</th><th>型別</th><th>預設值</th><th>說明</th></tr></thead><tbody><tr><th scope="row"><code>as</code></th><td><code>ul / ol</code></td><td>ul</td><td>原生清單元素。</td></tr><tr><th scope="row"><code>density</code></th><td><code><a class="type-link" href="./types.html#type-ListDensity">ListDensity</a></code></td><td>comfortable</td><td>項目的間距密度，compact 較緊湊。</td></tr><tr><th scope="row"><code>divider</code></th><td><code>boolean</code></td><td>false</td><td>在項目之間顯示分隔線。</td></tr><tr><th scope="row"><code>gap</code></th><td><code><a class="type-link" href="./types.html#type-Spacing">Spacing</a></code></td><td>none</td><td>項目之間的距離。</td></tr><tr><th scope="row"><code>markers</code></th><td><code>boolean</code></td><td>ul: false / ol: true</td><td>顯示原生清單項目符號或序號。</td></tr><tr><th scope="row"><code>characterArt</code></th><td><code><a class="type-link" href="./types.html#type-CharacterArt">CharacterArt</a> / null</code></td><td><a class="type-link" href="./types.html#type-Theme">Theme</a></td><td>自訂角色立繪或吉祥物圖像，傳入 null 可取消。</td></tr><tr><th scope="row"><code>ListItem.leading</code></th><td><code>ReactNode</code></td><td>—</td><td>前方圖示、封面或自訂內容。</td></tr><tr><th scope="row"><code>ListItem.trailing</code></th><td><code>ReactNode</code></td><td>—</td><td>尾端標記或操作。</td></tr><tr><th scope="row"><code>ListItem.selected</code></th><td><code>boolean</code></td><td>false</td><td>顯示選取外觀，不改變 li 的原生語意。</td></tr><tr><th scope="row"><code>ListItem.decoration</code></th><td><code>ReactNode</code></td><td><a class="type-link" href="./types.html#type-Theme">Theme</a></td><td>自訂裝飾，null 可取消。</td></tr><tr><th scope="row"><code>ListItem.children</code></th><td><code>ReactNode</code></td><td>—</td><td>主要內容。</td></tr><tr><th scope="row"><code>其他屬性</code></th><td><code><a class="type-link" href="./types.html#type-ListProps">ListProps</a> / <a class="type-link" href="./types.html#type-ListItemProps">ListItemProps</a></code></td><td>—</td><td>List 承接 ul 或 ol 屬性與 ref，ListItem 承接 li 屬性與 ref。</td></tr></tbody></table></div><p class="small-note">原生 HTML 與 Radix 繼承的屬性以對應 TypeScript 型別為準。</p></section>
+<section class="doc-section" id="related-types"><h2>相關型別</h2><div class="part-list"><a class="type-link" href="./types.html#type-ListDensity"><code>ListDensity</code></a><a class="type-link" href="./types.html#type-ListOptions"><code>ListOptions</code></a><a class="type-link" href="./types.html#type-Spacing"><code>Spacing</code></a><a class="type-link" href="./types.html#type-CharacterArt"><code>CharacterArt</code></a><a class="type-link" href="./types.html#type-ListProps"><code>ListProps</code></a><a class="type-link" href="./types.html#type-ThemeTokens"><code>ThemeTokens</code></a><a class="type-link" href="./types.html#type-ListItemProps"><code>ListItemProps</code></a></div></section>
+<section class="doc-section" id="customization"><h2>擴充方式</h2><p>透過 components.list 設定清單密度、分隔線、間距、標記與角色立繪，components.listItem 可提供純視覺裝飾。list-layout 管理清單與立繪排列，list-character-art 是角色圖部位。未指定 characterArt 時沿用 <a class="type-link" href="./types.html#type-Theme">Theme</a>，null 取消立繪。原生 ul 或 ol 仍接收 ref、className、style 及其他屬性。利用 data-has-character-art、data-density、data-divider、data-markers、data-selected 及公開 parts 改變外觀。</p><h3><a class="type-link" href="./types.html#type-Theme">Theme</a> 設定</h3><div class="code-box"><div class="code-toolbar"><span>TSX</span><button type="button" data-copy>複製</button></div><pre><code><span class="syntax-keyword">import</span> <span class="syntax-keyword">type</span> { <span class="syntax-component">Theme</span> } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;moe-ui&#39;</span>;
+
+<span class="syntax-keyword">const</span> myTheme: <span class="syntax-component">Theme</span> = {
+  id: <span class="syntax-string">&#39;my-theme&#39;</span>,
+  label: <span class="syntax-string">&#39;My theme&#39;</span>,
+  components: {
+    list: { density: <span class="syntax-string">&quot;compact&quot;</span>, divider: <span class="syntax-keyword">true</span>, gap: <span class="syntax-string">&quot;xs&quot;</span>, characterArt: { src: <span class="syntax-string">&quot;./assets/curator.webp&quot;</span> } }, listItem: { decoration: &lt;span&gt;✦&lt;/span&gt; }
+  },
+};</code></pre></div><h3>公開樣式部位</h3><div class="part-list"><code>list-layout</code><code>list</code><code>list-character-art</code><code>list-item</code><code>list-item-layout</code><code>list-item-leading</code><code>list-item-content</code><code>list-item-trailing</code><code>list-item-decoration</code></div><p>使用 data-moe-part 選取部位，以 data-moe-owner 將樣式限定於指定主題。 </p><div class="code-box"><div class="code-toolbar"><span>CSS</span><button type="button" data-copy>複製</button></div><pre><code>[data-moe-owner=&quot;my-theme&quot;][data-moe-part=&quot;list-item-layout&quot;] { border-radius: 1.25rem; }
+[data-moe-owner=&quot;my-theme&quot;][data-moe-part=&quot;list-item&quot;][data-selected=&quot;true&quot;] &gt; [data-moe-part=&quot;list-item-layout&quot;] { outline: 1px solid var(--moe-accent); }</code></pre></div></section>
+<footer class="page-footer"><a href="./grid.html">← Grid</a><a href="./button.html">Button →</a></footer></main></div></body></html>

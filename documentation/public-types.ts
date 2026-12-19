@@ -1,0 +1,88 @@
+import ts from 'typescript';
+import publicApi from '../src/moe/index.ts?raw';
+
+const sources = import.meta.glob<string>(['../src/moe/*.ts', '../src/moe/theme.tsx', '../src/moe/components/*.tsx', '../src/moe/components/*.ts'], {
+  eager: true, query: '?raw', import: 'default',
+});
+
+export interface PublicType {
+  name: string;
+  module: string;
+  declaration: string;
+  references: string[];
+  description?: string;
+}
+
+const descriptions: Record<string, string> = {
+  LayoutBreakpoint: '響應式斷點。base 為初始值，sm 從 36rem、md 從 54rem、lg 從 72rem、xl 從 90rem 生效。',
+  Responsive: '可以直接指定單一值，或為不同的 LayoutBreakpoint 指定值。未設定的斷點沿用上一個較小斷點；base 未指定時使用元件的 CSS 預設值。',
+  LayoutLength: 'CSS 長度值。number 以 px 處理，string 可使用 rem、百分比、calc() 等 CSS 長度。',
+  Spacing: '間距可使用 none、xs、sm、md、lg、xl 對應 Theme 的 --moe-space-* tokens，也可直接使用 CSS 長度或數字 px。',
+  ContainerWidth: '內容寬度上限。sm、md、lg、xl 對應 Theme 的 --moe-container-* tokens，none 取消上限，也可提供自訂 CSS 長度。',
+  ContainerOptions: 'Container 的可主題化排版設定。maxWidth 控制寬度，fluid 取消上限，padding 控制水平留白。',
+  StackDirection: 'Stack 的水平或垂直排列方向，支援反向順序。',
+  StackOptions: 'Stack 的可主題化設定，direction 支援響應式斷點。',
+  GridOptions: 'Grid 的可主題化設定，固定欄數可透過 Responsive 表示；minItemWidth 啟用自動欄數。',
+  GridItemOptions: 'Grid.Item 的可主題化欄列跨距，把 colSpan 設為 full 可佔據完整一列。',
+  ListDensity: '清單項目的密度，compact 使用較緊湊的 padding 與 gap，comfortable 保留較寬裕的空間。',
+  ListOptions: 'List 的可主題化設定，包含密度、分隔線、項目間距、原生清單標記及 characterArt 角色立繪。',
+  CharacterArt: '元件中的自訂角色立繪、吉祥物等角色圖像設定。src 為必填的圖片 URL，可使用相對路徑或完整 URL。alt 是圖片替代文字，省略時為空字串。label 是供主題作者使用的選填素材名稱。可傳入 undefined 沿用 Theme 設定，或 null 取消插圖（適用於接受 CharacterArt 的元件屬性）。',
+  CharacterArtSide: 'DialogCharacterArt.side 可用的立繪位置，分別為左側與右側。',
+  DialogCharacterArt: 'Dialog 專用的角色立繪設定，繼承 CharacterArt，並透過 side 指定位置。省略 side 時優先沿用目前 Theme 的立繪位置，最後使用 right。characterArt 整個省略時沿用 Theme 的立繪，傳入 null 則取消。',
+  DialogPresentation: 'Dialog 的呈現版型，分別為標準視窗與舞台風格。',
+  TabOption: 'Tabs 的 Theme renderLabel 收到的參數。value 為分頁值，label 為顯示文字，count 為選填數量。',
+  SelectOption: 'Select.options 陣列中的單筆選項。value 為選項值，label 為顯示文字，disabled 可選填以停用該選項。',
+  ButtonVariant: '按鈕的視覺層級。',
+  ButtonSize: '按鈕支援的三種視覺尺寸。',
+  ControlSize: '表單與回饋元件支援的三種視覺尺寸。',
+  FeedbackTone: '回饋元件的語意狀態，對應中性、資訊、成功、警告及危險。',
+  ThemeTokens: 'CSS custom properties 的對照表，鍵名必須以 --moe- 開頭。',
+  Theme: '自訂主題的完整結構。id 為必填且唯一的主題識別，對應 data-moe-theme 與 data-moe-owner。label 為必填的顯示名稱。tokens 用來覆寫 CSS custom properties，components 則設定各元件的視覺插槽，兩者皆可省略。',
+  ComponentThemeMap: '各元件接受的 Theme 視覺設定。可透過 TypeScript module augmentation 擴充自訂元件設定。',
+  ThemeProviderProps: 'ThemeProvider 的屬性，包含 theme、style 與繼承的 div 屬性。',
+  FieldControlProps: 'useFieldControl 接收的控制項屬性，用於合併 Field context 與實例的狀態。',
+};
+
+const parse = (file: string, source: string) => ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+const api = parse('index.ts', publicApi);
+const types = new Map<string, PublicType>();
+
+// 讀取公開入口宣告與實際原始碼，讓文件中的型別隨元件 API 更新。
+for (const statement of api.statements) {
+  if (!ts.isExportDeclaration(statement) || !statement.isTypeOnly || !statement.exportClause || !ts.isNamedExports(statement.exportClause) || !statement.moduleSpecifier || !ts.isStringLiteral(statement.moduleSpecifier)) continue;
+  const module = statement.moduleSpecifier.text.replace(/\.js$/, '');
+  const file = `../src/moe/${module.slice(2)}`;
+  const source = sources[`${file}.tsx`] ?? sources[`${file}.ts`];
+  if (!source) throw new Error(`找不到公開型別的原始碼 ${module}`);
+  const ast = parse(file, source);
+  for (const element of statement.exportClause.elements) {
+    const name = element.name.text;
+    const localName = element.propertyName?.text ?? name;
+    const node = ast.statements.find(node => (ts.isInterfaceDeclaration(node) || ts.isTypeAliasDeclaration(node)) && node.name.text === localName);
+    if (!node) throw new Error(`找不到公開型別 ${name}`);
+    const identifiers = new Set<string>();
+    const collect = (child: ts.Node) => {
+      if (ts.isIdentifier(child)) identifiers.add(child.text);
+      ts.forEachChild(child, collect);
+    };
+    collect(node);
+    identifiers.delete(localName);
+    types.set(name, { name, module, declaration: node.getText(ast), references: [...identifiers], description: descriptions[name] });
+  }
+}
+
+export const publicTypes = [...types.values()];
+
+export function publicTypesForPage(name: string): PublicType[] {
+  const module = name === 'Theme' ? './theme' : `./components/${name}`;
+  const selected = new Map<string, PublicType>();
+  const add = (name: string) => {
+    const type = types.get(name);
+    if (!type || selected.has(name)) return;
+    selected.set(name, type);
+    for (const reference of type.references) add(reference);
+  };
+  for (const type of types.values()) if (type.module === module) add(type.name);
+  if (name === 'Tabs') add('TabOption');
+  return [...selected.values()];
+}
