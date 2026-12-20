@@ -1,9 +1,102 @@
+/* 宿主的斷點變數不繼承：未設定時等同 initial，所以 inline style 只需輸出非預設值，巢狀宿主也不會讀到外層的設定。 */
+@property --moe-illust-slot-body-base { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-body-sm { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-body-md { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-body-lg { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-body-xl { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-direction-base { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-direction-sm { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-direction-md { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-direction-lg { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-direction-xl { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-display-base { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-display-sm { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-display-md { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-display-lg { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-display-xl { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-flex-base { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-flex-sm { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-flex-md { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-flex-lg { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-flex-xl { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-reserve-bottom-base { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-reserve-bottom-sm { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-reserve-bottom-md { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-reserve-bottom-lg { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-reserve-bottom-xl { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-reserve-left-base { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-reserve-left-sm { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-reserve-left-md { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-reserve-left-lg { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-reserve-left-xl { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-reserve-right-base { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-reserve-right-sm { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-reserve-right-md { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-reserve-right-lg { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-reserve-right-xl { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-reserve-top-base { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-reserve-top-sm { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-reserve-top-md { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-reserve-top-lg { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-reserve-top-xl { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-slot-base { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-slot-sm { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-slot-md { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-slot-lg { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-slot-xl { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-slot-leading-base { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-slot-leading-sm { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-slot-leading-md { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-slot-leading-lg { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-slot-leading-xl { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-slot-trailing-base { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-slot-trailing-sm { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-slot-trailing-md { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-slot-trailing-lg { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-slot-trailing-xl { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-stage-base { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-stage-sm { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-stage-md { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-stage-lg { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-stage-xl { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-stage-background-base { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-stage-background-sm { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-stage-background-md { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-stage-background-lg { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-stage-background-xl { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-stage-border-base { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-stage-border-sm { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-stage-border-md { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-stage-border-lg { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-stage-border-xl { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-stage-outer-shadow-base { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-stage-outer-shadow-sm { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-stage-outer-shadow-md { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-stage-outer-shadow-lg { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-stage-outer-shadow-xl { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-stage-outline-base { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-stage-outline-sm { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-stage-outline-md { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-stage-outline-lg { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-stage-outline-xl { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-stage-padding-base { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-stage-padding-sm { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-stage-padding-md { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-stage-padding-lg { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-stage-padding-xl { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-stage-shadow-base { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-stage-shadow-sm { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-stage-shadow-md { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-stage-shadow-lg { syntax: '*'; inherits: false; }
+@property --moe-illust-slot-stage-shadow-xl { syntax: '*'; inherits: false; }
+
 /* 獨立 layer 可用 revert-layer 還原元件原有的 display、padding 與輪廓。 */
 @layer moe-illust-slot {
   [data-moe-illust-slot-content] { display: contents; border-radius: inherit; }
   [data-moe-illust-slot-content][data-illust-slot-native-body] { display: revert-layer; }
   [data-moe-illust-slot-layer] { pointer-events: none; }
   [data-moe-illust-slot-layer] img { pointer-events: none; }
+  [data-moe-illust-slot-layer][data-illust-slot-failed] { display: none !important; }
   [data-moe-illust-slot-host] {
     --mi-display: var(--moe-illust-slot-display-base);
     --mi-direction: var(--moe-illust-slot-direction-base);

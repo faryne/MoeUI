@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react';
+import { useState, type CSSProperties, type ReactNode } from 'react';
 import { cssLength } from '../layout.js';
 import { useMoePart } from '../theme.js';
 import { illustSlotEdge, type IllustSlotAnchor, type IllustSlotResolution, type ResolvedIllustSlot } from '../illustSlot.js';
@@ -56,7 +56,14 @@ function Layer({ part, art, defaultSize }: { part: string; art: ResolvedIllustSl
   // 原始尺寸只提供比例：載入前可預留空間，載入後沿用圖片本身比例；不用 width/height 屬性，避免其 presentational hint 影響元件的版型尺寸。
   const ratio = art.width && art.height ? `auto ${art.width} / ${art.height}` : undefined;
   const flowEdge = p.mode === 'flow' || p.mode === 'stage' || p.mode === 'slot' ? illustSlotEdge(p) : undefined;
-  return <span {...attrs} data-moe-illust-slot-layer="" data-illust-slot-mode={p.mode}
+  // 載入失敗的圖層整個隱藏，宿主依 CSS :has() 收回保留的欄位，不顯示破圖示。
+  const [failedSrc, setFailedSrc] = useState<string>();
+  const failed = failedSrc === art.src;
+  const watchImage = (img: HTMLImageElement | null) => {
+    // SSR 時圖片可能在 hydration 前就已失敗，錯過 onError。
+    if (img?.complete && img.naturalWidth === 0 && img.currentSrc) setFailedSrc(art.src);
+  };
+  return <span {...attrs} data-moe-illust-slot-layer="" data-illust-slot-mode={p.mode} data-illust-slot-failed={failed || undefined}
     data-illust-slot-from={art.from} data-illust-slot-until={art.until} data-illust-slot-edge={flowEdge}
     data-illust-slot-layout={p.mode === 'flow' ? p.layout ?? 'inline' : undefined}
     data-illust-slot-anchor={anchor} data-illust-slot-target={p.mode === 'slot' || p.mode === 'anchor' ? p.target : undefined}
@@ -66,7 +73,7 @@ function Layer({ part, art, defaultSize }: { part: string; art: ResolvedIllustSl
     data-illust-slot-pattern={background && !picture ? true : undefined}
     aria-hidden={background || !art.alt ? true : undefined} style={layerStyle(art, defaultSize)}>
     {picture && <img src={art.src} alt={background ? '' : art.alt ?? ''} loading="lazy" decoding="async"
-      style={ratio ? { aspectRatio: ratio } : undefined} />}
+      style={ratio ? { aspectRatio: ratio } : undefined} ref={watchImage} onError={() => setFailedSrc(art.src)} />}
     {background && p.scrim != null && <span data-moe-illust-slot-scrim="" />}
   </span>;
 }

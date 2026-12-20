@@ -32,7 +32,9 @@ export type IllustSlotPresentation = IllustSlotAppearance & (
 
 export interface IllustSlot {
   src: string;
+  /** 替代文字。省略時插圖視為裝飾，對輔助技術隱藏。 */
   alt?: string;
+  /** 給主題作者與編輯工具辨識素材的名稱，不會輸出到畫面或無障礙樹；需要朗讀時請用 alt。 */
   label?: string;
   /** 圖檔原始寬度（px）。與 height 一起提供時，載入前即可保留版面空間，避免內容跳動。 */
   width?: number;
@@ -291,6 +293,8 @@ function computeIllustSlot(instance: IllustSlotProps, defaults: IllustSlotProps 
       style[`--moe-illust-slot-reserve-${side}-${bp}`] = r;
     }
   });
+  // 斷點變數以 @property 註冊為不繼承，initial 與未設定相同，省略後每個宿主只輸出實際用到的值。
+  for (const key of Object.keys(style)) if (style[key] === 'initial') delete style[key];
   const legacyLayers = layers.filter(layer => layer.presentation.mode === 'legacy');
   return {
     layers, legacyLayers, explicitLayers: layers.filter(layer => layer.presentation.mode !== 'legacy'),
