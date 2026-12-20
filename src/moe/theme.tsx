@@ -19,6 +19,13 @@ import type { TooltipOptions } from './components/Tooltip.js';
 import type { BreadcrumbsOptions } from './components/Breadcrumbs.js';
 import type { BottomNavigationOptions, BottomNavigationItemOptions } from './components/BottomNavigation.js';
 
+import type { AlertOptions } from './components/Alert.js';
+import type { LoadingOptions } from './components/Loading.js';
+import type { EmptyStateOptions } from './components/EmptyState.js';
+import type { ToastOptions, ToastViewportOptions } from './components/Toast.js';
+import type { ProgressOptions } from './components/Progress.js';
+import type { SkeletonOptions } from './components/Skeleton.js';
+
 export interface CharacterArt {
   src: string;
   alt?: string;
@@ -67,10 +74,13 @@ export interface ComponentThemeMap {
   checkbox: { decoration?: ReactNode; checkedIndicator?: ReactNode; indeterminateIndicator?: ReactNode };
   switch: { decoration?: ReactNode; thumb?: ReactNode };
   badge: { decoration?: ReactNode; icon?: ReactNode };
-  alert: { decoration?: ReactNode; icon?: ReactNode; characterArt?: CharacterArt | null };
-  toast: { decoration?: ReactNode; icon?: ReactNode; characterArt?: CharacterArt | null };
-  loading: { decoration?: ReactNode; indicator?: ReactNode; characterArt?: CharacterArt | null };
-  emptyState: { decoration?: ReactNode; icon?: ReactNode; characterArt?: CharacterArt | null };
+  alert: AlertOptions;
+  toast: ToastOptions;
+  toastViewport: ToastViewportOptions;
+  loading: LoadingOptions;
+  emptyState: EmptyStateOptions;
+  progress: ProgressOptions;
+  skeleton: SkeletonOptions;
   tabs: { layout?: 'rail' | 'horizontal'; renderLabel?: (option: TabOption) => ReactNode };
   dialog: { characterArt?: DialogCharacterArt | null; presentation?: DialogPresentation };
 }

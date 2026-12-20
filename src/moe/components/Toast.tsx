@@ -1,19 +1,33 @@
-import { createContext, useContext, useEffect, useRef, type ComponentPropsWithRef, type ReactNode, type RefObject } from 'react';
+import { createContext, useContext, useEffect, useRef, type ComponentPropsWithRef, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import * as Primitive from '@radix-ui/react-toast';
 import { useMoePart, useMoeTheme, type CharacterArt } from '../theme.js';
+import { cssLength, spacingValue, type LayoutLength, type Spacing } from '../layout.js';
+import type { ControlSize } from './Field.js';
 import { Decoration } from './Decoration.js';
-import { feedbackIcons, type FeedbackTone } from './feedback.js';
+import { feedbackIcons, type FeedbackTone, type FeedbackVariant } from './feedback.js';
 
 export type ToastProviderProps = ComponentPropsWithRef<typeof Primitive.Provider>;
-export type ToastViewportProps = ComponentPropsWithRef<typeof Primitive.Viewport>;
+export type ToastPosition = 'top-start' | 'top-center' | 'top-end' | 'bottom-start' | 'bottom-center' | 'bottom-end';
 
-export interface ToastRootProps extends Omit<ComponentPropsWithRef<typeof Primitive.Root>, 'asChild'> {
+export interface ToastViewportOptions {
+  position?: ToastPosition;
+  width?: LayoutLength;
+  offset?: Spacing;
+}
+
+export interface ToastViewportProps extends ComponentPropsWithRef<typeof Primitive.Viewport>, ToastViewportOptions {}
+
+export interface ToastOptions {
   tone?: FeedbackTone;
+  size?: ControlSize;
+  variant?: FeedbackVariant;
   icon?: ReactNode;
   characterArt?: CharacterArt | null;
   decoration?: ReactNode;
 }
+
+export interface ToastRootProps extends Omit<ComponentPropsWithRef<typeof Primitive.Root>, 'asChild'>, ToastOptions {}
 
 const ReturnFocusContext = createContext<RefObject<HTMLElement | null> | null>(null);
 
@@ -36,7 +50,7 @@ function ToastProvider({ children, ...props }: ToastProviderProps) {
   return <ReturnFocusContext.Provider value={previousFocus}><Primitive.Provider {...props}>{children}</Primitive.Provider></ReturnFocusContext.Provider>;
 }
 
-function ToastRoot({ tone = 'info', icon, characterArt, decoration, children, onOpenChange, ...props }: ToastRootProps) {
+function ToastRoot({ tone, size, variant, icon, characterArt, decoration, children, onOpenChange, ...props }: ToastRootProps) {
   const { theme } = useMoeTheme();
   const previousFocus = useContext(ReturnFocusContext);
   const defaults = theme.components?.toast;
@@ -45,7 +59,8 @@ function ToastRoot({ tone = 'info', icon, characterArt, decoration, children, on
   const characterArtPart = useMoePart('toast-character-art');
   const body = useMoePart('toast-body');
   const image = characterArt === undefined ? defaults?.characterArt : characterArt;
-  const symbol = icon === undefined ? defaults?.icon === undefined ? feedbackIcons[tone] : defaults.icon : icon;
+  const resolvedTone = tone ?? defaults?.tone ?? 'info';
+  const symbol = icon === undefined ? defaults?.icon === undefined ? feedbackIcons[resolvedTone] : defaults.icon : icon;
 
   function changeOpen(open: boolean) {
     const active = document.activeElement;
@@ -60,7 +75,7 @@ function ToastRoot({ tone = 'info', icon, characterArt, decoration, children, on
   }
 
   return (
-    <Primitive.Root {...props} {...root} data-tone={tone} onOpenChange={changeOpen}>
+    <Primitive.Root {...props} {...root} data-tone={resolvedTone} data-size={size ?? defaults?.size ?? 'md'} data-variant={variant ?? defaults?.variant ?? 'soft'} data-has-character-art={Boolean(image)} onOpenChange={changeOpen}>
       {image ? <div {...characterArtPart}><img src={image.src} alt={image.alt ?? ''} /></div>
         : symbol != null && <span {...iconPart} aria-hidden="true">{symbol}</span>}
       <div {...body}>{children}</div>
@@ -89,10 +104,13 @@ function ToastClose(props: ComponentPropsWithRef<typeof Primitive.Close>) {
   return <Primitive.Close {...props} {...useMoePart('toast-close')} data-moe-toast-close="" />;
 }
 
-function ToastViewport(props: ToastViewportProps) {
-  const { portal } = useMoeTheme();
+function ToastViewport({ position, width, offset, style, ...props }: ToastViewportProps) {
+  const { theme, portal } = useMoeTheme();
+  const defaults = theme.components?.toastViewport;
   const part = useMoePart('toast-viewport');
-  return portal ? createPortal(<Primitive.Viewport {...props} {...part} />, portal) : null;
+  return portal ? createPortal(<Primitive.Viewport {...props} {...part}
+    data-position={position ?? defaults?.position ?? 'bottom-end'}
+    style={{ '--moe-toast-width': cssLength(width ?? defaults?.width), '--moe-toast-offset': spacingValue(offset ?? defaults?.offset), ...style } as CSSProperties} />, portal) : null;
 }
 
 export const Toast = {

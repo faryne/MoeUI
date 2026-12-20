@@ -1,6 +1,6 @@
 import { StrictMode, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Alert, Avatar, Badge, BottomNavigation, Breadcrumbs, Button, Card, Checkbox, Chip, Container, Dialog, DropdownMenu, EmptyState, Field, Grid, IconButton, Input, Link, List, ListItem, Loading, Pagination, Popover, Select, Stack, Switch, Tabs, Textarea, ThemeProvider, Toast, Tooltip, baseTheme, type Theme } from 'moe-ui';
+import { Alert, Avatar, Badge, BottomNavigation, Breadcrumbs, Button, Card, Checkbox, Chip, Container, Dialog, DropdownMenu, EmptyState, Field, Grid, IconButton, Input, Link, List, ListItem, Loading, Pagination, Popover, Progress, Select, Skeleton, Stack, Switch, Tabs, Textarea, ThemeProvider, Toast, Tooltip, baseTheme, type Theme } from 'moe-ui';
 import { gothicLolita, sliceOfLife } from 'moe-ui/themes';
 import packagedArt from 'moe-ui/assets/cafe.webp';
 import 'moe-ui/styles.css';
@@ -76,13 +76,13 @@ function App() {
                   </Stack>
                 </Card.Body></Card>
                 <Card><Card.Header><strong>回饋狀態</strong></Card.Header><Card.Body>
-                  <Stack gap="md"><Alert tone="info" title="套件已安裝">元件與樣式皆由 npm tarball 提供。</Alert><Loading label="讀取資料中" /><Button onClick={() => setToastOpen(true)}>顯示通知</Button></Stack>
+                  <Stack gap="md"><Alert tone="info" title="套件已安裝">元件與樣式皆由 npm tarball 提供。</Alert><Loading layout="inline" label="讀取資料中" /><Progress label="載入進度" value={65} showValue /><Skeleton variant="rounded" height={48} animation="wave" /><Button onClick={() => setToastOpen(true)}>顯示通知</Button></Stack>
                 </Card.Body></Card>
               </Grid>
             </Tabs.Content>
           </Tabs.Root>
         </Stack>
-        <Toast.Root open={toastOpen} onOpenChange={setToastOpen} tone="success"><Toast.Title>{saved ? '儲存成功' : '通知測試'}</Toast.Title><Toast.Description>{title}</Toast.Description><Toast.Actions><Toast.Close asChild><Button size="sm">關閉</Button></Toast.Close></Toast.Actions></Toast.Root><Toast.Viewport />
+        <Toast.Root open={toastOpen} onOpenChange={setToastOpen} tone="success"><Toast.Title>{saved ? '儲存成功' : '通知測試'}</Toast.Title><Toast.Description>{title}</Toast.Description><Toast.Actions><Toast.Close asChild><Button size="sm">關閉</Button></Toast.Close></Toast.Actions></Toast.Root><Toast.Viewport position="bottom-center" width={320} />
       </Toast.Provider>
     </Container>
   </ThemeProvider>;

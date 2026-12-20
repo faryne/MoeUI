@@ -1,19 +1,25 @@
 import type { ComponentPropsWithRef, ReactNode } from 'react';
 import { useMoePart, useMoeTheme, type CharacterArt } from '../theme.js';
 import { Decoration } from './Decoration.js';
-import { feedbackIcons, type FeedbackTone } from './feedback.js';
+import type { ControlSize } from './Field.js';
+import { feedbackIcons, type FeedbackTone, type FeedbackVariant } from './feedback.js';
 
-export interface AlertProps extends Omit<ComponentPropsWithRef<'div'>, 'title'> {
+export interface AlertOptions {
   tone?: FeedbackTone;
-  title?: ReactNode;
+  size?: ControlSize;
+  variant?: FeedbackVariant;
   icon?: ReactNode;
   characterArt?: CharacterArt | null;
-  actions?: ReactNode;
   decoration?: ReactNode;
+}
+
+export interface AlertProps extends Omit<ComponentPropsWithRef<'div'>, 'title'>, AlertOptions {
+  title?: ReactNode;
+  actions?: ReactNode;
   announce?: 'off' | 'polite' | 'assertive';
 }
 
-export function Alert({ tone = 'info', title, icon, characterArt, actions, decoration, announce = 'off', children, ...props }: AlertProps) {
+export function Alert({ tone, size, variant, title, icon, characterArt, actions, decoration, announce = 'off', children, ...props }: AlertProps) {
   const { theme } = useMoeTheme();
   const defaults = theme.components?.alert;
   const root = useMoePart('alert');
@@ -24,11 +30,12 @@ export function Alert({ tone = 'info', title, icon, characterArt, actions, decor
   const description = useMoePart('alert-description');
   const actionPart = useMoePart('alert-actions');
   const image = characterArt === undefined ? defaults?.characterArt : characterArt;
-  const symbol = icon === undefined ? defaults?.icon === undefined ? feedbackIcons[tone] : defaults.icon : icon;
+  const resolvedTone = tone ?? defaults?.tone ?? 'info';
+  const symbol = icon === undefined ? defaults?.icon === undefined ? feedbackIcons[resolvedTone] : defaults.icon : icon;
   const role = props.role ?? (announce === 'polite' ? 'status' : announce === 'assertive' ? 'alert' : undefined);
 
   return (
-    <div {...props} {...root} data-tone={tone} role={role}>
+    <div {...props} {...root} data-tone={resolvedTone} data-size={size ?? defaults?.size ?? 'md'} data-variant={variant ?? defaults?.variant ?? 'soft'} data-has-character-art={Boolean(image)} role={role}>
       {image ? <div {...characterArtPart}><img src={image.src} alt={image.alt ?? ''} /></div>
         : symbol != null && <span {...iconPart} aria-hidden="true">{symbol}</span>}
       <div {...body}>
