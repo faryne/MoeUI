@@ -235,9 +235,6 @@ export function resolveIllustSlot(instance: IllustSlotProps, defaults?: IllustSl
   return computeIllustSlot(instance, defaults, options);
 }
 
-const baseWidth = 'var(--moe-illust-slot-base-width, 0px)';
-const percentOfBase = (value: string) => /^-?\d*\.?\d+%$/.test(value.trim()) ? `calc(${baseWidth} * ${parseFloat(value) / 100})` : value;
-
 function computeIllustSlot(instance: IllustSlotProps, defaults: IllustSlotProps | undefined, options: IllustSlotHostOptions) {
   let hasReserve = false;
   const assets = assetsFor(instance, defaults);
@@ -292,10 +289,7 @@ function computeIllustSlot(instance: IllustSlotProps, defaults: IllustSlotProps 
     for (const side of ['top', 'bottom', 'left', 'right'] as const) {
       const active = reserve?.mode === 'overlay' && edge(reserve.anchor) === side;
       const size = active ? length(reserve.width ?? reserve.size, length(options.defaultSize, '6rem')) : '';
-      // 不包裝 children 的宿主以透明邊框保留空間；邊框不接受百分比，改以量測到的內容寬度換算。
-      const r = !active ? 'initial' : options.unwrapped
-        ? `min(calc(${percentOfBase(size)} * .75 + .5rem), calc(${baseWidth} * .38))`
-        : `min(calc(${size} * .75 + .5rem), 38%)`;
+      const r = active ? `min(calc(${size} * .75 + .5rem), 38%)` : 'initial';
       style[`--moe-illust-slot-reserve-${side}-${bp}`] = r;
       if (active) hasReserve = true;
     }
