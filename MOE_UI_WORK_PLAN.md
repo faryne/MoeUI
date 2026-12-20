@@ -132,7 +132,7 @@ M4 選定 galgame.tv，以本機唯讀 preview 在既有 React／MUI 網站導�
 | M5b（已完成） | Link、Pagination、Avatar、Chip，四個元件共用 characterArt 插槽語意 |
 | M5c（已完成） | DropdownMenu、Popover、Tooltip、Breadcrumbs、BottomNavigation，使用共通角色插槽語意 |
 | M5d（已完成） | Progress、Skeleton、Loading、Alert、EmptyState、Toast 的實作及 API 改善 |
-| M5e | characterArt 共通機制與版型設計，以及整體文件與實際導入驗收 |
+| M5e（review 已產生） | [characterArt 呈現方式設計](./MOE_UI_CHARACTER_ART_PLAN.md)、共通機制，以及整體文件與實際導入驗收 |
 
 ### M5a 驗收紀錄
 

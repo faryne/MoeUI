@@ -44,6 +44,11 @@ try {
     await Promise.all(Object.entries(pages).map(([name, html]) => writeFile(path.join(staging, name), html)));
   } finally { await server.close(); }
   await Promise.all(Object.entries(staticAssets).map(([name, source]) => copyFile(path.join(root, source), path.join(assets, name))));
+  // 角色呈現 review 為獨立 HTML 試驗，與正式元件文件一起產生及部署。
+  await Promise.all([
+    copyFile(path.join(root, 'documentation/reviews/character-art.html'), path.join(staging, 'character-art-review.html')),
+    ...['character-art-review.css', 'character-art-review.js'].map(name => copyFile(path.join(root, 'documentation/reviews', name), path.join(assets, name))),
+  ]);
   await cp(templateSource, path.join(assets, 'theme-template'), { recursive: true });
   await promisify(execFile)('tar', ['-czf', path.join(assets, 'moe-ui-theme-template.tar.gz'), '-C', path.dirname(templateSource), path.basename(templateSource)], { env: { ...process.env, COPYFILE_DISABLE: '1' } });
   await cp(staging, path.join(root, 'docs'), { recursive: true, force: true });
