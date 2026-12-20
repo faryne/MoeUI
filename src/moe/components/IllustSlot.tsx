@@ -55,6 +55,7 @@ function Layer({ part, art, defaultSize }: { part: string; art: ResolvedIllustSl
   const cover = background && p.fit === 'cover' && p.size === undefined && p.width === undefined;
   // 原始尺寸只提供比例：載入前可預留空間，載入後沿用圖片本身比例；不用 width/height 屬性，避免其 presentational hint 影響元件的版型尺寸。
   const ratio = art.width && art.height ? `auto ${art.width} / ${art.height}` : undefined;
+  // 比例以 CSS 變數傳入，由最弱的 layer 套用；元件 CSS 指定的固定比例（如 1:1）仍會優先。
   const flowEdge = p.mode === 'flow' || p.mode === 'stage' || p.mode === 'slot' ? illustSlotEdge(p) : undefined;
   // 載入失敗的圖層整個隱藏，宿主依 CSS :has() 收回保留的欄位，不顯示破圖示。
   const [failedSrc, setFailedSrc] = useState<string>();
@@ -73,7 +74,7 @@ function Layer({ part, art, defaultSize }: { part: string; art: ResolvedIllustSl
     data-illust-slot-pattern={background && !picture ? true : undefined}
     aria-hidden={background || !art.alt ? true : undefined} style={layerStyle(art, defaultSize)}>
     {picture && <img src={art.src} alt={background ? '' : art.alt ?? ''} loading="lazy" decoding="async"
-      style={ratio ? { aspectRatio: ratio } : undefined} ref={watchImage} onError={() => setFailedSrc(art.src)} />}
+      style={ratio ? { '--moe-illust-slot-ratio': ratio } as CSSProperties : undefined} ref={watchImage} onError={() => setFailedSrc(art.src)} />}
     {background && p.scrim != null && <span data-moe-illust-slot-scrim="" />}
   </span>;
 }

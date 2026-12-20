@@ -25,10 +25,19 @@ function sourceCode(name: string) {
     const ast = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
     const fn = ast.statements.find(node => ts.isFunctionDeclaration(node) && node.name?.text === name);
     if (!fn) continue;
-    const body = fn.getText(ast);
     const ids = new Set<string>();
     const collect = (node: ts.Node) => { if (ts.isIdentifier(node)) ids.add(node.text); ts.forEachChild(node, collect); };
     collect(fn);
+    // 範例呼叫的同檔 helper 函式一併輸出，讓 TSX 片段可直接複製使用。
+    const helpers: ts.FunctionDeclaration[] = [];
+    for (let added = true; added;) {
+      added = false;
+      for (const node of ast.statements) {
+        if (!ts.isFunctionDeclaration(node) || node === fn || helpers.includes(node) || !node.name || !ids.has(node.name.text)) continue;
+        helpers.push(node); collect(node); added = true;
+      }
+    }
+    const body = [...ast.statements.filter(node => helpers.includes(node as ts.FunctionDeclaration)), fn].map(node => node.getText(ast)).join('\n\n');
     const imports = ast.statements.filter(ts.isImportDeclaration).flatMap(node => {
       const bindings = node.importClause?.namedBindings;
       if (!bindings || !ts.isNamedImports(bindings)) return [];
