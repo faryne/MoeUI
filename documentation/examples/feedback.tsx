@@ -35,7 +35,7 @@ export function AlertActions() {
 }
 
 export function AlertCharacterArt() {
-  return <Alert title="觀星館的邀請" characterArt={{ src: './assets/curator.webp' }}>
+  return <Alert title="觀星館的邀請" illustSlot={{ src: './assets/curator.webp' }}>
     星光書信已加入本週推薦。
   </Alert>;
 }
@@ -51,7 +51,7 @@ export function LoadingIndicator() {
 }
 
 export function LoadingCharacterArt() {
-  return <Loading size="lg" characterArt={{ src: './assets/cafe-character.webp' }} label="稍等一下，咖啡快好了。" />;
+  return <Loading size="lg" illustSlot={{ src: './assets/cafe-character.webp' }} label="稍等一下，咖啡快好了。" />;
 }
 
 export function EmptyStateBasic() {
@@ -59,11 +59,11 @@ export function EmptyStateBasic() {
 }
 
 export function EmptyStateIcon() {
-  return <EmptyState characterArt={null} icon="⌕" title="找不到作品" description="試試其他搜尋關鍵字。" />;
+  return <EmptyState illustSlot={null} icon="⌕" title="找不到作品" description="試試其他搜尋關鍵字。" />;
 }
 
 export function EmptyStateCharacterArt() {
-  return <EmptyState characterArt={{ src: './assets/curator.webp' }} title="今晚還沒有觀測紀錄" description="新增第一份星空觀測紀錄。" />;
+  return <EmptyState illustSlot={{ src: './assets/curator.webp' }} title="今晚還沒有觀測紀錄" description="新增第一份星空觀測紀錄。" />;
 }
 
 export function ToastBasic() {
@@ -93,7 +93,7 @@ export function ToastCharacterArt() {
   const [open, setOpen] = useState(false);
   return <Toast.Provider duration={5000}>
     <Button onClick={() => setOpen(true)}>顯示角色通知</Button>
-    <Toast.Root open={open} onOpenChange={setOpen} characterArt={{ src: './assets/curator.webp' }}>
+    <Toast.Root open={open} onOpenChange={setOpen} illustSlot={{ src: './assets/curator.webp' }}>
       <Toast.Title>觀星館訊息</Toast.Title><Toast.Description>有新的作品推薦！</Toast.Description>
       <Toast.Actions><Toast.Close asChild><Button size="sm">關閉</Button></Toast.Close></Toast.Actions>
     </Toast.Root><Toast.Viewport />
@@ -128,7 +128,7 @@ export function ProgressCharacterArt() {
   const { theme } = useMoeTheme();
   const [mode, setMode] = useState<'default' | 'replace' | 'none'>('default');
   const [value, setValue] = useState(30);
-  const custom: Theme = { ...theme, components: { ...theme.components, progress: { size: 'lg', showValue: true, characterArt: { src: './assets/cafe-character.webp' } } } };
+  const custom: Theme = { ...theme, components: { ...theme.components, progress: { size: 'lg', showValue: true, illustSlot: { src: './assets/cafe-character.webp' } } } };
   return <ThemeProvider theme={custom}>
     <div className="demo-stack">
       <div className="demo-row">
@@ -137,7 +137,7 @@ export function ProgressCharacterArt() {
         <Button size="sm" onClick={() => setMode('none')}>清空角色</Button>
         <Button size="sm" onClick={() => setValue(v => Math.min(100, v + 10))}>更新進度</Button>
       </div>
-      <Progress value={value} label="整理收藏" characterArt={mode === 'none' ? null : mode === 'replace' ? { src: './assets/librarian.webp' } : undefined} />
+      <Progress value={value} label="整理收藏" illustSlot={mode === 'none' ? null : mode === 'replace' ? { src: './assets/librarian.webp' } : undefined} />
     </div>
   </ThemeProvider>;
 }
@@ -173,7 +173,7 @@ export function SkeletonContent() {
 export function SkeletonCharacterArt() {
   const { theme } = useMoeTheme();
   const [mode, setMode] = useState<'default' | 'replace' | 'none'>('default');
-  const custom: Theme = { ...theme, components: { ...theme.components, skeleton: { variant: 'rounded', animation: 'wave', characterArt: { src: './assets/curator.webp' } } } };
+  const custom: Theme = { ...theme, components: { ...theme.components, skeleton: { variant: 'rounded', animation: 'wave', illustSlot: { src: './assets/curator.webp' } } } };
   return <ThemeProvider theme={custom}>
     <div className="demo-stack">
       <div className="demo-row">
@@ -181,7 +181,7 @@ export function SkeletonCharacterArt() {
         <Button size="sm" onClick={() => setMode('replace')}>替換角色</Button>
         <Button size="sm" onClick={() => setMode('none')}>清空角色</Button>
       </div>
-      <Skeleton height={112} characterArt={mode === 'none' ? null : mode === 'replace' ? { src: './assets/librarian.webp' } : undefined} />
+      <Skeleton height={112} illustSlot={mode === 'none' ? null : mode === 'replace' ? { src: './assets/librarian.webp' } : undefined} />
     </div>
   </ThemeProvider>;
 }
@@ -213,15 +213,15 @@ export function LoadingVariants() {
   const [layout, setLayout] = useState<LoadingLayout>('inline');
   return <div className="demo-stack">
     <Button size="sm" onClick={() => setLayout(layout === 'inline' ? 'stacked' : 'inline')}>切換排列</Button>
-    <Loading layout={layout} variant="spinner" indicator={null} characterArt={null} label="讀取中" />
-    <Loading layout={layout} variant="dots" indicator={null} characterArt={null} label="同步中" />
-    <Loading layout={layout} variant="bar" indicator={null} characterArt={null} label="等待伺服器回應" />
+    <Loading layout={layout} variant="spinner" indicator={null} illustSlot={null} label="讀取中" />
+    <Loading layout={layout} variant="dots" indicator={null} illustSlot={null} label="同步中" />
+    <Loading layout={layout} variant="bar" indicator={null} illustSlot={null} label="等待伺服器回應" />
   </div>;
 }
 
 export function LoadingThemeDefaults() {
   const { theme } = useMoeTheme();
-  const custom: Theme = { ...theme, components: { ...theme.components, loading: { layout: 'inline', variant: 'dots', size: 'sm', padding: 'none', indicator: null, characterArt: null } } };
+  const custom: Theme = { ...theme, components: { ...theme.components, loading: { layout: 'inline', variant: 'dots', size: 'sm', padding: 'none', indicator: null, illustSlot: null } } };
   return <ThemeProvider theme={custom}>
     <div className="demo-stack">
       <Loading label="主題預設載入" />
@@ -239,7 +239,7 @@ export function EmptyStateLayouts() {
       {(['outlined', 'surface', 'plain'] as const).map(item => <Button key={item} size="sm" aria-pressed={variant === item} onClick={() => setVariant(item)}>{item}</Button>)}
     </div>
     <EmptyState layout={inline ? 'inline' : 'stacked'} variant={variant} title="沒有符合的作品"
-      description="試試其他搜尋條件。" characterArt={{ src: './assets/curator.webp' }}
+      description="試試其他搜尋條件。" illustSlot={{ src: './assets/curator.webp' }}
       actions={<Button size="sm" variant="primary">清除篩選</Button>}>
       <small>也可以從收藏紀錄開始瀏覽。</small>
     </EmptyState>
@@ -248,7 +248,7 @@ export function EmptyStateLayouts() {
 
 export function EmptyStateThemeDefaults() {
   const { theme } = useMoeTheme();
-  const custom: Theme = { ...theme, components: { ...theme.components, emptyState: { layout: 'inline', size: 'sm', variant: 'plain', characterArt: null, icon: '⌕' } } };
+  const custom: Theme = { ...theme, components: { ...theme.components, emptyState: { layout: 'inline', size: 'sm', variant: 'plain', illustSlot: null, icon: '⌕' } } };
   return <ThemeProvider theme={custom}>
     <div className="demo-stack">
       <EmptyState title="主題預設" description="找不到作品。" />

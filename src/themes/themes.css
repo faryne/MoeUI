@@ -128,7 +128,7 @@
 [data-moe-owner='gothic-lolita']:is([data-moe-part='checkbox'], [data-moe-part='switch']):is([data-state='checked'], [data-state='indeterminate']):not([data-invalid]) { border-color: var(--moe-ornament); }
 [data-moe-owner='gothic-lolita']:is([data-moe-part='select-item-indicator'], [data-moe-part='empty-state-icon']) { color: var(--moe-ornament); }
 [data-moe-owner='gothic-lolita'][data-moe-part='loading-spinner'] { border-inline-end-color: var(--moe-ornament); }
-[data-moe-owner='gothic-lolita'][data-moe-part='list-item'][data-selected='true'] > [data-moe-part='list-item-layout'] { box-shadow: inset 3px 0 var(--moe-ornament); }
+[data-moe-owner='gothic-lolita'][data-moe-part='list-item'][data-selected='true'] > :where([data-moe-illust-slot-content]) > [data-moe-part='list-item-layout'] { box-shadow: inset 3px 0 var(--moe-ornament); }
 [data-moe-owner='gothic-lolita'][data-moe-part='badge'] { border-radius: .12rem; }
 [data-moe-owner='gothic-lolita']:is([data-moe-part='alert'], [data-moe-part='toast'], [data-moe-part='empty-state']:not([data-variant='plain'])) { border-width: 3px; border-style: double; }
 [data-moe-owner='slice-of-life'][data-moe-part='empty-state'] { border-radius: 1.1rem; }

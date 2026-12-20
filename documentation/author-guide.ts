@@ -63,7 +63,7 @@ export const myTheme = {
 <tr><th>尺寸與密度</th><td><code>--moe-control-height-*, --moe-button-padding-*, --moe-button-font-size-*, --moe-field-padding-*, --moe-field-font-size-*, --moe-card-padding, --moe-card-section-padding, --moe-card-border, --moe-card-shadow, --moe-badge-radius</code></td><td>統一調整控制項大小、卡片外框與內容留白及標籤外觀。</td></tr>
 <tr><th>回饋與載入</th><td><code>--moe-feedback-padding-sm/md/lg, --moe-feedback-on-color, --moe-progress-track, --moe-progress-height-sm/md/lg, --moe-skeleton-color, --moe-toast-width, --moe-toast-offset-block</code></td><td>控制通知密度、進度、佔位和通知區域。</td></tr>
 <tr><th>Portal</th><td><code>--moe-portal-z-index, --moe-dialog-z-index, --moe-select-z-index, --moe-toast-z-index, --moe-menu-z-index, --moe-popover-z-index, --moe-tooltip-z-index</code></td><td>在既有網站調整浮層疊層基準與各別元件。</td></tr>
-<tr><th>立繪與動效</th><td><code>--moe-character-art-width, --moe-stage-offset, --moe-motion, --moe-ease</code></td><td>Dialog 立繪寬度、stage 位移與轉場。</td></tr>
+<tr><th>立繪與動效</th><td><code>--moe-illust-slot-width, --moe-stage-offset, --moe-motion, --moe-ease</code></td><td>Dialog 立繪寬度、stage 位移與轉場。</td></tr>
 </tbody></table></div><p>完整名稱及預設值見 <a href="./theme.html#props">Theme 的 CSS tokens 表</a>，其接受的值見 ${type('ThemeTokens')}。</p>
 <h3>設定優先順序</h3><p>核心 CSS 使用 <code>@layer moe-base</code> 定義預設值。作者可直接在自己的 CSS 設定 tokens，或透過 <code>Theme.tokens</code> 注入 provider 的 inline style。相同 token 在一般 CSS 與 inline style 同時設定時，inline style 優先。<code>ThemeProvider.style</code> 再覆寫 <code>Theme.tokens</code>；個別元件也可在自己的部位設定較局部的值。</p>
 ${codeBox(`[data-moe-theme='my-theme'] {
@@ -72,7 +72,7 @@ ${codeBox(`[data-moe-theme='my-theme'] {
   --moe-card-radius: 1.25rem .35rem;
 }`, 'CSS')}
 <p>複製既有 Theme 定義也是一種起點。變更 <code>id</code> 後，需同步修改或補上 CSS 的主題 selector，因為原本的樣式規則仍綁定原 id。每個 ThemeProvider 會由核心 CSS 定義自身的共用 token 預設值。</p></section>
-<section class="doc-section" id="parts"><h2>使用公開 CSS Parts 與狀態</h2><p>各元件使用 <code>data-moe-part</code> 為可造型的部位命名，例如 button、card-header、dialog-character-art。搭配 <code>data-moe-owner</code>（最近 ThemeProvider 的 id）限定樣式作用範圍，包含巢狀主題與其浮層。若只是自訂主題根容器，使用 <code>data-moe-theme</code>。複製範本改名時，這兩種 selector 都要對應新的 id。</p>
+<section class="doc-section" id="parts"><h2>使用公開 CSS Parts 與狀態</h2><p>各元件使用 <code>data-moe-part</code> 為可造型的部位命名，例如 button、card-header、dialog-illust-slot。搭配 <code>data-moe-owner</code>（最近 ThemeProvider 的 id）限定樣式作用範圍，包含巢狀主題與其浮層。若只是自訂主題根容器，使用 <code>data-moe-theme</code>。複製範本改名時，這兩種 selector 都要對應新的 id。</p>
 ${codeBox(`[data-moe-owner='my-theme'][data-moe-part='button'] {
   border-radius: .75rem .25rem;
 }
@@ -91,40 +91,57 @@ ${codeBox(`[data-moe-owner='my-theme'][data-moe-part='button'] {
 <tr><th>排版</th><td><code>container, stack, grid, gridItem, list</code></td><td>預設寬度、間距、欄數、清單密度或分隔線等。</td></tr>
 <tr><th>外觀預設值</th><td><code>button, iconButton, card</code></td><td>Button、IconButton 的 variant、size；Card 的 variant、padding。實例優先於 Theme 預設值。</td></tr>
 <tr><th>裝飾</th><td><code>decoration</code></td><td>Button、IconButton、Card、ListItem、Field、Input、Textarea、Select、Checkbox、Switch、Badge、Alert、Toast、Loading、EmptyState、Link、Pagination、Avatar、Chip、DropdownMenu、Popover、Tooltip、Breadcrumbs、BottomNavigation、Progress、Skeleton。接受 ReactNode。</td></tr>
-<tr><th>角色立繪</th><td><code>characterArt</code></td><td>${component('card','Card')}、${component('list','List')}、${component('dialog','Dialog')}、${component('alert','Alert')}、${component('toast','Toast')}、${component('loading','Loading')}、${component('empty-state','EmptyState')}、${component('link','Link')}、${component('pagination','Pagination')}、${component('avatar','Avatar')}、${component('chip','Chip')}、${component('dropdown-menu','DropdownMenu')}、${component('popover','Popover')}、${component('tooltip','Tooltip')}、${component('breadcrumbs','Breadcrumbs')}、${component('bottom-navigation','BottomNavigation')}、${component('progress','Progress')}、${component('skeleton','Skeleton')}。</td></tr>
+<tr><th>共通插圖</th><td><code>illustSlot</code></td><td>所有視覺元件家族，含排版、基礎、表單、導覽及回饋元件。各元件頁面列出適用根節點、子部件與公開 parts。</td></tr>
 <tr><th>內部標記</th><td><code>indicator, itemIndicator, checkedIndicator, indeterminateIndicator, thumb, icon</code></td><td>Select、Checkbox、Switch、Badge、Loading、Alert、Toast、EmptyState 提供各自的標記或圖示欄位。</td></tr>
 <tr><th>版型與標籤</th><td><code>tabs.layout, tabs.renderLabel, dialog.presentation</code></td><td>Tabs 橫向／rail 排列、分類標籤渲染；Dialog standard／stage 版型。</td></tr></tbody></table></div>
-<h3>角色立繪</h3><p>${type('CharacterArt')} 包含 <code>src</code>、選用的 <code>alt</code> 與 <code>label</code>。<code>src</code> 可使用匯入的 WebP/PNG 或 URL，建議使用透明底立繪。純裝飾圖可令 alt 為空字串；重要資訊應有等價文字。${type('DialogCharacterArt')} 額外接受 <code>side: 'left' | 'right'</code>；實例 side 優先，其次為主題立繪的 side，最後為 right。Dialog 版型透過 <code>presentation</code> 設定。立繪寬度可由 token 與公開部位 CSS 調整；其他元件的立繪樣式依各自公開 parts 自訂。Link、Pagination、Avatar、Chip、DropdownMenu、Popover、Tooltip、Breadcrumbs、BottomNavigation、Progress、Skeleton 共用 CharacterArt 結構及 undefined／null 規則，各自提供 <code>*-character-art</code> 公開部位與 <code>--moe-*-character-art-size</code> token。Avatar 的主要頭像裁切區域與角色插槽分開，可獨立定位角色，不影響頭像讀取或替代內容。</p>
+<h3>共通插圖 IllustSlot</h3><p>所有視覺元件家族可透過 ${type('IllustSlotInput')} 配置插圖。素材欄位及呈現分別參考 ${type('IllustSlot')} 與 ${type('IllustSlotPresentation')}。支援 flow、overlay、background、stage、slot、anchor 六種模式。undefined 沿用 Theme，null 清空，單一物件合併第一層，陣列覆寫整組；presentation 與 responsive 可單獨覆寫。背景、平鋪及遮罩視為裝飾。公開 CSS 部位為 <code>*-illust-slot</code>，搭配 <code>data-illust-slot-mode</code>。<a href="./character-art-review.html">19 種呈現方式 review</a>。</p>
+<p>slot 專用 target 包含 Alert、Toast、EmptyState、Badge、IconButton 的 icon，Loading、Checkbox 的 indicator，Button、Input 的 leading/trailing。anchor 支援 Progress 的 progress-value、Pagination 的 current-page、BottomNavigation 的 active-item。不支援 target 的元件會回退至行內或角落呈現。Tabs 的 asChild 需由自訂根元件繪製其插圖。原生控制項的主圖、文字與可操作區域依然由元件管理。</p>
 ${codeBox(`import guide from './assets/guide.webp';
 import type { Theme } from 'moe-ui';
 
-const characterArt = { src: guide, alt: '觀星館員' };
+const illustSlot = { src: guide, alt: '觀星館員' };
 const myTheme: Theme = {
   id: 'my-theme', label: 'My Theme',
   components: {
-    dialog: { characterArt: { ...characterArt, side: 'left' }, presentation: 'standard' },
-    list: { characterArt, density: 'compact', divider: true },
-    link: { characterArt, underline: 'hover' },
-    pagination: { characterArt, size: 'sm' },
-    avatar: { characterArt, size: 64 },
-    chip: { characterArt, size: 'sm' },
-    dropdownMenu: { characterArt },
-    popover: { characterArt, showArrow: true },
-    tooltip: { characterArt },
-    breadcrumbs: { characterArt, separator: '›' },
-    bottomNavigation: { characterArt },
-    bottomNavigationItem: { characterArt: null },
-    progress: { characterArt, variant: 'linear', showValue: true },
-    skeleton: { animation: 'wave', characterArt },
+    dialog: { illustSlot: { ...illustSlot, presentation: { mode: 'flow', layout: 'side', anchor: 'left-center' } }, presentation: 'standard' },
+    list: { illustSlot, density: 'compact', divider: true },
+    link: { illustSlot, underline: 'hover' },
+    pagination: { illustSlot, size: 'sm' },
+    avatar: { illustSlot, size: 64 },
+    chip: { illustSlot, size: 'sm' },
+    dropdownMenu: { illustSlot },
+    popover: { illustSlot, showArrow: true },
+    tooltip: { illustSlot },
+    breadcrumbs: { illustSlot, separator: '›' },
+    bottomNavigation: { illustSlot },
+    bottomNavigationItem: { illustSlot: null },
+    progress: { illustSlot, variant: 'linear', showValue: true },
+    skeleton: { animation: 'wave', illustSlot },
     alert: { variant: 'outlined', size: 'sm' },
-    loading: { layout: 'inline', size: 'sm', characterArt },
-    emptyState: { layout: 'inline', variant: 'plain', characterArt },
-    toast: { variant: 'soft', size: 'sm', characterArt },
+    loading: { layout: 'inline', size: 'sm', illustSlot },
+    emptyState: { layout: 'inline', variant: 'plain', illustSlot },
+    toast: { variant: 'soft', size: 'sm', illustSlot },
     toastViewport: { position: 'bottom-end', width: '22rem' },
     button: { decoration: <span>✦</span> },
   },
 };`, 'TSX')}
-<h3>實例覆寫與清空</h3><p>一般插槽在 prop 為 <code>undefined</code> 時使用目前 Theme 的預設值；提供新值即可覆寫，<code>null</code> 可清空支援此值的 characterArt 或 decoration。IconButton 若未設定自己的 decoration，還會使用 Button 的預設 decoration。Alert、Toast、EmptyState 的角色立繪優先於 icon；Loading 依序使用角色、indicator 或預設 spinner。Decoration 為純裝飾區域，使用 aria-hidden、inert，互動操作應透過元件的內容或 actions 等正常插槽提供。 若主題使用 decoration 繪製按鈕底色或外框，請為實例清空或替換該插槽時提供可辨識的 CSS 底色與邊框。</p>
+<h3>自訂元件共用機制</h3><p>使用 <code>resolveIllustSlot</code> 接收實例屬性與 Theme 預設值，再將 <code>art.host(style)</code> 展開至元件根節點，透過 <code>IllustSlotFrame</code> 繪製內容與插圖。可利用 ComponentThemeMap module augmentation 加入自訂元件的預設值。</p>
+<pre><code>import { resolveIllustSlot, IllustSlotFrame, useMoePart, type IllustSlotProps } from 'moe-ui';
+
+function WorkHeader({ illustSlot }: IllustSlotProps) {
+  const art = resolveIllustSlot({ illustSlot }, undefined, {
+    defaultPresentation: { mode: 'background', opacity: .15 },
+    defaultSize: '6rem'
+  });
+  const part = useMoePart('work-header');
+  return &lt;section {...part} {...art.host()}&gt;
+    &lt;IllustSlotFrame art={art} part="work-header-illust-slot"&gt;
+      &lt;h2&gt;推薦作品&lt;/h2&gt;
+    &lt;/IllustSlotFrame&gt;
+  &lt;/section&gt;;
+}</code></pre>
+<p>原本的 characterArt、CharacterArt、DialogCharacterArt 仍接受相容輸入。CSS 公開 part 及尺寸 token 已使用 <code>illust-slot</code> 命名，外部 Theme 需將舊 <code>*-character-art</code> selectors 與 tokens 更新。直接子節點 selectors 若涉及通用內容容器，加入 <code>[data-moe-illust-slot-content]</code> 路徑；該容器在無須占位時使用 display: contents。</p>
+<h3>實例覆寫與清空</h3><p>一般插槽在 prop 為 <code>undefined</code> 時使用目前 Theme 的預設值；提供新值即可覆寫，<code>null</code> 可清空支援此值的 illustSlot 或 decoration。IconButton 若未設定自己的 decoration，還會使用 Button 的預設 decoration。指定 slot 模式可替換對應圖示或指示器，其他模式保留原本的回饋內容。Decoration 為純裝飾區域，使用 aria-hidden、inert，互動操作應透過元件的內容或 actions 等正常插槽提供。 若主題使用 decoration 繪製按鈕底色或外框，請為實例清空或替換該插槽時提供可辨識的 CSS 底色與邊框。</p>
 <p>Tabs 的 ${type('TabOption')} 會提供給 <code>renderLabel</code>；若 Trigger 已指定 children，會直接使用 children。請確保標籤的文字及可存取名稱清楚。</p>
 ${example(['TemplateOverrides', '預設角色、替換角色與清空', '選擇任一模式，再開啟 Dialog，觀察 List 的立繪、Dialog 的立繪及其位置，以及按鈕裝飾。'])}</section>
 <section class="doc-section" id="scope"><h2>同頁多套 Theme、巢狀 Theme 與 Portal</h2><p>ThemeProvider 會建立自己的 data-moe-theme 容器；Moe UI 元件讀取最近的 ThemeProvider，所以同頁可以載入數個主題。Dialog、Select、Toast、DropdownMenu、Popover 與 Tooltip 的浮層也會掛載在對應的主題範圍，維持正確 tokens、parts 與角色預設值。切換 theme prop 時可保留原本 React 元件的狀態。</p>

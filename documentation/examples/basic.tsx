@@ -72,7 +72,7 @@ export function CardActions() {
 }
 
 export function CardCharacterArt() {
-  return <Card characterArt={{ src: './assets/curator.webp' }}>
+  return <Card illustSlot={{ src: './assets/curator.webp' }}>
     <Card.Header><strong>觀星館的新作品</strong></Card.Header>
     <Card.Body><p>今晚一起觀察星空吧。</p><Button size="sm">查看收藏</Button></Card.Body>
   </Card>;
@@ -134,7 +134,7 @@ export function DialogDefault() {
 export function DialogCharacterArt() {
   return <Dialog.Root>
     <Dialog.Trigger asChild><Button>開啟自訂角色 Dialog</Button></Dialog.Trigger>
-    <Dialog.Content characterArt={{ src: './assets/curator.webp', alt: '觀星館員', side: 'left' }} presentation="stage">
+    <Dialog.Content illustSlot={{ src: './assets/curator.webp', alt: '觀星館員', presentation: { mode: 'flow', layout: 'side', anchor: 'left-center' } }} presentation="stage">
       <Dialog.Title>觀星紀錄</Dialog.Title>
       <Dialog.Description>這個實例使用獨立的立繪與舞台版型。</Dialog.Description>
       <Field label="觀測地點"><Input defaultValue="星見丘" /></Field>
@@ -146,7 +146,7 @@ export function DialogCharacterArt() {
 export function DialogPlain() {
   return <Dialog.Root>
     <Dialog.Trigger asChild><Button variant="destructive">移除作品</Button></Dialog.Trigger>
-    <Dialog.Content characterArt={null} presentation="standard">
+    <Dialog.Content illustSlot={null} presentation="standard">
       <Dialog.Title>移除收藏？</Dialog.Title>
       <Dialog.Description>這個 Dialog 使用純文字版型。</Dialog.Description>
       <Dialog.Actions><Dialog.Close asChild><Button>保留</Button></Dialog.Close>

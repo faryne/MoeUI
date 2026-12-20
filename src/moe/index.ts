@@ -1,5 +1,8 @@
+export { resolveIllustSlot } from './illustSlot.js';
+export { IllustSlotFrame, IllustSlotLayers } from './components/IllustSlot.js';
+export type { IllustSlot, IllustSlotProps, IllustSlotInput, IllustSlotOverride, IllustSlotMode, IllustSlotAnchor, IllustSlotAppearance, IllustSlotPresentation, IllustSlotHostOptions, IllustSlotResolution, CharacterArt, CharacterArtSide, DialogCharacterArt } from './illustSlot.js';
 export { ThemeProvider, baseTheme, useMoeTheme, useMoePart } from './theme.js';
-export type { Theme, ThemeTokens, ThemeProviderProps, ThemeProviderMode, ComponentThemeMap, CharacterArt, CharacterArtSide, DialogCharacterArt, DialogPresentation, TabOption } from './theme.js';
+export type { Theme, ThemeTokens, ThemeProviderProps, ThemeProviderMode, ComponentThemeMap, DialogPresentation, TabOption } from './theme.js';
 export type { ActionElementProps } from './components/ActionElement.js';
 export { Button } from './components/Button.js';
 export type { ButtonProps, ButtonOptions, ButtonVariant, ButtonSize } from './components/Button.js';

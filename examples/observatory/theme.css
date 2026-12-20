@@ -23,7 +23,7 @@
   --moe-cover-radius: 1.3rem .1rem 1.3rem .1rem;
   --moe-control-radius: .3rem;
   --moe-dialog-radius: 2rem .35rem 2rem .35rem;
-  --moe-character-art-width: 38%;
+  --moe-illust-slot-width: 38%;
   --moe-ornament: #eac37c;
   --moe-status: #344366;
   background-image: radial-gradient(ellipse at 70% -15%, #415783aa, transparent 55%), radial-gradient(#dce2ff35 1px, transparent 1.7px), radial-gradient(#eac37c60 1px, transparent 1.6px);
@@ -51,6 +51,6 @@
 [data-moe-owner='observatory'][data-moe-part='button'][data-variant='primary']:hover:not([data-disabled]) { background: #f0d39c; }
 [data-moe-owner='observatory'][data-moe-part='tab'][aria-selected='true'] { color: var(--moe-accent); }
 [data-moe-owner='observatory'][data-moe-part='dialog'] { border: 1px solid #b79a65; }
-[data-moe-owner='observatory'][data-moe-part='dialog-character-art'] {
+[data-moe-owner='observatory'][data-moe-part='dialog-illust-slot'] {
   background: radial-gradient(ellipse at 55% 55%, #9dc0ef3d, transparent 69%);
 }

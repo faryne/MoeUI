@@ -1,11 +1,11 @@
+import { resolveIllustSlot, type IllustSlotProps } from '../illustSlot.js';
+import { IllustSlotFrame, IllustSlotLayers } from './IllustSlot.js';
 import type { ComponentPropsWithRef, ReactElement, ReactNode } from 'react';
 import * as Primitive from '@radix-ui/react-tooltip';
-import { useMoePart, useMoeTheme, type CharacterArt } from '../theme.js';
-import { CharacterArtSlot } from './CharacterArtSlot.js';
+import { useMoePart, useMoeTheme } from '../theme.js';
 import { Decoration } from './Decoration.js';
 
-export interface TooltipOptions {
-  characterArt?: CharacterArt | null;
+export interface TooltipOptions extends IllustSlotProps {
   decoration?: ReactNode;
   showArrow?: boolean;
 }
@@ -24,20 +24,22 @@ function Trigger(props: TooltipTriggerProps) {
   return <Primitive.Trigger {...props} {...useMoePart('tooltip-trigger')} data-moe-tooltip-trigger="" />;
 }
 
-function Content({ characterArt, decoration, showArrow, children, sideOffset = 6, collisionPadding = 8, ...props }: TooltipContentProps) {
+function Content({ illustSlot, characterArt, decoration, showArrow, children, sideOffset = 6, collisionPadding = 8, ...props }: TooltipContentProps) {
   const { theme, portal } = useMoeTheme();
   const defaults = theme.components?.tooltip;
   const part = useMoePart('tooltip');
   const body = useMoePart('tooltip-body');
   const arrow = useMoePart('tooltip-arrow');
-  const art = characterArt === undefined ? defaults?.characterArt : characterArt;
+  const art = resolveIllustSlot({illustSlot, characterArt}, defaults, { preserveLegacy: true, inline: true, defaultSize: '2rem' });
   if (!portal) return null;
   return <Primitive.Portal container={portal}>
-    <Primitive.Content {...props} {...part} sideOffset={sideOffset} collisionPadding={collisionPadding} data-has-character-art={Boolean(art)}>
-      <CharacterArtSlot part="tooltip-character-art" art={art} />
+    <Primitive.Content {...props} {...part} sideOffset={sideOffset} collisionPadding={collisionPadding} {...art.host(props.style)}>
+    <IllustSlotFrame art={art} part="tooltip-illust-slot">
+      <IllustSlotLayers kind="legacy" part="tooltip-illust-slot" art={art} />
       <span {...body}>{children}</span>
       <Decoration part="tooltip-decoration">{decoration === undefined ? defaults?.decoration : decoration}</Decoration>
       {(showArrow ?? defaults?.showArrow ?? true) && <Primitive.Arrow {...arrow} />}
+    </IllustSlotFrame>
     </Primitive.Content>
   </Primitive.Portal>;
 }

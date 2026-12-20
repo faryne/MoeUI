@@ -1,11 +1,11 @@
+import { resolveIllustSlot, type IllustSlotProps } from '../illustSlot.js';
+import { IllustSlotLayers } from './IllustSlot.js';
 import type { ComponentPropsWithRef, ReactNode } from 'react';
 import * as Primitive from '@radix-ui/react-dropdown-menu';
-import { useMoePart, useMoeTheme, type CharacterArt } from '../theme.js';
-import { CharacterArtSlot } from './CharacterArtSlot.js';
+import { useMoePart, useMoeTheme } from '../theme.js';
 import { Decoration } from './Decoration.js';
 
-export interface DropdownMenuOptions {
-  characterArt?: CharacterArt | null;
+export interface DropdownMenuOptions extends IllustSlotProps {
   decoration?: ReactNode;
   showArrow?: boolean;
 }
@@ -28,30 +28,31 @@ function Trigger(props: DropdownMenuTriggerProps) {
   return <Primitive.Trigger {...props} {...useMoePart('dropdown-menu-trigger')} data-moe-dropdown-menu-trigger="" />;
 }
 
-function MenuLayout({ children, characterArt, decoration, showArrow }: DropdownMenuOptions & { children: ReactNode }) {
+function MenuLayout({ children, illustSlot, characterArt, decoration, showArrow }: DropdownMenuOptions & { children: ReactNode }) {
   const { theme } = useMoeTheme();
   const defaults = theme.components?.dropdownMenu;
-  const art = characterArt === undefined ? defaults?.characterArt : characterArt;
+  const art = resolveIllustSlot({illustSlot, characterArt}, defaults, { preserveLegacy: true, nativeBody: true, defaultSize: '3.75rem' });
   const layout = useMoePart('dropdown-menu-layout');
   const items = useMoePart('dropdown-menu-items');
   const arrow = useMoePart('dropdown-menu-arrow');
   return <>
-    <div {...layout} data-has-character-art={Boolean(art)}>
-      <CharacterArtSlot part="dropdown-menu-character-art" art={art} />
-      <div {...items} role="presentation">{children}</div>
+    <div {...layout} {...art.host()}>
+      <IllustSlotLayers kind="legacy" part="dropdown-menu-illust-slot" art={art} />
+      <div {...items} role="presentation" data-moe-illust-slot-content="" data-illust-slot-native-body="">{children}</div>
+      <IllustSlotLayers part="dropdown-menu-illust-slot" art={art} />
     </div>
     <Decoration part="dropdown-menu-decoration">{decoration === undefined ? defaults?.decoration : decoration}</Decoration>
     {(showArrow ?? defaults?.showArrow ?? false) && <Primitive.Arrow {...arrow} />}
   </>;
 }
 
-function Content({ characterArt, decoration, showArrow, children, sideOffset = 5, align = 'start', collisionPadding = 8, ...props }: DropdownMenuContentProps) {
+function Content({ illustSlot, characterArt, decoration, showArrow, children, sideOffset = 5, align = 'start', collisionPadding = 8, ...props }: DropdownMenuContentProps) {
   const { portal } = useMoeTheme();
   const part = useMoePart('dropdown-menu');
   if (!portal) return null;
   return <Primitive.Portal container={portal}>
     <Primitive.Content {...props} {...part} sideOffset={sideOffset} align={align} collisionPadding={collisionPadding}>
-      <MenuLayout characterArt={characterArt} decoration={decoration} showArrow={showArrow}>{children}</MenuLayout>
+      <MenuLayout illustSlot={illustSlot} characterArt={characterArt} decoration={decoration} showArrow={showArrow}>{children}</MenuLayout>
     </Primitive.Content>
   </Primitive.Portal>;
 }
@@ -93,13 +94,13 @@ function SubTrigger(props: DropdownMenuSubTriggerProps) {
   return <Primitive.SubTrigger {...props} {...useMoePart('dropdown-menu-item')} data-item-kind="submenu" />;
 }
 
-function SubContent({ characterArt, decoration, showArrow, children, sideOffset = 5, collisionPadding = 8, ...props }: DropdownMenuSubContentProps) {
+function SubContent({ illustSlot, characterArt, decoration, showArrow, children, sideOffset = 5, collisionPadding = 8, ...props }: DropdownMenuSubContentProps) {
   const { portal } = useMoeTheme();
   const part = useMoePart('dropdown-menu');
   if (!portal) return null;
   return <Primitive.Portal container={portal}>
     <Primitive.SubContent {...props} {...part} data-submenu="" sideOffset={sideOffset} collisionPadding={collisionPadding}>
-      <MenuLayout characterArt={characterArt} decoration={decoration} showArrow={showArrow}>{children}</MenuLayout>
+      <MenuLayout illustSlot={illustSlot} characterArt={characterArt} decoration={decoration} showArrow={showArrow}>{children}</MenuLayout>
     </Primitive.SubContent>
   </Primitive.Portal>;
 }

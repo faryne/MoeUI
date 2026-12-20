@@ -24,7 +24,7 @@
   --moe-cover-radius: 1.12rem .2rem 1.12rem .2rem;
   --moe-control-radius: .3rem;
   --moe-dialog-radius: 1.9rem .4rem 1.9rem .4rem;
-  --moe-character-art-width: 39%;
+  --moe-illust-slot-width: 39%;
   --moe-ornament: #e8c98d;
   --moe-status: #2d484d;
   background-image: radial-gradient(ellipse at 70% 0%, #264c57 0%, transparent 55%), radial-gradient(#d2e3e735 1px, transparent 1.7px), radial-gradient(#eac37c70 1px, transparent 1.6px);
@@ -143,7 +143,7 @@
   z-index: 1;
 }
 [data-moe-owner='observatory-stage'][data-moe-part='tab'][aria-selected='true'] .stage-tab-star { color: #f2cf8a; }
-[data-moe-owner='observatory-stage'][data-moe-part='tabs'][data-layout='vertical'] > [data-moe-part='tab-list'] > [data-moe-part='tab'][aria-selected='true']::after {
+[data-moe-owner='observatory-stage'][data-moe-part='tabs'][data-layout='vertical'] > :where([data-moe-illust-slot-content]) > [data-moe-part='tab-list'] > :where([data-moe-illust-slot-content]) > [data-moe-part='tab'][aria-selected='true']::after {
   position: absolute;
   top: calc(50% - .35rem);
   right: -.4rem;
@@ -155,22 +155,22 @@
   content: '';
   pointer-events: none;
 }
-[data-moe-owner='observatory-stage'][data-moe-part='tabs'][data-layout='horizontal'] > [data-moe-part='tab-list'] {
+[data-moe-owner='observatory-stage'][data-moe-part='tabs'][data-layout='horizontal'] > :where([data-moe-illust-slot-content]) > [data-moe-part='tab-list'] {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
   gap: .35rem;
 }
-[data-moe-owner='observatory-stage'][data-moe-part='tabs'][data-layout='horizontal'] > [data-moe-part='tab-list'] > [data-moe-part='tab'] { padding: .48rem; }
-[data-moe-owner='observatory-stage'][data-moe-part='tabs'][data-layout='horizontal'] > [data-moe-part='tab-list'] > [data-moe-part='tab'] .stage-tab-label { grid-template-columns: minmax(0, 1fr) auto; gap: .25rem; }
-[data-moe-owner='observatory-stage'][data-moe-part='tabs'][data-layout='horizontal'] > [data-moe-part='tab-list'] > [data-moe-part='tab'] .stage-tab-star { display: none; }
+[data-moe-owner='observatory-stage'][data-moe-part='tabs'][data-layout='horizontal'] > :where([data-moe-illust-slot-content]) > [data-moe-part='tab-list'] > :where([data-moe-illust-slot-content]) > [data-moe-part='tab'] { padding: .48rem; }
+[data-moe-owner='observatory-stage'][data-moe-part='tabs'][data-layout='horizontal'] > :where([data-moe-illust-slot-content]) > [data-moe-part='tab-list'] > :where([data-moe-illust-slot-content]) > [data-moe-part='tab'] .stage-tab-label { grid-template-columns: minmax(0, 1fr) auto; gap: .25rem; }
+[data-moe-owner='observatory-stage'][data-moe-part='tabs'][data-layout='horizontal'] > :where([data-moe-illust-slot-content]) > [data-moe-part='tab-list'] > :where([data-moe-illust-slot-content]) > [data-moe-part='tab'] .stage-tab-star { display: none; }
 
 [data-moe-owner='observatory-stage'][data-moe-part='dialog'] {
   border: 2px solid #cfaf7a;
   background: radial-gradient(ellipse at 28% 100%, #284955, transparent 68%), #1c2b40;
   box-shadow: inset 0 0 0 5px #132337, inset 0 0 0 6px #5c7c7e, 0 24px 56px #030810a0;
 }
-[data-moe-owner='observatory-stage'][data-moe-part='dialog-character-art'] {
+[data-moe-owner='observatory-stage'][data-moe-part='dialog-illust-slot'] {
   background: radial-gradient(ellipse at 50% 70%, #97cec62b, transparent 66%);
   filter: drop-shadow(0 .45rem .6rem #09132370);
 }
@@ -190,12 +190,12 @@
 }
 [data-moe-owner='observatory-stage'][data-moe-part='loading-indicator'] { animation: moe-spin 1.3s linear infinite; }
 @media (min-width: 54rem) and (min-height: 38rem) {
-  [data-moe-owner='observatory-stage'][data-moe-part='dialog-character-art'] img {
+  [data-moe-owner='observatory-stage'][data-moe-part='dialog-illust-slot'] img {
     width: 108%;
     max-width: none;
     margin-inline: -4%;
   }
-  [data-moe-owner='observatory-stage'][data-moe-part='dialog-character-art']::before {
+  [data-moe-owner='observatory-stage'][data-moe-part='dialog-illust-slot']::before {
     position: absolute;
     inset: 6% 5% 10%;
     z-index: -1;
@@ -209,7 +209,7 @@
 
 /* 以公開 parts 與 spacing tokens 客製化排版和清單。 */
 [data-moe-theme='observatory-stage'] { --moe-space-sm: .65rem; --moe-space-md: 1.15rem; --moe-space-lg: 1.75rem; }
-[data-moe-owner='observatory-stage'][data-moe-part='list-item'][data-selected='true'] > [data-moe-part='list-item-layout'] {
+[data-moe-owner='observatory-stage'][data-moe-part='list-item'][data-selected='true'] > :where([data-moe-illust-slot-content]) > [data-moe-part='list-item-layout'] {
   border-radius: .8rem .2rem .8rem .2rem;
   box-shadow: inset 0 0 0 2px #c2ab7d80, inset 4px 0 var(--moe-accent);
 }

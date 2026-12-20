@@ -35,7 +35,7 @@ export function ThemeExtensionExample() {
           <p>獨立的 Tea time 主題與自訂作品卡角標。</p>
           <Dialog.Root>
             <Dialog.Trigger asChild><Button variant="primary">開啟 Tea time Dialog</Button></Dialog.Trigger>
-            <Dialog.Content characterArt={null} closeLabel="關閉視窗">
+            <Dialog.Content illustSlot={null} closeLabel="關閉視窗">
               <Dialog.Title>Tea time</Dialog.Title>
               <Dialog.Description>此視窗使用內層 ThemeProvider 的 tokens。</Dialog.Description>
               <Dialog.Actions><Dialog.Close asChild><Button>關閉</Button></Dialog.Close></Dialog.Actions>

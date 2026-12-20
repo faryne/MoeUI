@@ -1,11 +1,11 @@
+import { resolveIllustSlot, type IllustSlotProps } from '../illustSlot.js';
+import { IllustSlotFrame, IllustSlotLayers } from './IllustSlot.js';
 import type { ComponentPropsWithRef, ReactNode } from 'react';
 import * as Primitive from '@radix-ui/react-popover';
-import { useMoePart, useMoeTheme, type CharacterArt } from '../theme.js';
-import { CharacterArtSlot } from './CharacterArtSlot.js';
+import { useMoePart, useMoeTheme } from '../theme.js';
 import { Decoration } from './Decoration.js';
 
-export interface PopoverOptions {
-  characterArt?: CharacterArt | null;
+export interface PopoverOptions extends IllustSlotProps {
   decoration?: ReactNode;
   showArrow?: boolean;
 }
@@ -24,23 +24,25 @@ function Close(props: PopoverCloseProps) {
   return <Primitive.Close {...props} {...useMoePart('popover-close')} data-moe-popover-close="" />;
 }
 
-function Content({ characterArt, decoration, showArrow, children, sideOffset = 6, collisionPadding = 8, ...props }: PopoverContentProps) {
+function Content({ illustSlot, characterArt, decoration, showArrow, children, sideOffset = 6, collisionPadding = 8, ...props }: PopoverContentProps) {
   const { theme, portal } = useMoeTheme();
   const defaults = theme.components?.popover;
   const part = useMoePart('popover');
   const layout = useMoePart('popover-layout');
   const body = useMoePart('popover-body');
   const arrow = useMoePart('popover-arrow');
-  const art = characterArt === undefined ? defaults?.characterArt : characterArt;
+  const art = resolveIllustSlot({illustSlot, characterArt}, defaults, { preserveLegacy: true, defaultSize: '4rem' });
   if (!portal) return null;
   return <Primitive.Portal container={portal}>
-    <Primitive.Content {...props} {...part} sideOffset={sideOffset} collisionPadding={collisionPadding} data-has-character-art={Boolean(art)}>
+    <Primitive.Content {...props} {...part} sideOffset={sideOffset} collisionPadding={collisionPadding} {...art.host(props.style)}>
+    <IllustSlotFrame art={art} part="popover-illust-slot">
       <div {...layout}>
         <div {...body}>{children}</div>
-        <CharacterArtSlot part="popover-character-art" art={art} />
+        <IllustSlotLayers kind="legacy" part="popover-illust-slot" art={art} />
       </div>
       <Decoration part="popover-decoration">{decoration === undefined ? defaults?.decoration : decoration}</Decoration>
       {(showArrow ?? defaults?.showArrow ?? true) && <Primitive.Arrow {...arrow} />}
+    </IllustSlotFrame>
     </Primitive.Content>
   </Primitive.Portal>;
 }

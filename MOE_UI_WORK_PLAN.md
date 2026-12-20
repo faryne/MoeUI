@@ -132,7 +132,7 @@ M4 選定 galgame.tv，以本機唯讀 preview 在既有 React／MUI 網站導�
 | M5b（已完成） | Link、Pagination、Avatar、Chip，四個元件共用 characterArt 插槽語意 |
 | M5c（已完成） | DropdownMenu、Popover、Tooltip、Breadcrumbs、BottomNavigation，使用共通角色插槽語意 |
 | M5d（已完成） | Progress、Skeleton、Loading、Alert、EmptyState、Toast 的實作及 API 改善 |
-| M5e（review 已產生） | [characterArt 呈現方式設計](./MOE_UI_CHARACTER_ART_PLAN.md)、共通機制，以及整體文件與實際導入驗收 |
+| M5e（已實作 IllustSlot） | [IllustSlot 呈現方式設計](./MOE_UI_CHARACTER_ART_PLAN.md)、共通機制，以及整體文件與實際導入驗收 |
 
 ### M5a 驗收紀錄
 
@@ -190,3 +190,11 @@ M1 實作入口、試用步驟和路線比較見 [M1 spike 紀錄](./M1_SPIKE.md
 | 使用情境 | 篩選能得到有資料及空清單兩種結果。編輯會展示欄位錯誤，修正後成功更新卡片。模擬載入錯誤後可重試。關閉裝飾與角色圖後重跑同流程 |
 
 最後一列先由 M1 覆蓋篩選與編輯主路徑，其他狀態在 M2/M3 補齊。M2a–M2c 完成矩陣中的基礎與回饋元件，M2d 補齊排版與清單元件，M3 完成 Showcase 和作品清單，整理安裝方式、元件範例及驗收結果。M4 再挑一個既有 side project 於非正式分支試用，據導入成本決定發佈方式。
+
+### M5e 共通插圖機制
+
+- API 改為 illustSlot，保留 characterArt 相容輸入及舊型別，CSS 部位與 token 改用 illust-slot。
+- 六種呈現模式、Theme 與實例合併、responsive 隱藏及恢復、單張及多圖層；提供自訂元件共用解析與圖層工具。
+- 32 個元件／Theme 頁面加入模式切換範例，Card 包含 17 種實際配置及獨立多圖層試驗；共用型別集中於 types 文件。
+- 驗收：64 組新版互動範例（桌面與 360px）、六套 Theme 的多圖層與響應式 stage、17 種 Card 設定的雙尺寸、原作品清單新增／編輯／刪除及回饋元件回歸、獨立 consumer tarball 安裝與建置。
+- galgame.tv preview 使用既有品牌角色素材，實際導覽、分頁、篩選、通知、載入與空結果等情境使用 flow、overlay、background、slot；原版切換比對 1280／390／360／320px 的主區、網格、卡片與 Header 尺寸，均維持一致。

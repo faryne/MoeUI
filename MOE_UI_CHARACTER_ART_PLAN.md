@@ -1,8 +1,8 @@
-# CharacterArt 呈現方式 review
+# IllustSlot 呈現方式 review
 
 2026-12-20 · M5e 設計試驗
 
-[互動比較頁](./docs/character-art-review.html) 包含 19 組呈現方式以及可調整錨點、尺寸、透明度、位移、露出比例、旋轉、裁切和遮罩的試驗區。可使用六套現有 Theme、三個既有角色素材或本機圖片，切換 Dialog／Card／Alert／Pagination 樣品與 320px 窄容器。樣品中的表單、收藏操作及分頁可正常操作。此頁的 TSX 為 API 設計草稿，現行套件的 CharacterArt 定義仍依正式型別文件。
+[互動比較頁](./docs/character-art-review.html) 包含 19 組呈現方式以及可調整錨點、尺寸、透明度、位移、露出比例、旋轉、裁切和遮罩的試驗區。可使用六套現有 Theme、三個既有角色素材或本機圖片，切換 Dialog／Card／Alert／Pagination 樣品與 320px 窄容器。樣品中的表單、收藏操作及分頁可正常操作。此頁的 TSX 為 API 設計草稿，正式 API 使用 IllustSlot，型別與互動範例見 [共用型別](./docs/types.html#type-IllustSlot) 與 [實際元件呈現試驗](./docs/card.html#IllustSlotGallery)。
 
 ## 1. 可行呈現方式
 
@@ -21,13 +21,13 @@
 
 角色是否出現、素材依不同狀態切換、GIF／WebP 動效、Hover／Focus 顯示及 reduced-motion，屬於獨立於呈現模式的配置。頁面級固定、Sticky 看板娘可由 Container／ThemeProvider surface 或明確的獨立角色容器承接；Portal 浮層仍需受到視窗碰撞及 safe-area 約束。
 
-## 2. 共通 API 草稿
+## 2. 共通 API
 
-保留已公開的 `src`、`alt`、`label`，將版型集中於 `characterArt.presentation`。位置、尺寸、透明度等設定相依於角色素材，可從 Theme 預設值取得並由單一實例覆寫。
+保留已公開的 `src`、`alt`、`label`，將版型集中於 `illustSlot.presentation`。位置、尺寸、透明度等設定相依於角色素材，可從 Theme 預設值取得並由單一實例覆寫。
 
 ```tsx
 <Dialog.Content
-  characterArt={{
+  illustSlot={{
     src: guide,
     alt: '',
     presentation: {
@@ -44,7 +44,7 @@
 </Dialog.Content>
 
 <Card
-  characterArt={{
+  illustSlot={{
     src: guide,
     presentation: {
       mode: 'overlay',
@@ -80,12 +80,12 @@
 
 ### 預設與覆寫
 
-1. `characterArt={undefined}` 沿用 Theme；`characterArt={null}` 明確清除整組角色。
+1. `illustSlot={undefined}` 沿用 Theme；`illustSlot={null}` 明確清除整組角色。
 2. 實例替換 `src` 時，未指定的 presentation 沿用該元件的 Theme 呈現配置；新素材的 alt／label 由實例提供，避免沿用另一張圖的替代文字。
 3. 允許僅覆寫 presentation，來源由 Theme 提供；若沒有有效 src，角色圖層不渲染。
 4. `presentation: null` 可清除 Theme 的呈現覆寫並回到元件預設版型。切換 mode 時採用新模式的適用預設值，只合併語意一致的共通屬性。
 5. 保留現有 DialogCharacterArt.side 作為相容輸入，正規化成 flow 的錨點；Dialog stage 既有呼叫方式亦須兼容。各元件在省略 presentation 時使用目前的呈現方式。
-6. 多層配置可探索 `characterArt?: CharacterArt | readonly CharacterArt[] | null`。顯式陣列覆寫整組，確認需求後再決定是否支援具識別的單層合併。
+6. 多層配置使用 `illustSlot?: IllustSlotInput | null`。顯式陣列覆寫整組，單一物件合併第一層並保留其餘圖層。具識別的單層合併可於後續擴充。
 
 ### 響應式及可及性
 
@@ -93,7 +93,7 @@ Responsive 的既有斷點可用於尺寸、位置、顯示與 mode 切換，例
 
 ## 3. 元件支援範圍
 
-所有視覺元件均提供 characterArt 的選用配置。各元件依自身結構提供適用的 mode、預設配置及錨點，使用者可透過公開 CSS 部位延伸樣式。
+所有視覺元件家族均提供 illustSlot 的選用配置。各元件依自身結構提供適用的 mode、預設配置及錨點，使用者可透過公開 CSS 部位延伸樣式。
 
 | 元件家族 | 優先通用呈現 | 特定配置及限制 |
 | --- | --- | --- |
@@ -110,9 +110,16 @@ Responsive 的既有斷點可用於尺寸、位置、顯示與 mode 切換，例
 
 | 工作 | 完成條件 |
 | --- | --- |
-| 共通設定與圖層 | 定義 CharacterArtPresentation、覆寫規則、公開 CSS parts；先驗證 flow、overlay、background、stage |
-| 現有元件逐一導入 | 所有視覺元件接受 characterArt，維持預設外觀、DOM 語意；保留現有主題與角色相容性 |
+| 共通設定與圖層 | 定義 IllustSlotPresentation、覆寫規則、公開 CSS parts；先驗證 flow、overlay、background、stage |
+| 現有元件逐一導入 | 所有視覺元件接受 illustSlot，維持預設外觀、DOM 語意；保留現有主題與角色相容性 |
 | 進階與響應式 | Slot、動態錨點、多層組合、露出比例、裁切、跨框及窄版策略。用 Dialog、Pagination、Progress 及小型控制項實際驗證 |
 | 文件與實際網站 | 每個元件說明支援的呈現模式及範例；Theme 作者指南與型別更新，用六套 Theme 及 galgame.tv preview 驗收 |
 
 初版視覺試驗位於 documentation/reviews/character-art.html、character-art-review.css 與 character-art-review.js，透過既有 docs build 產生可離線開啟的靜態頁面。
+
+## M5e 實作
+
+- 正式命名為 illustSlot，保留舊 characterArt 輸入及型別供相容遷移。CSS part、token 採用 illust-slot。
+- 支援六種 mode、單張與多圖層、Theme 預設與覆寫、響應式 null 隱藏。提供自訂元件共用的 resolveIllustSlot、IllustSlotFrame、IllustSlotLayers。
+- 動態 anchor 支援 Progress、Pagination、BottomNavigation；各元件可使用其他通用模式。
+- 各元件文件附實際互動範例，Card 提供完整通用呈現試驗及多圖層組合。

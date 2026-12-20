@@ -19,9 +19,9 @@ export const twilight = {
     '--moe-soft-border': '#c0d6d5', '--moe-ornament': '#b77c35', '--moe-card-radius': '1.25rem .2rem',
   },
   components: {
-    dialog: { characterArt: { src: curator, alt: '觀星館員', side: 'left' }, presentation: 'stage' },
-    emptyState: { characterArt: { src: curator } },
-    list: { characterArt: { src: curator, alt: '觀星館員' }, density: 'compact', divider: true },
+    dialog: { illustSlot: { src: curator, alt: '觀星館員', presentation: { mode: 'flow', layout: 'side', anchor: 'left-center' } }, presentation: 'stage' },
+    emptyState: { illustSlot: { src: curator } },
+    list: { illustSlot: { src: curator, alt: '觀星館員' }, density: 'compact', divider: true },
     button: { decoration: <span className="consumer-button-spark">✦</span> },
     'consumer.workLabel': { symbol: '✧' },
   },

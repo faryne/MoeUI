@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { DialogCharacterArt, Theme } from 'moe-ui';
+import type { IllustSlot, Theme } from 'moe-ui';
 import guide from './assets/guide.webp';
 import guest from './assets/guest.webp';
 import './theme.css';
@@ -12,7 +12,7 @@ declare module 'moe-ui' {
 }
 
 const guideArt = { src: guide, alt: '觀星館員', label: '觀星館員' };
-export const guestArt: DialogCharacterArt = { src: guest, alt: '咖啡店員', label: '咖啡店員', side: 'right' };
+export const guestArt: IllustSlot = { src: guest, alt: '咖啡店員', label: '咖啡店員', presentation: { mode: 'flow', layout: 'side', anchor: 'right-center' } };
 
 // 換成自己的 id 時，記得一起修改 theme.css 中的 data-moe-theme 與 data-moe-owner。
 export const starlightTheme = {
@@ -59,9 +59,9 @@ export const starlightTheme = {
     select: { indicator: '▾', itemIndicator: '✦' },
     checkbox: { checkedIndicator: '✦', indeterminateIndicator: '−' },
     switch: { thumb: '☾' },
-    dialog: { characterArt: { ...guideArt, side: 'left' }, presentation: 'standard' },
-    emptyState: { characterArt: guideArt },
-    list: { density: 'compact', divider: true, characterArt: guideArt },
+    dialog: { illustSlot: { ...guideArt, presentation: { mode: 'flow', layout: 'side', anchor: 'left-center' } }, presentation: 'standard' },
+    emptyState: { illustSlot: guideArt },
+    list: { density: 'compact', divider: true, illustSlot: guideArt },
     loading: { indicator: '✦' },
     'starlight.workLabel': { symbol: '✧' },
   },

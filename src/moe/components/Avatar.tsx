@@ -1,15 +1,15 @@
+import { resolveIllustSlot, type IllustSlotProps } from '../illustSlot.js';
+import { IllustSlotFrame, IllustSlotLayers } from './IllustSlot.js';
 import { useState, type ComponentPropsWithRef, type CSSProperties, type ReactNode } from 'react';
 import { cssLength, type LayoutLength } from '../layout.js';
-import { useMoePart, useMoeTheme, type CharacterArt } from '../theme.js';
-import { CharacterArtSlot } from './CharacterArtSlot.js';
+import { useMoePart, useMoeTheme } from '../theme.js';
 import { Decoration } from './Decoration.js';
 
 export type AvatarShape = 'circle' | 'rounded' | 'square';
 
-export interface AvatarOptions {
+export interface AvatarOptions extends IllustSlotProps {
   size?: LayoutLength;
   shape?: AvatarShape;
-  characterArt?: CharacterArt | null;
   decoration?: ReactNode;
 }
 
@@ -32,18 +32,20 @@ function AvatarMedia({ src, alt, fallback, imageProps }: Pick<AvatarProps, 'src'
   </span>;
 }
 
-export function Avatar({ src, alt = '', fallback, imageProps, size, shape, characterArt, decoration, style, ...props }: AvatarProps) {
+export function Avatar({ src, alt = '', fallback, imageProps, size, shape, illustSlot, characterArt, decoration, style, ...props }: AvatarProps) {
   const { theme } = useMoeTheme();
   const defaults = theme.components?.avatar;
   const part = useMoePart('avatar');
   const media = useMoePart('avatar-media');
-  const art = characterArt === undefined ? defaults?.characterArt : characterArt;
-  return <span {...props} {...part} data-shape={shape ?? defaults?.shape ?? 'circle'} data-has-character-art={Boolean(art)}
-    style={{ '--moe-avatar-local-size': cssLength(size ?? defaults?.size), ...style } as CSSProperties}>
+  const art = resolveIllustSlot({illustSlot, characterArt}, defaults, { preserveLegacy: true, inline: true, defaultSize: '48%' });
+  return <span {...props} {...part} data-shape={shape ?? defaults?.shape ?? 'circle'}
+    {...art.host({ '--moe-avatar-local-size': cssLength(size ?? defaults?.size), ...style } as CSSProperties)}>
+    <IllustSlotFrame art={art} part="avatar-illust-slot">
     <span {...media}>
       <AvatarMedia key={src} src={src} alt={alt} fallback={fallback} imageProps={imageProps} />
     </span>
-    <CharacterArtSlot part="avatar-character-art" art={art} />
+    <IllustSlotLayers kind="legacy" part="avatar-illust-slot" art={art} />
     <Decoration part="avatar-decoration">{decoration === undefined ? defaults?.decoration : decoration}</Decoration>
+    </IllustSlotFrame>
   </span>;
 }

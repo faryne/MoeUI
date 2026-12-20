@@ -26,17 +26,9 @@ import type { ToastOptions, ToastViewportOptions } from './components/Toast.js';
 import type { ProgressOptions } from './components/Progress.js';
 import type { SkeletonOptions } from './components/Skeleton.js';
 
-export interface CharacterArt {
-  src: string;
-  alt?: string;
-  label?: string;
-}
-
-export type CharacterArtSide = 'left' | 'right';
-
-export interface DialogCharacterArt extends CharacterArt {
-  side?: CharacterArtSide;
-}
+import { resolveIllustSlot, type IllustSlotProps } from './illustSlot.js';
+import { IllustSlotFrame } from './components/IllustSlot.js';
+export type { CharacterArt, CharacterArtSide, DialogCharacterArt } from './illustSlot.js';
 
 export type DialogPresentation = 'standard' | 'stage';
 
@@ -53,7 +45,8 @@ export interface ComponentThemeMap {
   grid: GridOptions;
   gridItem: GridItemOptions;
   list: ListOptions;
-  listItem: { decoration?: ReactNode };
+  themeProvider: IllustSlotProps;
+  listItem: IllustSlotProps & { decoration?: ReactNode };
   link: LinkOptions;
   pagination: PaginationOptions;
   avatar: AvatarOptions;
@@ -67,13 +60,13 @@ export interface ComponentThemeMap {
   button: ButtonOptions;
   iconButton: IconButtonOptions;
   card: CardOptions;
-  field: { decoration?: ReactNode };
-  input: { decoration?: ReactNode };
-  textarea: { decoration?: ReactNode };
-  select: { decoration?: ReactNode; indicator?: ReactNode; itemIndicator?: ReactNode };
-  checkbox: { decoration?: ReactNode; checkedIndicator?: ReactNode; indeterminateIndicator?: ReactNode };
-  switch: { decoration?: ReactNode; thumb?: ReactNode };
-  badge: { decoration?: ReactNode; icon?: ReactNode };
+  field: IllustSlotProps & { decoration?: ReactNode };
+  input: IllustSlotProps & { decoration?: ReactNode };
+  textarea: IllustSlotProps & { decoration?: ReactNode };
+  select: IllustSlotProps & { decoration?: ReactNode; indicator?: ReactNode; itemIndicator?: ReactNode };
+  checkbox: IllustSlotProps & { decoration?: ReactNode; checkedIndicator?: ReactNode; indeterminateIndicator?: ReactNode };
+  switch: IllustSlotProps & { decoration?: ReactNode; thumb?: ReactNode };
+  badge: IllustSlotProps & { decoration?: ReactNode; icon?: ReactNode };
   alert: AlertOptions;
   toast: ToastOptions;
   toastViewport: ToastViewportOptions;
@@ -81,8 +74,19 @@ export interface ComponentThemeMap {
   emptyState: EmptyStateOptions;
   progress: ProgressOptions;
   skeleton: SkeletonOptions;
-  tabs: { layout?: 'rail' | 'horizontal'; renderLabel?: (option: TabOption) => ReactNode };
-  dialog: { characterArt?: DialogCharacterArt | null; presentation?: DialogPresentation };
+  tabs: IllustSlotProps & { layout?: 'rail' | 'horizontal'; renderLabel?: (option: TabOption) => ReactNode };
+  dialog: IllustSlotProps & { presentation?: DialogPresentation };
+  selectContent: IllustSlotProps;
+  selectItem: IllustSlotProps;
+  tabList: IllustSlotProps;
+  tab: IllustSlotProps;
+  tabPanel: IllustSlotProps;
+  cardHeader: IllustSlotProps;
+  cardBody: IllustSlotProps;
+  cardFooter: IllustSlotProps;
+  cardCover: IllustSlotProps;
+  cardActions: IllustSlotProps;
+  cardActionArea: IllustSlotProps;
 }
 
 export type ThemeTokens = { [key: `--moe-${string}`]: string | number | undefined };
@@ -98,7 +102,7 @@ export const baseTheme = { id: 'base', label: 'Base' } satisfies Theme;
 
 export type ThemeProviderMode = 'surface' | 'embedded';
 
-export interface ThemeProviderProps extends ComponentPropsWithoutRef<'div'> {
+export interface ThemeProviderProps extends ComponentPropsWithoutRef<'div'>, IllustSlotProps {
   theme?: Theme;
   mode?: ThemeProviderMode;
   style?: CSSProperties & ThemeTokens;
@@ -111,15 +115,16 @@ interface ThemeContextValue {
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
-export function ThemeProvider({ theme = baseTheme, mode = 'surface', className, style, children, ...props }: ThemeProviderProps) {
+export function ThemeProvider({ theme = baseTheme, mode = 'surface', className, style, children, illustSlot, characterArt, ...props }: ThemeProviderProps) {
+  const art = resolveIllustSlot(mode === 'surface' ? { illustSlot, characterArt } : { illustSlot: null }, theme.components?.themeProvider, { defaultPresentation: { mode: 'background', opacity: .15 }, defaultSize: '30%' });
   const [portal, setPortal] = useState<HTMLDivElement | null>(null);
   const value = useMemo(() => ({ theme, portal }), [theme, portal]);
 
   return (
     <ThemeContext.Provider value={value}>
       <div {...props} ref={setPortal} className={className ? `moe-theme ${className}` : 'moe-theme'}
-        data-moe-theme={theme.id} data-moe-mode={mode} style={{ ...theme.tokens, ...style }}>
-        {children}
+        data-moe-theme={theme.id} data-moe-mode={mode} {...art.host({ ...theme.tokens, ...style })}>
+        <IllustSlotFrame art={art} part="theme-provider-illust-slot">{children}</IllustSlotFrame>
       </div>
     </ThemeContext.Provider>
   );

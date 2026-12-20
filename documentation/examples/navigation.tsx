@@ -21,7 +21,7 @@ export function LinkNavigation() {
 export function LinkCharacterArt() {
   const { theme } = useMoeTheme();
   const [mode, setMode] = useState<'default' | 'replace' | 'none'>('default');
-  const custom: Theme = { ...theme, components: { ...theme.components, link: { underline: 'hover', characterArt: { src: './assets/cafe-character.webp' } } } };
+  const custom: Theme = { ...theme, components: { ...theme.components, link: { underline: 'hover', illustSlot: { src: './assets/cafe-character.webp' } } } };
   return <ThemeProvider theme={custom}>
     <div className="demo-stack">
       <div className="demo-row">
@@ -29,7 +29,7 @@ export function LinkCharacterArt() {
         <Button size="sm" onClick={() => setMode('replace')}>替換角色</Button>
         <Button size="sm" onClick={() => setMode('none')}>清空角色</Button>
       </div>
-      <Link href="#LinkCharacterArt" characterArt={mode === 'none' ? null : mode === 'replace' ? { src: './assets/librarian.webp' } : undefined}>前往作品頁</Link>
+      <Link href="#LinkCharacterArt" illustSlot={mode === 'none' ? null : mode === 'replace' ? { src: './assets/librarian.webp' } : undefined}>前往作品頁</Link>
     </div>
   </ThemeProvider>;
 }
@@ -57,7 +57,7 @@ export function PaginationVariants() {
 export function PaginationCharacterArt() {
   const { theme } = useMoeTheme();
   const [mode, setMode] = useState<'default' | 'replace' | 'none'>('default');
-  const custom: Theme = { ...theme, components: { ...theme.components, pagination: { size: 'sm', characterArt: { src: './assets/curator.webp' } } } };
+  const custom: Theme = { ...theme, components: { ...theme.components, pagination: { size: 'sm', illustSlot: { src: './assets/curator.webp' } } } };
   return <ThemeProvider theme={custom}>
     <div className="demo-stack">
       <div className="demo-row">
@@ -65,7 +65,7 @@ export function PaginationCharacterArt() {
         <Button size="sm" onClick={() => setMode('replace')}>替換角色</Button>
         <Button size="sm" onClick={() => setMode('none')}>清空角色</Button>
       </div>
-      <Pagination count={8} defaultPage={2} characterArt={mode === 'none' ? null : mode === 'replace' ? { src: './assets/librarian.webp' } : undefined} />
+      <Pagination count={8} defaultPage={2} illustSlot={mode === 'none' ? null : mode === 'replace' ? { src: './assets/librarian.webp' } : undefined} />
     </div>
   </ThemeProvider>;
 }
@@ -93,7 +93,7 @@ export function AvatarFallback() {
 export function AvatarCharacterArt() {
   const { theme } = useMoeTheme();
   const [mode, setMode] = useState<'default' | 'replace' | 'none'>('default');
-  const custom: Theme = { ...theme, components: { ...theme.components, avatar: { size: 76, characterArt: { src: './assets/cafe-character.webp' } } } };
+  const custom: Theme = { ...theme, components: { ...theme.components, avatar: { size: 76, illustSlot: { src: './assets/cafe-character.webp' } } } };
   return <ThemeProvider theme={custom}>
     <div className="demo-stack">
       <div className="demo-row">
@@ -101,7 +101,7 @@ export function AvatarCharacterArt() {
         <Button size="sm" onClick={() => setMode('replace')}>替換角色</Button>
         <Button size="sm" onClick={() => setMode('none')}>清空角色</Button>
       </div>
-      <div className="demo-row"><Avatar src="./assets/bookshop-cover.webp" alt="書店" characterArt={mode === 'none' ? null : mode === 'replace' ? { src: './assets/librarian.webp' } : undefined} /> 書店</div>
+      <div className="demo-row"><Avatar src="./assets/bookshop-cover.webp" alt="書店" illustSlot={mode === 'none' ? null : mode === 'replace' ? { src: './assets/librarian.webp' } : undefined} /> 書店</div>
     </div>
   </ThemeProvider>;
 }
@@ -134,7 +134,7 @@ export function ChipCharacterArt() {
   const { theme } = useMoeTheme();
   const [mode, setMode] = useState<'default' | 'replace' | 'none'>('default');
   const [selected, setSelected] = useState(false);
-  const custom: Theme = { ...theme, components: { ...theme.components, chip: { size: 'sm', characterArt: { src: './assets/cafe-character.webp' } } } };
+  const custom: Theme = { ...theme, components: { ...theme.components, chip: { size: 'sm', illustSlot: { src: './assets/cafe-character.webp' } } } };
   return <ThemeProvider theme={custom}>
     <div className="demo-stack">
       <div className="demo-row">
@@ -143,7 +143,7 @@ export function ChipCharacterArt() {
         <Button size="sm" onClick={() => setMode('none')}>清空角色</Button>
       </div>
       <Chip selected={selected} onClick={() => setSelected(!selected)}
-        characterArt={mode === 'none' ? null : mode === 'replace' ? { src: './assets/librarian.webp' } : undefined}>今日推薦</Chip>
+        illustSlot={mode === 'none' ? null : mode === 'replace' ? { src: './assets/librarian.webp' } : undefined}>今日推薦</Chip>
     </div>
   </ThemeProvider>;
 }

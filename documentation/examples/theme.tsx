@@ -14,7 +14,7 @@ export function ThemeTokens() {
 
 export function ThemeSlots() {
   const theme: Theme = { id: 'my-theme', label: 'Starlight', components: {
-    dialog: { characterArt: { src: './assets/curator.webp', side: 'left' }, presentation: 'stage' },
+    dialog: { illustSlot: { src: './assets/curator.webp', presentation: { mode: 'flow', layout: 'side', anchor: 'left-center' } }, presentation: 'stage' },
     button: { decoration: <span style={{ position: 'absolute', top: -9, right: -5 }}>✦</span> },
   } };
   return <ThemeProvider theme={theme} style={{ padding: 20, borderRadius: 12 }}>
@@ -61,7 +61,7 @@ export function ThemeEmbedded() {
       <Button size="sm" onClick={() => setEmbedded(value => !value)} aria-pressed={embedded}>{embedded ? '嵌入模式' : '一般模式'}</Button>
       <Dialog.Root>
         <Dialog.Trigger asChild><Button size="sm" variant="primary">開啟浮層</Button></Dialog.Trigger>
-        <Dialog.Content characterArt={null}>
+        <Dialog.Content illustSlot={null}>
           <Dialog.Title>浮層仍由 Theme 管理</Dialog.Title><Dialog.Description>嵌入模式保留原網站排版，Dialog 與 Select 使用同一個 provider。</Dialog.Description>
           <Select aria-label="作品分類" options={[{ value: 'all', label: '全部' }, { value: 'favorites', label: '收藏' }]} defaultValue="all" />
           <Dialog.Actions><Dialog.Close asChild><Button>關閉</Button></Dialog.Close></Dialog.Actions>

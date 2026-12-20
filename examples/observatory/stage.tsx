@@ -19,7 +19,7 @@ export const observatoryStage = {
         </span>
       ),
     },
-    dialog: { characterArt: { ...observatory.components.dialog.characterArt, side: 'left' }, presentation: 'stage' },
+    dialog: { illustSlot: { ...observatory.components.dialog.illustSlot, presentation: { mode: 'flow', layout: 'side', anchor: 'left-center' } }, presentation: 'stage' },
     button: { decoration: <><span className="stage-button-frame" /><span className="stage-button-face" /><span className="stage-button-gem" /></> },
     card: { decoration: <><span className="stage-card-inlay" /><span className="stage-card-crest">✦</span><span className="stage-card-corner" /></> },
     select: { indicator: '▾', itemIndicator: '✧' },

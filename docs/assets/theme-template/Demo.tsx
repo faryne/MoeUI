@@ -39,7 +39,7 @@ export function TemplatePreview() {
 
 export function TemplateOverrides() {
   const [mode, setMode] = useState<'theme' | 'instance' | 'none'>('theme');
-  const characterArt = mode === 'theme' ? undefined : mode === 'instance' ? guestArt : null;
+  const illustSlot = mode === 'theme' ? undefined : mode === 'instance' ? guestArt : null;
   const decoration = mode === 'theme' ? undefined : mode === 'instance' ? <span className="starlight-button-star">☾</span> : null;
   return <ThemeProvider theme={starlightTheme} style={{ padding: 20, borderRadius: 12 }}>
     <Stack gap="md">
@@ -48,9 +48,9 @@ export function TemplateOverrides() {
         <Button size="sm" onClick={() => setMode('instance')} aria-pressed={mode === 'instance'}>實例覆寫</Button>
         <Button size="sm" onClick={() => setMode('none')} aria-pressed={mode === 'none'}>清除插槽</Button>
       </Stack>
-      <List characterArt={characterArt} aria-label="角色插槽範例"><ListItem>午後咖啡館</ListItem><ListItem>星光書信</ListItem></List>
+      <List illustSlot={illustSlot} aria-label="角色插槽範例"><ListItem>午後咖啡館</ListItem><ListItem>星光書信</ListItem></List>
       <Dialog.Root><Dialog.Trigger asChild><Button variant="primary" decoration={decoration}>檢視立繪與裝飾</Button></Dialog.Trigger>
-        <Dialog.Content characterArt={characterArt}><Dialog.Title>實例設定</Dialog.Title><Dialog.Description>目前模式同時套用於清單、Dialog 及觸發按鈕。</Dialog.Description>
+        <Dialog.Content illustSlot={illustSlot}><Dialog.Title>實例設定</Dialog.Title><Dialog.Description>目前模式同時套用於清單、Dialog 及觸發按鈕。</Dialog.Description>
           <Dialog.Actions><Dialog.Close asChild><Button>關閉</Button></Dialog.Close></Dialog.Actions>
         </Dialog.Content>
       </Dialog.Root>

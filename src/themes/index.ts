@@ -5,15 +5,15 @@ import librarian from './artwork/librarian.webp';
 export const sliceOfLife = {
   id: 'slice-of-life', label: 'Slice of life',
   components: {
-    dialog: { characterArt: { src: cafe, label: '咖啡店員' } }, switch: { thumb: '✿' },
-    emptyState: { characterArt: { src: cafe } },
+    dialog: { illustSlot: { src: cafe, label: '咖啡店員' } }, switch: { thumb: '✿' },
+    emptyState: { illustSlot: { src: cafe } },
   },
 } satisfies Theme;
 
 export const gothicLolita = {
   id: 'gothic-lolita', label: 'Gothic lolita',
   components: {
-    dialog: { characterArt: { src: librarian, label: '書館館主' } }, select: { indicator: '▾' }, switch: { thumb: '◆' },
-    emptyState: { characterArt: { src: librarian } },
+    dialog: { illustSlot: { src: librarian, label: '書館館主' } }, select: { indicator: '▾' }, switch: { thumb: '◆' },
+    emptyState: { illustSlot: { src: librarian } },
   },
 } satisfies Theme;

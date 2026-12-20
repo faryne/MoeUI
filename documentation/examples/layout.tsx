@@ -140,10 +140,10 @@ export function ListCharacterArtExample() {
     ...theme,
     components: { ...theme.components, list: {
       ...theme.components?.list,
-      characterArt: theme.components?.dialog?.characterArt ?? { src: './assets/cafe-character.webp', alt: '咖啡店員' },
+      illustSlot: theme.components?.dialog?.illustSlot ?? { src: './assets/cafe-character.webp', alt: '咖啡店員' },
     } },
   };
-  const characterArt = mode === 'theme' ? undefined : mode === 'none' ? null
+  const illustSlot = mode === 'theme' ? undefined : mode === 'none' ? null
     : { src: './assets/curator.webp', alt: '觀星館員' };
   return <ThemeProvider theme={listTheme} style={{ background: 'transparent' }}>
     <Stack gap="md">
@@ -152,7 +152,7 @@ export function ListCharacterArtExample() {
         <Button size="sm" aria-pressed={mode === 'custom'} onClick={() => setMode('custom')}>替換立繪</Button>
         <Button size="sm" aria-pressed={mode === 'none'} onClick={() => setMode('none')}>取消立繪</Button>
       </Stack>
-      <List as="ol" divider characterArt={characterArt} aria-label="觀星館推薦作品">
+      <List as="ol" divider illustSlot={illustSlot} aria-label="觀星館推薦作品">
         <ListItem trailing={<Badge tone="success">推薦</Badge>}>午後咖啡館</ListItem>
         <ListItem>星光書信</ListItem>
         <ListItem>雨天的車站</ListItem>

@@ -1,7 +1,9 @@
+import { resolveIllustSlot, type IllustSlotProps } from '../illustSlot.js';
+import { IllustSlotLayers } from './IllustSlot.js';
 import { createContext, useContext, useEffect, useRef, type ComponentPropsWithRef, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import * as Primitive from '@radix-ui/react-toast';
-import { useMoePart, useMoeTheme, type CharacterArt } from '../theme.js';
+import { useMoePart, useMoeTheme } from '../theme.js';
 import { cssLength, spacingValue, type LayoutLength, type Spacing } from '../layout.js';
 import type { ControlSize } from './Field.js';
 import { Decoration } from './Decoration.js';
@@ -18,12 +20,11 @@ export interface ToastViewportOptions {
 
 export interface ToastViewportProps extends ComponentPropsWithRef<typeof Primitive.Viewport>, ToastViewportOptions {}
 
-export interface ToastOptions {
+export interface ToastOptions extends IllustSlotProps {
   tone?: FeedbackTone;
   size?: ControlSize;
   variant?: FeedbackVariant;
   icon?: ReactNode;
-  characterArt?: CharacterArt | null;
   decoration?: ReactNode;
 }
 
@@ -50,15 +51,14 @@ function ToastProvider({ children, ...props }: ToastProviderProps) {
   return <ReturnFocusContext.Provider value={previousFocus}><Primitive.Provider {...props}>{children}</Primitive.Provider></ReturnFocusContext.Provider>;
 }
 
-function ToastRoot({ tone, size, variant, icon, characterArt, decoration, children, onOpenChange, ...props }: ToastRootProps) {
+function ToastRoot({ tone, size, variant, icon, illustSlot, characterArt, decoration, children, onOpenChange, ...props }: ToastRootProps) {
   const { theme } = useMoeTheme();
   const previousFocus = useContext(ReturnFocusContext);
   const defaults = theme.components?.toast;
   const root = useMoePart('toast');
   const iconPart = useMoePart('toast-icon');
-  const characterArtPart = useMoePart('toast-character-art');
   const body = useMoePart('toast-body');
-  const image = characterArt === undefined ? defaults?.characterArt : characterArt;
+  const art = resolveIllustSlot({illustSlot, characterArt}, defaults, { preserveLegacy: true, legacyReplaces: true, nativeBody: true, slotTargets: ["icon"] });
   const resolvedTone = tone ?? defaults?.tone ?? 'info';
   const symbol = icon === undefined ? defaults?.icon === undefined ? feedbackIcons[resolvedTone] : defaults.icon : icon;
 
@@ -75,10 +75,11 @@ function ToastRoot({ tone, size, variant, icon, characterArt, decoration, childr
   }
 
   return (
-    <Primitive.Root {...props} {...root} data-tone={resolvedTone} data-size={size ?? defaults?.size ?? 'md'} data-variant={variant ?? defaults?.variant ?? 'soft'} data-has-character-art={Boolean(image)} onOpenChange={changeOpen}>
-      {image ? <div {...characterArtPart}><img src={image.src} alt={image.alt ?? ''} /></div>
-        : symbol != null && <span {...iconPart} aria-hidden="true">{symbol}</span>}
-      <div {...body}>{children}</div>
+    <Primitive.Root {...props} {...root} data-tone={resolvedTone} data-size={size ?? defaults?.size ?? 'md'} data-variant={variant ?? defaults?.variant ?? 'soft'} {...art.host(props.style)} onOpenChange={changeOpen}>
+      <IllustSlotLayers kind="legacy" part="toast-illust-slot" art={art} />
+      {symbol != null && <span {...iconPart} data-moe-illust-slot-fallback="" aria-hidden="true">{symbol}</span>}
+      <div {...body} data-moe-illust-slot-content="" data-illust-slot-native-body="">{children}</div>
+      <IllustSlotLayers part="toast-illust-slot" art={art} />
       <Decoration part="toast-decoration">{decoration === undefined ? defaults?.decoration : decoration}</Decoration>
     </Primitive.Root>
   );

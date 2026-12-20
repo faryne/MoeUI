@@ -9,7 +9,7 @@ const tones: { tone: FeedbackTone; label: string }[] = [
 
 export function FeedbackExamples() {
   const { theme } = useMoeTheme();
-  const portrait = theme.components?.dialog?.characterArt ?? null;
+  const portrait = theme.components?.dialog?.illustSlot ?? null;
   const [notice, setNotice] = useState<{ id: string; tone: FeedbackTone }>();
   const [retried, setRetried] = useState(0);
 
@@ -31,7 +31,7 @@ export function FeedbackExamples() {
           <h2>Alert</h2>
           <div className="feedback-examples-grid">
             <Alert title="同步完成" tone="success">作品清單已更新。</Alert>
-            <Alert title="原創角色" characterArt={portrait} tone="info">角色素材可由 theme 或實例指定。</Alert>
+            <Alert title="原創角色" illustSlot={portrait} tone="info">角色素材可由 theme 或實例指定。</Alert>
             <Alert title="尚未儲存" tone="warning">你還有未儲存的編輯內容。</Alert>
             <Alert title="載入失敗" tone="danger" actions={<Button variant="quiet" onClick={retry}>重試</Button>}>
               無法取得作品資料。{retried > 0 && ` 已重試 ${retried} 次。`}
@@ -47,14 +47,14 @@ export function FeedbackExamples() {
         <section className="feedback-example-section">
           <h2>Loading</h2>
           <div className="feedback-examples-row">
-            <Loading label="載入中" size="sm" /><Loading label="正在取得作品" /><Loading characterArt={portrait} label="角色載入提示" />
+            <Loading label="載入中" size="sm" /><Loading label="正在取得作品" /><Loading illustSlot={portrait} label="角色載入提示" />
           </div>
         </section>
         <section className="feedback-example-section">
           <h2>EmptyState</h2>
           <div className="feedback-examples-grid">
             <EmptyState title="收藏清單是空的" description="新增一部想玩的作品。" actions={<Button onClick={() => notify('info')} variant="primary">新增作品</Button>} />
-            <EmptyState title="尚無資料" characterArt={null} icon={null} actions={<Button onClick={retry}>重新整理</Button>} />
+            <EmptyState title="尚無資料" illustSlot={null} icon={null} actions={<Button onClick={retry}>重新整理</Button>} />
           </div>
         </section>
       </main>

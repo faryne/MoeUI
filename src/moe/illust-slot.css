@@ -1,0 +1,154 @@
+/* 獨立 layer 可用 revert-layer 還原元件原有的 display、padding 與輪廓。 */
+@layer moe-illust-slot {
+  [data-moe-illust-slot-content] { display: contents; border-radius: inherit; }
+  [data-moe-illust-slot-content][data-illust-slot-native-body] { display: revert-layer; }
+  [data-moe-illust-slot-layer] { pointer-events: none; }
+  [data-moe-illust-slot-layer] img { pointer-events: none; }
+  [data-moe-illust-slot-host] {
+    --mi-display: var(--moe-illust-slot-display-base);
+    --mi-direction: var(--moe-illust-slot-direction-base);
+    --mi-body: var(--moe-illust-slot-body-base);
+    --mi-flex: var(--moe-illust-slot-flex-base);
+    --mi-slot: var(--moe-illust-slot-slot-base); --mi-slot-leading:var(--moe-illust-slot-slot-leading-base); --mi-slot-trailing:var(--moe-illust-slot-slot-trailing-base);
+    --mi-stage: var(--moe-illust-slot-stage-base);
+    --mi-stage-border: var(--moe-illust-slot-stage-border-base);
+    --mi-stage-shadow: var(--moe-illust-slot-stage-shadow-base);
+    --mi-stage-background: var(--moe-illust-slot-stage-background-base); --mi-stage-outline:var(--moe-illust-slot-stage-outline-base); --mi-stage-padding:var(--moe-illust-slot-stage-padding-base); --mi-stage-outer-shadow:var(--moe-illust-slot-stage-outer-shadow-base);
+    --mi-left: var(--moe-illust-slot-reserve-left-base);
+    --mi-right: var(--moe-illust-slot-reserve-right-base);
+    --mi-top: var(--moe-illust-slot-reserve-top-base);
+    --mi-bottom: var(--moe-illust-slot-reserve-bottom-base);
+  }
+  [data-moe-illust-slot-host][data-illust-slot-explicit] {
+    position: relative; isolation: isolate; display: var(--mi-display, revert-layer); flex-direction: var(--mi-direction, revert-layer);
+    background: var(--mi-stage-background, revert-layer); border-color: var(--mi-stage-outline, revert-layer); box-shadow: var(--mi-stage-outer-shadow, revert-layer); min-width: 0;
+  }
+  [data-moe-illust-slot-host][data-illust-slot-explicit] > [data-moe-illust-slot-content] {
+    display: var(--mi-body, contents); flex: var(--mi-flex, revert-layer); min-width: 0;
+    align-items: inherit; justify-content: inherit; gap: inherit; background: var(--mi-stage, transparent);
+    border: var(--mi-stage-border, 0); box-shadow: var(--mi-stage-shadow, none);
+    border-radius: inherit; padding-left: var(--mi-left, 0px); padding-right: var(--mi-right, 0px);
+    padding-top: var(--mi-top, 0px); padding-bottom: var(--mi-bottom, 0px);
+  }
+  [data-moe-illust-slot-host][data-illust-slot-explicit] > [data-illust-slot-native-body] { display: var(--mi-body, revert-layer); padding-top: var(--mi-top, revert-layer); padding-bottom: var(--mi-bottom, revert-layer); padding-left: var(--mi-left, revert-layer); padding-right: var(--mi-right, revert-layer); align-items: revert-layer; justify-content: revert-layer; gap: revert-layer; border-radius: revert-layer; }
+  [data-moe-illust-slot-host] > [data-moe-illust-slot-fallback], [data-moe-illust-slot-host] > [data-moe-illust-slot-content] > [data-moe-illust-slot-fallback] { display: var(--moe-illust-slot-fallback-display, var(--mi-slot, revert-layer)); }
+  [data-moe-illust-slot-fallback='leading'] { --moe-illust-slot-fallback-display: var(--mi-slot-leading, revert-layer); }
+  [data-moe-illust-slot-fallback='trailing'] { --moe-illust-slot-fallback-display: var(--mi-slot-trailing, revert-layer); }
+  [data-moe-illust-slot-layer]:where(:not([data-illust-slot-mode='legacy'])) {
+    position: relative; display: grid; place-items: center; flex: 0 1 auto; width: var(--moe-illust-slot-width);
+    height: var(--moe-illust-slot-height); max-width: min(var(--moe-illust-slot-max-width), 100%); max-height: var(--moe-illust-slot-max-height);
+    opacity: var(--moe-illust-slot-opacity); pointer-events: none;
+  }
+  [data-moe-illust-slot-layer]:where(:not([data-illust-slot-mode='legacy'])) > img {
+    display: block; width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: var(--moe-illust-slot-fit); object-position: var(--moe-illust-slot-focal);
+    transform: translate(var(--moe-illust-slot-offset-x), var(--moe-illust-slot-offset-y)) rotate(var(--moe-illust-slot-rotation)) scale(var(--moe-illust-slot-scale-x), var(--moe-illust-slot-scale-y));
+  }
+  [data-illust-slot-mode='flow'][data-illust-slot-layout='banner'] {
+    width: 100%; height: var(--moe-illust-slot-size); overflow: hidden; border-radius: inherit;
+  }
+  [data-illust-slot-mode='flow'][data-illust-slot-layout='banner'] > img { height: 100%; }
+  [data-illust-slot-mode='stage'] { align-self: end; z-index: 2; }
+  [data-illust-slot-mode='stage'][data-illust-slot-overflow='clip'] { overflow: hidden; }
+  [data-illust-slot-mode='overlay'], [data-illust-slot-mode='background'], [data-illust-slot-mode='anchor'] {
+    position: absolute !important; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+    overflow: hidden; border-radius: inherit; display: block; opacity: 1;
+  }
+  [data-illust-slot-mode='overlay'][data-illust-slot-overflow='visible'], [data-illust-slot-mode='anchor'][data-illust-slot-overflow='visible'] { overflow: visible; }
+  [data-illust-slot-layer='behind'] { z-index: -1; }
+  [data-illust-slot-layer='front']:not([data-illust-slot-mode='legacy']) { z-index: 2; }
+  [data-moe-part='pagination-item'], [data-moe-part='bottom-navigation-item'] { position: relative; }
+  [data-moe-part='progress-track']:has(> [data-illust-slot-mode='anchor']) { overflow: visible; }
+  [data-moe-part='pagination-item'], [data-moe-part='bottom-navigation-item'] { --moe-illust-slot-anchor-y: 0%; }
+  [data-moe-part='dialog-layout'][data-illust-slot-explicit] { min-height: 0; }
+  [data-moe-part='dialog'][data-illust-slot-explicit] { position: fixed; display: block; overflow: visible; }
+  [data-moe-part='dialog-layout'][data-illust-slot-explicit] > [data-moe-part='dialog-content'] { display: block; border-radius: var(--moe-dialog-radius); max-height: calc(100dvh - 6rem); overflow: auto; overscroll-behavior: contain; padding: var(--mi-stage-padding, revert-layer); }
+  [data-moe-part='dialog-layout'] > [data-illust-slot-mode='stage'] { max-height: calc(100dvh - 6rem); }
+  [data-moe-part='dialog-layout'] > [data-illust-slot-mode='stage'] > img { max-height: calc(100dvh - 6rem); }
+  [data-moe-part='checkbox'][data-state='unchecked'] > [data-illust-slot-mode='slot'] { display: none; }
+  [data-moe-part='chip'][data-illust-slot-explicit] { width: fit-content; }
+  [data-moe-part='button'] > [data-moe-illust-slot-content], [data-moe-part='input'] > [data-moe-illust-slot-content], [data-moe-part='chip'] > [data-moe-illust-slot-content] { flex-direction: row; }
+  [data-moe-part='dropdown-menu-layout'][data-illust-slot-explicit] { overflow: visible; }
+  [data-moe-part='dropdown-menu-layout'][data-illust-slot-explicit] > [data-moe-part='dropdown-menu-items'] { max-height: inherit; overflow-y: auto; }
+  [data-moe-part='dialog-close'] { z-index: 4; }
+  [data-moe-part='skeleton'] > [data-illust-slot-mode='background'], [data-moe-part='avatar'] > [data-illust-slot-mode='background'] { z-index: 1; }
+  [data-moe-part='field'] > [data-moe-illust-slot-content] { grid-template-columns: inherit; gap: inherit; }
+  [data-moe-part='field'][data-layout='inline'] > [data-moe-illust-slot-content] { grid-template-columns: auto minmax(0, 1fr); }
+  [data-moe-part='input'][data-illust-slot-explicit] > [data-moe-illust-slot-content] { align-items: center; width: auto; }
+  [data-moe-part='tabs'][data-layout='vertical'][data-illust-slot-explicit] > [data-moe-illust-slot-content] { grid-template-columns: minmax(0, .35fr) minmax(0, 1fr); }
+  [data-moe-part='dialog-content'] { min-width: 0; }
+  :is([data-illust-slot-mode='overlay'],[data-illust-slot-mode='background']) > img {
+    position: absolute; width: min(var(--moe-illust-slot-width),var(--moe-illust-slot-max-width)); height: var(--moe-illust-slot-height);
+    max-height: var(--moe-illust-slot-max-height); left: var(--moe-illust-slot-x); top: var(--moe-illust-slot-y); opacity: var(--moe-illust-slot-opacity);
+    transform: translate(calc(var(--moe-illust-slot-shift-x) + var(--moe-illust-slot-offset-x) + var(--moe-illust-slot-crop-x)),calc(var(--moe-illust-slot-shift-y) + var(--moe-illust-slot-offset-y) + var(--moe-illust-slot-crop-y))) rotate(var(--moe-illust-slot-rotation)) scale(var(--moe-illust-slot-scale-x),var(--moe-illust-slot-scale-y));
+  }
+  [data-illust-slot-mode='background'][data-illust-slot-cover] > img { inset: 0; height: 100%; width: 100%; transform: rotate(var(--moe-illust-slot-rotation)) scale(var(--moe-illust-slot-scale-x),var(--moe-illust-slot-scale-y)); }
+  [data-illust-slot-mask='fade'] > img { mask-image: var(--moe-illust-slot-mask); }
+  [data-illust-slot-mask='silhouette'] { background-color: var(--moe-accent); }
+  [data-illust-slot-pattern] { opacity: var(--moe-illust-slot-opacity); }
+  [data-moe-illust-slot-scrim] { position: absolute; inset: 0; background: color-mix(in srgb,var(--moe-surface) var(--moe-illust-slot-scrim),transparent); }
+  [data-illust-slot-mode='anchor'] > img {
+    position: absolute; width: var(--moe-illust-slot-width); height: var(--moe-illust-slot-height); max-height: var(--moe-illust-slot-max-height);
+    left: var(--moe-illust-slot-anchor-x,50%); top: var(--moe-illust-slot-anchor-y,50%); opacity: var(--moe-illust-slot-opacity);
+    transform: translate(calc(-50% + var(--moe-illust-slot-offset-x)),calc(-100% + var(--moe-illust-slot-offset-y))) rotate(var(--moe-illust-slot-rotation)) scale(var(--moe-illust-slot-scale-x),var(--moe-illust-slot-scale-y));
+  }
+  [data-illust-slot-anchor='inline-start']:dir(rtl) { --moe-illust-slot-x:100% !important; --moe-illust-slot-shift-x:-100% !important; }
+  [data-illust-slot-anchor='inline-end']:dir(rtl) { --moe-illust-slot-x:0% !important; --moe-illust-slot-shift-x:0% !important; }
+  [data-moe-illust-slot-layer]:is([data-illust-slot-from='sm'], [data-illust-slot-from='md'], [data-illust-slot-from='lg'], [data-illust-slot-from='xl']) { display: none; }
+  @media (min-width: 36rem) {
+    [data-moe-illust-slot-layer][data-illust-slot-from='sm'] { display: grid; }
+    [data-moe-illust-slot-layer][data-illust-slot-until='sm'] { display: none; }
+    [data-moe-illust-slot-host] {
+      --mi-display:var(--moe-illust-slot-display-sm); --mi-direction:var(--moe-illust-slot-direction-sm); --mi-body:var(--moe-illust-slot-body-sm);
+      --mi-flex:var(--moe-illust-slot-flex-sm); --mi-slot:var(--moe-illust-slot-slot-sm); --mi-slot-leading:var(--moe-illust-slot-slot-leading-sm); --mi-slot-trailing:var(--moe-illust-slot-slot-trailing-sm); --mi-stage:var(--moe-illust-slot-stage-sm);
+      --mi-stage-border:var(--moe-illust-slot-stage-border-sm); --mi-stage-shadow:var(--moe-illust-slot-stage-shadow-sm); --mi-stage-background:var(--moe-illust-slot-stage-background-sm); --mi-stage-outline:var(--moe-illust-slot-stage-outline-sm); --mi-stage-padding:var(--moe-illust-slot-stage-padding-sm); --mi-stage-outer-shadow:var(--moe-illust-slot-stage-outer-shadow-sm);
+      --mi-left:var(--moe-illust-slot-reserve-left-sm); --mi-right:var(--moe-illust-slot-reserve-right-sm); --mi-top:var(--moe-illust-slot-reserve-top-sm); --mi-bottom:var(--moe-illust-slot-reserve-bottom-sm);
+    }
+  }
+  @media (min-width: 54rem) {
+    [data-moe-illust-slot-layer][data-illust-slot-from='md'] { display: grid; }
+    [data-moe-illust-slot-layer][data-illust-slot-until='md'] { display: none; }
+    [data-moe-illust-slot-host] {
+      --mi-display:var(--moe-illust-slot-display-md); --mi-direction:var(--moe-illust-slot-direction-md); --mi-body:var(--moe-illust-slot-body-md);
+      --mi-flex:var(--moe-illust-slot-flex-md); --mi-slot:var(--moe-illust-slot-slot-md); --mi-slot-leading:var(--moe-illust-slot-slot-leading-md); --mi-slot-trailing:var(--moe-illust-slot-slot-trailing-md); --mi-stage:var(--moe-illust-slot-stage-md);
+      --mi-stage-border:var(--moe-illust-slot-stage-border-md); --mi-stage-shadow:var(--moe-illust-slot-stage-shadow-md); --mi-stage-background:var(--moe-illust-slot-stage-background-md); --mi-stage-outline:var(--moe-illust-slot-stage-outline-md); --mi-stage-padding:var(--moe-illust-slot-stage-padding-md); --mi-stage-outer-shadow:var(--moe-illust-slot-stage-outer-shadow-md);
+      --mi-left:var(--moe-illust-slot-reserve-left-md); --mi-right:var(--moe-illust-slot-reserve-right-md); --mi-top:var(--moe-illust-slot-reserve-top-md); --mi-bottom:var(--moe-illust-slot-reserve-bottom-md);
+    }
+  }
+  @media (min-width: 72rem) {
+    [data-moe-illust-slot-layer][data-illust-slot-from='lg'] { display: grid; }
+    [data-moe-illust-slot-layer][data-illust-slot-until='lg'] { display: none; }
+    [data-moe-illust-slot-host] {
+      --mi-display:var(--moe-illust-slot-display-lg); --mi-direction:var(--moe-illust-slot-direction-lg); --mi-body:var(--moe-illust-slot-body-lg);
+      --mi-flex:var(--moe-illust-slot-flex-lg); --mi-slot:var(--moe-illust-slot-slot-lg); --mi-slot-leading:var(--moe-illust-slot-slot-leading-lg); --mi-slot-trailing:var(--moe-illust-slot-slot-trailing-lg); --mi-stage:var(--moe-illust-slot-stage-lg);
+      --mi-stage-border:var(--moe-illust-slot-stage-border-lg); --mi-stage-shadow:var(--moe-illust-slot-stage-shadow-lg); --mi-stage-background:var(--moe-illust-slot-stage-background-lg); --mi-stage-outline:var(--moe-illust-slot-stage-outline-lg); --mi-stage-padding:var(--moe-illust-slot-stage-padding-lg); --mi-stage-outer-shadow:var(--moe-illust-slot-stage-outer-shadow-lg);
+      --mi-left:var(--moe-illust-slot-reserve-left-lg); --mi-right:var(--moe-illust-slot-reserve-right-lg); --mi-top:var(--moe-illust-slot-reserve-top-lg); --mi-bottom:var(--moe-illust-slot-reserve-bottom-lg);
+    }
+  }
+  @media (min-width: 90rem) {
+    [data-moe-illust-slot-layer][data-illust-slot-from='xl'] { display: grid; }
+    [data-moe-illust-slot-layer][data-illust-slot-until='xl'] { display: none; }
+    [data-moe-illust-slot-host] {
+      --mi-display:var(--moe-illust-slot-display-xl); --mi-direction:var(--moe-illust-slot-direction-xl); --mi-body:var(--moe-illust-slot-body-xl);
+      --mi-flex:var(--moe-illust-slot-flex-xl); --mi-slot:var(--moe-illust-slot-slot-xl); --mi-slot-leading:var(--moe-illust-slot-slot-leading-xl); --mi-slot-trailing:var(--moe-illust-slot-slot-trailing-xl); --mi-stage:var(--moe-illust-slot-stage-xl);
+      --mi-stage-border:var(--moe-illust-slot-stage-border-xl); --mi-stage-shadow:var(--moe-illust-slot-stage-shadow-xl); --mi-stage-background:var(--moe-illust-slot-stage-background-xl); --mi-stage-outline:var(--moe-illust-slot-stage-outline-xl); --mi-stage-padding:var(--moe-illust-slot-stage-padding-xl); --mi-stage-outer-shadow:var(--moe-illust-slot-stage-outer-shadow-xl);
+      --mi-left:var(--moe-illust-slot-reserve-left-xl); --mi-right:var(--moe-illust-slot-reserve-right-xl); --mi-top:var(--moe-illust-slot-reserve-top-xl); --mi-bottom:var(--moe-illust-slot-reserve-bottom-xl);
+    }
+  }
+  /* 原有 Grid 與 Stack 的排版變數在插圖占用空間時由內容容器繼承。 */
+  [data-moe-part='grid'][data-illust-slot-explicit] > [data-moe-illust-slot-content] {
+    grid-template-columns: repeat(var(--moe-grid-column-count),minmax(0,1fr));
+    grid-auto-columns: minmax(0,1fr); row-gap:var(--moe-grid-row-gap); column-gap:var(--moe-grid-column-gap);
+    align-items:var(--moe-grid-align); justify-items:var(--moe-grid-justify);
+  }
+  [data-moe-part='grid'][data-layout='auto'] > [data-moe-illust-slot-content] {
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--moe-grid-min-item-width)),1fr));
+  }
+  [data-moe-part='stack'][data-illust-slot-explicit] > [data-moe-illust-slot-content] { flex-direction:var(--moe-stack-direction); align-items:var(--moe-stack-align); justify-content:var(--moe-stack-justify); gap:var(--moe-stack-gap); }
+  [data-moe-part='stack'][data-wrap='true'] > [data-moe-illust-slot-content] { flex-wrap:wrap; }
+  [data-moe-part='bottom-navigation-item'][data-illust-slot-explicit] > [data-moe-illust-slot-content] { flex-direction: column; align-items: center; }
+  [data-moe-part='card'][data-illust-slot-explicit] > [data-moe-illust-slot-content] { flex-direction:column; align-items:stretch; }
+  @media (min-width: 36rem) { [data-moe-part='stack'][data-illust-slot-explicit] > [data-moe-illust-slot-content] { flex-direction:var(--moe-stack-direction-sm); } }
+  @media (min-width: 54rem) { [data-moe-part='stack'][data-illust-slot-explicit] > [data-moe-illust-slot-content] { flex-direction:var(--moe-stack-direction-md); } }
+  @media (min-width: 72rem) { [data-moe-part='stack'][data-illust-slot-explicit] > [data-moe-illust-slot-content] { flex-direction:var(--moe-stack-direction-lg); } }
+  @media (min-width: 90rem) { [data-moe-part='stack'][data-illust-slot-explicit] > [data-moe-illust-slot-content] { flex-direction:var(--moe-stack-direction-xl); } }
+}

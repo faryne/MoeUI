@@ -36,7 +36,7 @@ export function DropdownMenuOptions() {
         </DropdownMenu.RadioGroup>
         <DropdownMenu.Sub>
           <DropdownMenu.SubTrigger>檢視方式</DropdownMenu.SubTrigger>
-          <DropdownMenu.SubContent characterArt={null}>
+          <DropdownMenu.SubContent illustSlot={null}>
             <DropdownMenu.RadioGroup value={view} onValueChange={setView}>
               <DropdownMenu.RadioItem value="grid">網格</DropdownMenu.RadioItem>
               <DropdownMenu.RadioItem value="list">清單</DropdownMenu.RadioItem>
@@ -52,7 +52,7 @@ export function DropdownMenuOptions() {
 export function DropdownMenuCharacterArt() {
   const { theme } = useMoeTheme();
   const [mode, setMode] = useState<'default' | 'replace' | 'none'>('default');
-  const custom: Theme = { ...theme, components: { ...theme.components, dropdownMenu: { characterArt: { src: './assets/cafe-character.webp' } } } };
+  const custom: Theme = { ...theme, components: { ...theme.components, dropdownMenu: { illustSlot: { src: './assets/cafe-character.webp' } } } };
   return <ThemeProvider theme={custom}>
     <div className="demo-stack">
       <div className="demo-row">
@@ -62,7 +62,7 @@ export function DropdownMenuCharacterArt() {
       </div>
       <DropdownMenu.Root>
         <DropdownMenu.Trigger asChild><Button>開啟選單</Button></DropdownMenu.Trigger>
-        <DropdownMenu.Content characterArt={mode === 'none' ? null : mode === 'replace' ? { src: './assets/librarian.webp' } : undefined}>
+        <DropdownMenu.Content illustSlot={mode === 'none' ? null : mode === 'replace' ? { src: './assets/librarian.webp' } : undefined}>
           <DropdownMenu.Item>作品清單</DropdownMenu.Item><DropdownMenu.Item>收藏紀錄</DropdownMenu.Item>
         </DropdownMenu.Content>
       </DropdownMenu.Root>
@@ -109,7 +109,7 @@ export function PopoverPlacement() {
 export function PopoverCharacterArt() {
   const { theme } = useMoeTheme();
   const [mode, setMode] = useState<'default' | 'replace' | 'none'>('default');
-  const custom: Theme = { ...theme, components: { ...theme.components, popover: { characterArt: { src: './assets/curator.webp' } } } };
+  const custom: Theme = { ...theme, components: { ...theme.components, popover: { illustSlot: { src: './assets/curator.webp' } } } };
   return <ThemeProvider theme={custom}>
     <div className="demo-stack">
       <div className="demo-row">
@@ -119,7 +119,7 @@ export function PopoverCharacterArt() {
       </div>
       <Popover.Root>
         <Popover.Trigger asChild><Button>開啟提示面板</Button></Popover.Trigger>
-        <Popover.Content aria-label="作品提示" characterArt={mode === 'none' ? null : mode === 'replace' ? { src: './assets/librarian.webp' } : undefined}>
+        <Popover.Content aria-label="作品提示" illustSlot={mode === 'none' ? null : mode === 'replace' ? { src: './assets/librarian.webp' } : undefined}>
           <div className="demo-stack"><strong>作品清單</strong><span>可以從收藏的作品開始瀏覽。</span><Popover.Close asChild><Button size="sm">知道了</Button></Popover.Close></div>
         </Popover.Content>
       </Popover.Root>
@@ -152,7 +152,7 @@ export function TooltipCompound() {
 export function TooltipCharacterArt() {
   const { theme } = useMoeTheme();
   const [mode, setMode] = useState<'default' | 'replace' | 'none'>('default');
-  const custom: Theme = { ...theme, components: { ...theme.components, tooltip: { characterArt: { src: './assets/cafe-character.webp' } } } };
+  const custom: Theme = { ...theme, components: { ...theme.components, tooltip: { illustSlot: { src: './assets/cafe-character.webp' } } } };
   return <ThemeProvider theme={custom}>
     <div className="demo-stack">
       <div className="demo-row">
@@ -161,7 +161,7 @@ export function TooltipCharacterArt() {
         <Button size="sm" onClick={() => setMode('none')}>清空角色</Button>
       </div>
       <Tooltip content="滑鼠移入或鍵盤聚焦可顯示提示" delayDuration={150}
-        characterArt={mode === 'none' ? null : mode === 'replace' ? { src: './assets/librarian.webp' } : undefined}>
+        illustSlot={mode === 'none' ? null : mode === 'replace' ? { src: './assets/librarian.webp' } : undefined}>
         <Button>顯示角色提示</Button>
       </Tooltip>
     </div>
@@ -187,7 +187,7 @@ export function BreadcrumbsSeparator() {
 export function BreadcrumbsCharacterArt() {
   const { theme } = useMoeTheme();
   const [mode, setMode] = useState<'default' | 'replace' | 'none'>('default');
-  const custom: Theme = { ...theme, components: { ...theme.components, breadcrumbs: { separator: '›', characterArt: { src: './assets/cafe-character.webp' } } } };
+  const custom: Theme = { ...theme, components: { ...theme.components, breadcrumbs: { separator: '›', illustSlot: { src: './assets/cafe-character.webp' } } } };
   return <ThemeProvider theme={custom}>
     <div className="demo-stack">
       <div className="demo-row">
@@ -195,7 +195,7 @@ export function BreadcrumbsCharacterArt() {
         <Button size="sm" onClick={() => setMode('replace')}>替換角色</Button>
         <Button size="sm" onClick={() => setMode('none')}>清空角色</Button>
       </div>
-      <Breadcrumbs characterArt={mode === 'none' ? null : mode === 'replace' ? { src: './assets/librarian.webp' } : undefined}>
+      <Breadcrumbs illustSlot={mode === 'none' ? null : mode === 'replace' ? { src: './assets/librarian.webp' } : undefined}>
         <Link href="#BreadcrumbsCharacterArt">首頁</Link><span aria-current="page">收藏紀錄</span>
       </Breadcrumbs>
     </div>
@@ -231,7 +231,7 @@ export function BottomNavigationLinks() {
 export function BottomNavigationCharacterArt() {
   const { theme } = useMoeTheme();
   const [mode, setMode] = useState<'default' | 'replace' | 'none'>('default');
-  const custom: Theme = { ...theme, components: { ...theme.components, bottomNavigation: { characterArt: { src: './assets/curator.webp' } } } };
+  const custom: Theme = { ...theme, components: { ...theme.components, bottomNavigation: { illustSlot: { src: './assets/curator.webp' } } } };
   return <ThemeProvider theme={custom}>
     <div className="demo-stack">
       <div className="demo-row">
@@ -239,9 +239,9 @@ export function BottomNavigationCharacterArt() {
         <Button size="sm" onClick={() => setMode('replace')}>替換角色</Button>
         <Button size="sm" onClick={() => setMode('none')}>清空角色</Button>
       </div>
-      <BottomNavigation defaultValue="works" characterArt={mode === 'none' ? null : mode === 'replace' ? { src: './assets/librarian.webp' } : undefined}>
+      <BottomNavigation defaultValue="works" illustSlot={mode === 'none' ? null : mode === 'replace' ? { src: './assets/librarian.webp' } : undefined}>
         <BottomNavigation.Item value="works" icon="▦">作品</BottomNavigation.Item>
-        <BottomNavigation.Item value="favorites" icon="♡" characterArt={{ src: './assets/cafe-character.webp' }}>收藏</BottomNavigation.Item>
+        <BottomNavigation.Item value="favorites" icon="♡" illustSlot={{ src: './assets/cafe-character.webp' }}>收藏</BottomNavigation.Item>
       </BottomNavigation>
     </div>
   </ThemeProvider>;

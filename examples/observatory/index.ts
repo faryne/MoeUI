@@ -4,5 +4,5 @@ import './theme.css';
 
 export const observatory = {
   id: 'observatory', label: 'Observatory',
-  components: { dialog: { characterArt: { src: curator, label: '觀星館員' } }, emptyState: { characterArt: { src: curator } } },
+  components: { dialog: { illustSlot: { src: curator, label: '觀星館員' } }, emptyState: { illustSlot: { src: curator } } },
 } satisfies Theme;

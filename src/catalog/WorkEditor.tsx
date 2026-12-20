@@ -1,13 +1,13 @@
 import { useRef, useState, type FormEvent } from 'react';
 import { customizeValidator } from '@rjsf/validator-ajv8';
 import type { RJSFValidationError } from '@rjsf/utils';
-import { Alert, Button, Dialog, Field, Input, Select, useMoeTheme, type CharacterArtSide, type Theme } from 'moe-ui';
+import { Alert, Button, Dialog, Field, Input, Select, useMoeTheme, type IllustSlotInput, type IllustSlotOverride, type Theme } from 'moe-ui';
 import { genres, schema, statuses, uiSchema, type Work, type WorkFields } from './model';
 import type { RequestResult } from './useCatalogCollection';
 
 const statusOptions = Object.entries(statuses).map(([value, label]) => ({ value, label }));
 const genreOptions = Object.entries(genres).map(([value, label]) => ({ value, label }));
-const characterArtSideOptions = [
+const illustSlotSideOptions = [
   { value: 'default', label: '跟隨主題' }, { value: 'left', label: '左側' }, { value: 'right', label: '右側' },
 ];
 const validator = customizeValidator<WorkFields>();
@@ -34,19 +34,21 @@ export function WorkEditor({ work, themes, pending, onThemeChange, onSave, onClo
   const { theme } = useMoeTheme();
   const [draft, setDraft] = useState<WorkFields>({ title: work.title, status: work.status, genre: work.genre });
   const [portrait, setPortrait] = useState('default');
-  const [characterArtSide, setCharacterArtSide] = useState<CharacterArtSide | 'default'>('default');
+  const [illustSlotSide, setIllustSlotSide] = useState<'left' | 'right' | 'default'>('default');
   const [titleError, setTitleError] = useState<string>();
   const [formError, setFormError] = useState('');
   const [saveFailed, setSaveFailed] = useState(false);
   const titleRef = useRef<HTMLInputElement>(null);
-  const selectedCharacterArt = portrait === 'default' ? theme.components?.dialog?.characterArt : portrait === 'none' ? null
-    : themes.find(option => option.id === portrait)?.components?.dialog?.characterArt;
-  const characterArt = selectedCharacterArt && { ...selectedCharacterArt,
-    side: characterArtSide === 'default' ? theme.components?.dialog?.characterArt?.side : characterArtSide,
-  };
+  const selectedIllustSlot = portrait === 'default' ? theme.components?.dialog?.illustSlot : portrait === 'none' ? null
+    : themes.find(option => option.id === portrait)?.components?.dialog?.illustSlot;
+  const firstLayer = (value?: IllustSlotInput | null): IllustSlotOverride | undefined =>
+    value && 'src' in value ? value : Array.isArray(value) ? value[0] : undefined;
+  const image = firstLayer(selectedIllustSlot);
+  const illustSlot = selectedIllustSlot === null ? null : illustSlotSide === 'default' ? selectedIllustSlot :
+    image && { ...image, presentation: { mode: 'flow' as const, layout: 'side' as const, anchor: illustSlotSide === 'left' ? 'left-center' as const : 'right-center' as const } };
   const portraitOptions = themes.filter((option, index) => {
-    const image = option.components?.dialog?.characterArt;
-    return image && themes.findIndex(other => other.components?.dialog?.characterArt?.src === image.src) === index;
+    const image = firstLayer(option.components?.dialog?.illustSlot);
+    return image?.src && themes.findIndex(other => firstLayer(other.components?.dialog?.illustSlot)?.src === image.src) === index;
   });
 
   function updateDraft<Key extends keyof WorkFields>(key: Key, value: WorkFields[Key]) {
@@ -75,7 +77,7 @@ export function WorkEditor({ work, themes, pending, onThemeChange, onSave, onClo
   }
 
   return <Dialog.Root open onOpenChange={open => { if (!open && !pending) onClose(); }}>
-    <Dialog.Content characterArt={characterArt} closeLabel="關閉視窗" showClose={!pending}
+    <Dialog.Content illustSlot={illustSlot} closeLabel="關閉視窗" showClose={!pending}
       onEscapeKeyDown={event => { if (pending) event.preventDefault(); }}
       onPointerDownOutside={event => { if (pending) event.preventDefault(); }}
       onCloseAutoFocus={event => { event.preventDefault(); restoreFocus(); }}>
@@ -85,11 +87,11 @@ export function WorkEditor({ work, themes, pending, onThemeChange, onSave, onClo
         <Field label="角色立繪">
           <Select size="sm" value={portrait} onValueChange={setPortrait} options={[
             { value: 'default', label: '跟隨主題' }, { value: 'none', label: '不顯示' },
-            ...portraitOptions.map(option => ({ value: option.id, label: option.components?.dialog?.characterArt?.label ?? option.label })),
+            ...portraitOptions.map(option => ({ value: option.id, label: firstLayer(option.components?.dialog?.illustSlot)?.label ?? option.label })),
           ]} />
         </Field>
         <Field label="立繪位置">
-          <Select size="sm" value={characterArtSide} onValueChange={value => setCharacterArtSide(value as CharacterArtSide | 'default')} options={characterArtSideOptions} />
+          <Select size="sm" value={illustSlotSide} onValueChange={value => setIllustSlotSide(value as 'left' | 'right' | 'default')} options={illustSlotSideOptions} />
         </Field>
         <Field label="預覽主題">
           <Select size="sm" value={theme.id} onValueChange={onThemeChange} options={themes.map(option => ({ value: option.id, label: option.label }))} />
@@ -132,7 +134,7 @@ export function DeleteWorkDialog({ work, pending, onDelete, onClose, restoreFocu
     if (result === 'failure') setFailed(true);
   }
   return <Dialog.Root open onOpenChange={open => { if (!open && !pending) onClose(); }}>
-    <Dialog.Content characterArt={null} presentation="standard" showClose={!pending} closeLabel="關閉視窗"
+    <Dialog.Content illustSlot={null} presentation="standard" showClose={!pending} closeLabel="關閉視窗"
       onEscapeKeyDown={event => { if (pending) event.preventDefault(); }}
       onPointerDownOutside={event => { if (pending) event.preventDefault(); }}
       onCloseAutoFocus={event => { event.preventDefault(); restoreFocus(); }}>

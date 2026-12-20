@@ -1,76 +1,87 @@
+import { resolveIllustSlot, type IllustSlotProps } from '../illustSlot.js';
+import { IllustSlotFrame, IllustSlotLayers } from './IllustSlot.js';
 import type { ComponentPropsWithRef, CSSProperties, ElementType, ReactNode } from 'react';
 import { spacingValue, type Spacing } from '../layout.js';
-import { useMoePart, useMoeTheme, type CharacterArt } from '../theme.js';
+import { useMoePart, useMoeTheme } from '../theme.js';
 import { ActionElement, type ActionElementProps } from './ActionElement.js';
 import { Decoration } from './Decoration.js';
 
 export type CardVariant = 'elevated' | 'outlined' | 'flat';
 export type CardActionLayout = 'vertical' | 'horizontal';
 
-export interface CardOptions {
+export interface CardOptions extends IllustSlotProps {
   variant?: CardVariant;
   padding?: Spacing;
   decoration?: ReactNode;
-  characterArt?: CharacterArt | null;
 }
 
 export interface CardProps extends ComponentPropsWithRef<'article'>, CardOptions {}
 
-export interface CardSectionProps extends ComponentPropsWithRef<'div'> {
+export interface CardSectionProps extends ComponentPropsWithRef<'div'>, IllustSlotProps {
   padding?: Spacing;
 }
 
-export interface CardCoverProps extends ComponentPropsWithRef<'div'> {
+export interface CardCoverProps extends ComponentPropsWithRef<'div'>, IllustSlotProps {
   aspectRatio?: CSSProperties['aspectRatio'];
   fit?: CSSProperties['objectFit'];
 }
 
-export type CardActionAreaProps<T extends ElementType = 'button'> = {
+export type CardActionAreaProps<T extends ElementType = 'button'> = IllustSlotProps & {
   as?: T;
   layout?: CardActionLayout;
-} & Omit<ActionElementProps<T>, 'as' | 'layout'>;
+} & Omit<ActionElementProps<T>, keyof IllustSlotProps | 'as' | 'layout'>;
 
-function CardRoot({ variant, padding, decoration, characterArt, children, style, ...props }: CardProps) {
+function CardRoot({ variant, padding, decoration, illustSlot, characterArt, children, style, ...props }: CardProps) {
   const { theme } = useMoeTheme();
   const defaults = theme.components?.card;
   const part = useMoePart('card');
-  const characterArtPart = useMoePart('card-character-art');
   const ornament = decoration === undefined ? defaults?.decoration : decoration;
-  const image = characterArt === undefined ? defaults?.characterArt : characterArt;
+  const art = resolveIllustSlot({illustSlot, characterArt}, defaults, { preserveLegacy: true, bodyDisplay: "flex" });
 
   return (
-    <article {...props} {...part} data-variant={variant ?? defaults?.variant ?? 'elevated'} data-has-character-art={Boolean(image)}
-      style={{ padding: spacingValue(padding ?? defaults?.padding), ...style }}>
+    <article {...props} {...part} data-variant={variant ?? defaults?.variant ?? 'elevated'}
+      {...art.host({ padding: spacingValue(padding ?? defaults?.padding), ...style })}>
       <Decoration part="card-decoration">{ornament}</Decoration>
-      {children}
-      {image && <div {...characterArtPart}><img src={image.src} alt={image.alt ?? ''} /></div>}
+      <IllustSlotFrame art={art} part="card-illust-slot">{children}<IllustSlotLayers kind="legacy" part="card-illust-slot" art={art} /></IllustSlotFrame>
     </article>
   );
 }
 
-function CardHeader({ padding, style, ...props }: CardSectionProps) {
-  return <div {...props} {...useMoePart('card-header')} style={{ padding: spacingValue(padding), ...style }} />;
+function CardHeader({ illustSlot, characterArt, children, padding, style, ...props }: CardSectionProps) {
+  const { theme } = useMoeTheme();
+  const art = resolveIllustSlot({illustSlot, characterArt}, theme.components?.cardHeader, { defaultSize: '3rem' });
+  return <div {...props} {...useMoePart('card-header')} {...art.host({ padding: spacingValue(padding), ...style })}><IllustSlotFrame art={art} part="card-header-illust-slot">{children}</IllustSlotFrame></div>;
 }
 
-function CardCover({ aspectRatio, fit, style, ...props }: CardCoverProps) {
+function CardCover({ illustSlot, characterArt, children, aspectRatio, fit, style, ...props }: CardCoverProps) {
+  const { theme } = useMoeTheme();
+  const art = resolveIllustSlot({illustSlot, characterArt}, theme.components?.cardCover, { defaultSize: '3rem' });
   return <div {...props} {...useMoePart('card-cover')} data-aspect-ratio={aspectRatio !== undefined || undefined}
-    style={{ aspectRatio, '--moe-cover-fit': fit, ...style } as CSSProperties} />;
+    {...art.host({ aspectRatio, '--moe-cover-fit': fit, ...style } as CSSProperties)}><IllustSlotFrame art={art} part="card-cover-illust-slot">{children}</IllustSlotFrame></div>;
 }
 
-function CardBody({ padding, style, ...props }: CardSectionProps) {
-  return <div {...props} {...useMoePart('card-body')} style={{ padding: spacingValue(padding), ...style }} />;
+function CardBody({ illustSlot, characterArt, children, padding, style, ...props }: CardSectionProps) {
+  const { theme } = useMoeTheme();
+  const art = resolveIllustSlot({illustSlot, characterArt}, theme.components?.cardBody, { defaultSize: '3rem' });
+  return <div {...props} {...useMoePart('card-body')} {...art.host({ padding: spacingValue(padding), ...style })}><IllustSlotFrame art={art} part="card-body-illust-slot">{children}</IllustSlotFrame></div>;
 }
 
-function CardFooter({ padding, style, ...props }: CardSectionProps) {
-  return <div {...props} {...useMoePart('card-footer')} style={{ padding: spacingValue(padding), ...style }} />;
+function CardFooter({ illustSlot, characterArt, children, padding, style, ...props }: CardSectionProps) {
+  const { theme } = useMoeTheme();
+  const art = resolveIllustSlot({illustSlot, characterArt}, theme.components?.cardFooter, { defaultSize: '3rem' });
+  return <div {...props} {...useMoePart('card-footer')} {...art.host({ padding: spacingValue(padding), ...style })}><IllustSlotFrame art={art} part="card-footer-illust-slot">{children}</IllustSlotFrame></div>;
 }
 
-function CardActions(props: ComponentPropsWithRef<'div'>) {
-  return <div {...props} {...useMoePart('card-actions')} />;
+function CardActions({ illustSlot, characterArt, children, ...props }: ComponentPropsWithRef<'div'> & IllustSlotProps) {
+  const { theme } = useMoeTheme();
+  const art = resolveIllustSlot({illustSlot, characterArt}, theme.components?.cardActions, { defaultSize: '3rem' });
+  return <div {...props} {...useMoePart('card-actions')} {...art.host(props.style)}><IllustSlotFrame art={art} part="card-actions-illust-slot">{children}</IllustSlotFrame></div>;
 }
 
-function CardActionArea<T extends ElementType = 'button'>({ layout = 'vertical', ...props }: CardActionAreaProps<T>) {
-  return <ActionElement<T> {...props as ActionElementProps<T>} {...useMoePart('card-action-area')} data-layout={layout} />;
+function CardActionArea<T extends ElementType = 'button'>({ illustSlot, characterArt, children, layout = 'vertical', ...props }: CardActionAreaProps<T>) {
+  const { theme } = useMoeTheme();
+  const art = resolveIllustSlot({illustSlot, characterArt}, theme.components?.cardActionArea, { defaultSize: '3rem' });
+  return <ActionElement<T> {...props as ActionElementProps<T>} {...useMoePart('card-action-area')} data-layout={layout} {...art.host(props.style)}><IllustSlotFrame art={art} part="card-action-area-illust-slot">{children}</IllustSlotFrame></ActionElement>;
 }
 
 export const Card = Object.assign(CardRoot, {

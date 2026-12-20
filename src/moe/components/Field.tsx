@@ -1,10 +1,12 @@
+import { resolveIllustSlot, type IllustSlotProps } from '../illustSlot.js';
+import { IllustSlotFrame } from './IllustSlot.js';
 import { createContext, useContext, useId, type AriaAttributes, type ComponentPropsWithRef, type ReactNode } from 'react';
 import { useMoePart, useMoeTheme } from '../theme.js';
 import { Decoration } from './Decoration.js';
 
 export type ControlSize = 'sm' | 'md' | 'lg';
 
-export interface FieldProps extends ComponentPropsWithRef<'div'> {
+export interface FieldProps extends ComponentPropsWithRef<'div'>, IllustSlotProps {
   label?: ReactNode;
   description?: ReactNode;
   error?: ReactNode;
@@ -51,9 +53,10 @@ export function useFieldControl(props: FieldControlProps = {}) {
   };
 }
 
-export function Field({ label, description, error, controlId, required = false, disabled = false,
+export function Field({ illustSlot, characterArt, label, description, error, controlId, required = false, disabled = false,
   invalid = false, layout = 'stacked', decoration, children, ...props }: FieldProps) {
   const { theme } = useMoeTheme();
+  const art = resolveIllustSlot({illustSlot, characterArt}, theme.components?.field, { bodyDisplay: 'grid' });
   const generatedId = useId();
   const id = controlId ?? `moe-field-${generatedId}`;
   const hasDescription = description != null && description !== false && description !== '';
@@ -71,7 +74,8 @@ export function Field({ label, description, error, controlId, required = false, 
   const describedBy = [descriptionId, errorId].filter(Boolean).join(' ') || undefined;
 
   return (
-    <div {...props} {...root} data-layout={layout} data-invalid={isInvalid || undefined} data-disabled={disabled || undefined} data-required={required || undefined}>
+    <div {...props} {...root} data-layout={layout} data-invalid={isInvalid || undefined} data-disabled={disabled || undefined} data-required={required || undefined} {...art.host(props.style)}>
+      <IllustSlotFrame art={art} part="field-illust-slot">
       {label != null && <label {...labelPart} htmlFor={id}>
         {label}{required && <span {...requiredPart} aria-hidden="true"> *</span>}
       </label>}
@@ -81,6 +85,7 @@ export function Field({ label, description, error, controlId, required = false, 
       {hasDescription && <div {...descriptionPart} id={descriptionId}>{description}</div>}
       {hasError && <div {...errorPart} id={errorId} role="alert">{error}</div>}
       <Decoration part="field-decoration">{ornament}</Decoration>
+      </IllustSlotFrame>
     </div>
   );
 }

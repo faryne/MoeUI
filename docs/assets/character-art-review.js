@@ -342,7 +342,7 @@ function proposal(config) {
 
 function renderInspector() {
   renderPreview(inspector,selected,'inspector');
-  $('config-code').textContent='characterArt={'+JSON.stringify(proposal(selected),null,2)+'}';
+  $('config-code').textContent='illustSlot={'+JSON.stringify(proposal(selected),null,2)+'}';
 }
 function selectPreset(id, scroll = false) {
   selected=preset(id);

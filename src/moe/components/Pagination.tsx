@@ -1,17 +1,17 @@
+import { resolveIllustSlot, type IllustSlotProps } from '../illustSlot.js';
+import { IllustSlotLayers } from './IllustSlot.js';
 import { useState, type ComponentPropsWithRef, type ReactNode } from 'react';
-import { useMoePart, useMoeTheme, type CharacterArt } from '../theme.js';
+import { useMoePart, useMoeTheme } from '../theme.js';
 import type { ControlSize } from './Field.js';
-import { CharacterArtSlot } from './CharacterArtSlot.js';
 import { Decoration } from './Decoration.js';
 
 export type PaginationItemType = 'page' | 'first' | 'previous' | 'next' | 'last';
 
-export interface PaginationOptions {
+export interface PaginationOptions extends IllustSlotProps {
   size?: ControlSize;
   siblingCount?: number;
   boundaryCount?: number;
   showFirstLast?: boolean;
-  characterArt?: CharacterArt | null;
   decoration?: ReactNode;
 }
 
@@ -49,7 +49,7 @@ function pageItems(count: number, page: number, siblings: number, boundaries: nu
 }
 
 export function Pagination({ count, page, defaultPage = 1, onPageChange, size, siblingCount, boundaryCount, showFirstLast, disabled = false,
-  getItemLabel = defaultItemLabel, getPageHref, characterArt, decoration, ...props }: PaginationProps) {
+  getItemLabel = defaultItemLabel, getPageHref, illustSlot, characterArt, decoration, ...props }: PaginationProps) {
   const { theme } = useMoeTheme();
   const defaults = theme.components?.pagination;
   const part = useMoePart('pagination');
@@ -62,7 +62,7 @@ export function Pagination({ count, page, defaultPage = 1, onPageChange, size, s
   const siblings = nonNegative(siblingCount ?? defaults?.siblingCount ?? 1);
   const boundaries = nonNegative(boundaryCount ?? defaults?.boundaryCount ?? 1);
   const firstLast = showFirstLast ?? defaults?.showFirstLast ?? false;
-  const art = characterArt === undefined ? defaults?.characterArt : characterArt;
+  const art = resolveIllustSlot({illustSlot, characterArt}, defaults, { preserveLegacy: true, nativeBody: true, defaultSize: '2.5rem', anchorTargets: ['current-page'] });
   const change = (next: number) => {
     if (next === current) return;
     if (page === undefined) setLocalPage(next);
@@ -77,14 +77,14 @@ export function Pagination({ count, page, defaultPage = 1, onPageChange, size, s
         ? <a {...attributes} href={getPageHref(target)} onClick={event => {
           if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
           if (onPageChange) { event.preventDefault(); change(target); }
-        }}>{content}</a>
-        : <button {...attributes} type="button" disabled={isDisabled} onClick={() => change(target)}>{content}</button>}
+        }}>{content}{selected && <IllustSlotLayers part="pagination-illust-slot" art={art} target="current-page" />}</a>
+        : <button {...attributes} type="button" disabled={isDisabled} onClick={() => change(target)}>{content}{selected && <IllustSlotLayers part="pagination-illust-slot" art={art} target="current-page" />}</button>}
     </li>;
   };
   if (!total) return null;
-  return <nav aria-label="Pagination" {...props} {...part} data-size={size ?? defaults?.size ?? 'md'} data-has-character-art={Boolean(art)}>
-    <CharacterArtSlot part="pagination-character-art" art={art} />
-    <ul {...list}>
+  return <nav aria-label="Pagination" {...props} {...part} data-size={size ?? defaults?.size ?? 'md'} {...art.host(props.style)}>
+    <IllustSlotLayers kind="legacy" part="pagination-illust-slot" art={art} />
+    <ul {...list} data-moe-illust-slot-content="" data-illust-slot-native-body="">
       {firstLast && control('first', 1, '«', current === 1)}
       {control('previous', Math.max(1, current - 1), '‹', current === 1)}
       {pageItems(total, current, siblings, boundaries).map(value => typeof value === 'number'
@@ -93,6 +93,7 @@ export function Pagination({ count, page, defaultPage = 1, onPageChange, size, s
       {control('next', Math.min(total, current + 1), '›', current === total)}
       {firstLast && control('last', total, '»', current === total)}
     </ul>
+    <IllustSlotLayers part="pagination-illust-slot" art={art} />
     <Decoration part="pagination-decoration">{decoration === undefined ? defaults?.decoration : decoration}</Decoration>
   </nav>;
 }

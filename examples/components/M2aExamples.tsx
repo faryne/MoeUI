@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, IconButton, Card, Tabs, Dialog, useMoeTheme, type CharacterArtSide } from 'moe-ui';
+import { Button, IconButton, Card, Tabs, Dialog, useMoeTheme, type IllustSlotInput } from 'moe-ui';
 import cafe from '../../src/catalog/covers/cafe.webp';
 import { ThemeExtensionExample } from './ThemeExtension';
 import './examples.css';
@@ -8,10 +8,10 @@ export function M2aExamples() {
   const { theme } = useMoeTheme();
   const [liked, setLiked] = useState(false);
   const [name, setName] = useState('放學後的咖啡香');
-  const [characterArtSide, setCharacterArtSide] = useState<CharacterArtSide | 'default'>('default');
+  const [characterArtSide, setCharacterArtSide] = useState<'left' | 'right' | 'default'>('default');
   const [showCharacterArt, setShowCharacterArt] = useState(true);
-  const portrait = theme.components?.dialog?.characterArt;
-  const characterArt = showCharacterArt ? portrait && { ...portrait, side: characterArtSide === 'default' ? portrait.side : characterArtSide } : null;
+  const portrait = theme.components?.dialog?.illustSlot;
+  const illustSlot: IllustSlotInput | null | undefined = showCharacterArt ? characterArtSide === 'default' ? portrait : { presentation: { mode: 'flow', layout: 'side', anchor: characterArtSide === 'left' ? 'left-center' : 'right-center' } } : null;
 
   return (
     <main className="catalog component-examples" aria-labelledby="examples-heading">
@@ -41,11 +41,11 @@ export function M2aExamples() {
             <Card.Body><h3>放學後的咖啡香</h3><p>日常</p></Card.Body>
             <Card.Footer><Card.Actions><Button variant="quiet">檢視</Button><Button size="sm">收藏</Button></Card.Actions></Card.Footer>
           </Card>
-          <Card characterArt={portrait ?? null}>
+          <Card illustSlot={portrait ?? null}>
             <Card.Header><h3>角色插槽</h3></Card.Header>
-            <Card.Body><p>Card 的 characterArt 可以使用 theme 預設圖，也可以由呼叫端指定。</p></Card.Body>
+            <Card.Body><p>Card 的 illustSlot 可以使用 theme 預設圖，也可以由呼叫端指定。</p></Card.Body>
           </Card>
-          <Card decoration={null} characterArt={null}>
+          <Card decoration={null} illustSlot={null}>
             <Card.Header><h3>清空插槽</h3></Card.Header>
             <Card.Body><p>實例將裝飾與角色插槽設定為 null。</p></Card.Body>
           </Card>
@@ -68,13 +68,13 @@ export function M2aExamples() {
         <h2 id="dialog-heading">Dialog</h2>
         <Dialog.Root>
           <Dialog.Trigger asChild><Button variant="primary">開啟角色 Dialog</Button></Dialog.Trigger>
-          <Dialog.Content closeLabel="關閉視窗" characterArt={characterArt}>
+          <Dialog.Content closeLabel="關閉視窗" illustSlot={illustSlot}>
             <Dialog.Title>編輯作品</Dialog.Title>
             <Dialog.Description>可在視窗內切換立繪位置或清空圖片。</Dialog.Description>
             <div className="example-dialog-fields">
               <label>作品名稱<input value={name} onChange={(event) => setName(event.target.value)} /></label>
               <label>立繪位置
-                <select aria-label="範例立繪位置" value={characterArtSide} onChange={(event) => setCharacterArtSide(event.target.value as CharacterArtSide | 'default')}>
+                <select aria-label="範例立繪位置" value={characterArtSide} onChange={(event) => setCharacterArtSide(event.target.value as 'left' | 'right' | 'default')}>
                   <option value="default">跟隨主題</option><option value="left">左側</option><option value="right">右側</option>
                 </select>
               </label>
