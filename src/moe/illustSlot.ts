@@ -199,7 +199,7 @@ function emptyResolution(options: IllustSlotHostOptions) {
   const layers: ResolvedIllustSlot[] = [];
   return {
     layers, legacyLayers: layers, explicitLayers: layers,
-    legacy: undefined as ResolvedIllustSlot | undefined, hasLegacy: false, hasAny: false,
+    legacy: undefined as ResolvedIllustSlot | undefined, hasLegacy: false, hasAny: false, hasReserve: false,
     defaultSize: length(options.defaultSize, options.inline ? '1.75rem' : '6rem'),
     host: (localStyle?: CSSProperties) => ({
       'data-has-illust-slot': false,
@@ -237,7 +237,11 @@ export function resolveIllustSlot(instance: IllustSlotProps, defaults?: IllustSl
   return computeIllustSlot(instance, defaults, options);
 }
 
+const baseWidth = 'var(--moe-illust-slot-base-width, 0px)';
+const percentOfBase = (value: string) => /^-?\d*\.?\d+%$/.test(value.trim()) ? `calc(${baseWidth} * ${parseFloat(value) / 100})` : value;
+
 function computeIllustSlot(instance: IllustSlotProps, defaults: IllustSlotProps | undefined, options: IllustSlotHostOptions) {
+  let hasReserve = false;
   const assets = assetsFor(instance, defaults);
   const at = breakpoints.map((_, bpIndex) => {
     let layoutTaken = false;
@@ -288,9 +292,14 @@ function computeIllustSlot(instance: IllustSlotProps, defaults: IllustSlotProps 
     style[`--moe-illust-slot-stage-outline-${bp}`] = stage ? 'transparent' : 'initial';
     style[`--moe-illust-slot-stage-outer-shadow-${bp}`] = stage ? 'none' : 'initial';
     for (const side of ['top', 'bottom', 'left', 'right'] as const) {
-      const r = reserve?.mode === 'overlay' && edge(reserve.anchor) === side
-        ? `min(calc(${length(reserve.width ?? reserve.size, length(options.defaultSize, '6rem'))} * .75 + .5rem), 38%)` : 'initial';
+      const active = reserve?.mode === 'overlay' && edge(reserve.anchor) === side;
+      const size = active ? length(reserve.width ?? reserve.size, length(options.defaultSize, '6rem')) : '';
+      // 不包裝 children 的宿主以透明邊框保留空間；邊框不接受百分比，改以量測到的內容寬度換算。
+      const r = !active ? 'initial' : options.unwrapped
+        ? `min(calc(${percentOfBase(size)} * .75 + .5rem), calc(${baseWidth} * .38))`
+        : `min(calc(${size} * .75 + .5rem), 38%)`;
       style[`--moe-illust-slot-reserve-${side}-${bp}`] = r;
+      if (active) hasReserve = true;
     }
   });
   // 斷點變數以 @property 註冊為不繼承，initial 與未設定相同，省略後每個宿主只輸出實際用到的值。
@@ -300,6 +309,7 @@ function computeIllustSlot(instance: IllustSlotProps, defaults: IllustSlotProps 
     layers, legacyLayers, explicitLayers: layers.filter(layer => layer.presentation.mode !== 'legacy'),
     legacy: legacyLayers[0] as ResolvedIllustSlot | undefined, hasLegacy: legacyLayers.length > 0, hasAny: layers.length > 0,
     defaultSize: length(options.defaultSize, options.inline ? '1.75rem' : '6rem'),
+    hasReserve,
     host: (localStyle?: CSSProperties) => ({
       'data-has-illust-slot': layers.length > 0,
       'data-has-legacy-illust-slot': legacyLayers.length > 0 || undefined,

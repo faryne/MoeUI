@@ -1,4 +1,4 @@
-import { createContext, useContext, useMemo, useState, type ComponentPropsWithoutRef, type CSSProperties, type ReactNode } from 'react';
+import { createContext, useContext, useLayoutEffect, useMemo, useState, type ComponentPropsWithoutRef, type CSSProperties, type ReactNode } from 'react';
 
 import type { ContainerOptions } from './components/Container.js';
 import type { StackOptions } from './components/Stack.js';
@@ -119,6 +119,7 @@ export function ThemeProvider({ theme = baseTheme, mode = 'surface', className, 
   const art = resolveIllustSlot(mode === 'surface' ? { illustSlot, characterArt } : { illustSlot: null }, theme.components?.themeProvider, { defaultPresentation: { mode: 'background', opacity: .15 }, defaultSize: '30%', unwrapped: true });
   const [portal, setPortal] = useState<HTMLDivElement | null>(null);
   const value = useMemo(() => ({ theme, portal }), [theme, portal]);
+  useReserveBase(portal, art.hasReserve);
 
   return (
     <ThemeContext.Provider value={value}>
@@ -126,13 +127,30 @@ export function ThemeProvider({ theme = baseTheme, mode = 'surface', className, 
         data-moe-theme={theme.id} data-moe-mode={mode} {...art.host({ ...theme.tokens, ...style })}>
         {/* children 固定在同一位置且不包裝：加入、移除或切換插圖都不會 remount，也保留宿主的直接子節點。 */}
         <IllustSlotLayers part="theme-provider-illust-slot" art={art} placement="before" />
-        {art.hasAny && <span data-moe-illust-slot-reserve="top" aria-hidden="true" />}
         {children}
-        {art.hasAny && <span data-moe-illust-slot-reserve="bottom" aria-hidden="true" />}
         <IllustSlotLayers part="theme-provider-illust-slot" art={art} placement="after" />
       </div>
     </ThemeContext.Provider>
   );
+}
+
+// reserveSpace 以透明邊框保留空間，百分比需換算成 Provider 不含保留區的內容寬度（與原本內容容器 padding 的計算基準相同）。
+function useReserveBase(element: HTMLDivElement | null, active: boolean) {
+  useLayoutEffect(() => {
+    if (!element) return;
+    const property = '--moe-illust-slot-base-width';
+    if (!active) { element.style.removeProperty(property); return; }
+    const measure = () => {
+      const style = getComputedStyle(element);
+      const width = element.offsetWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      const next = `${Math.max(0, Math.round(width * 100) / 100)}px`;
+      if (element.style.getPropertyValue(property) !== next) element.style.setProperty(property, next);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    return () => { observer.disconnect(); element.style.removeProperty(property); };
+  }, [element, active]);
 }
 
 export function useMoeTheme() {

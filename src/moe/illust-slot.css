@@ -179,13 +179,16 @@
   [data-moe-part='theme-provider-illust-slot'][data-illust-slot-edge='right'] { float: right; margin-inline-start: var(--moe-space-md, 1rem); }
   [data-moe-part='theme-provider-illust-slot'][data-illust-slot-edge='top'] { margin-block-end: var(--moe-space-md, 1rem); }
   [data-moe-part='theme-provider-illust-slot'][data-illust-slot-edge='bottom'] { margin-block-start: var(--moe-space-md, 1rem); }
-  /* overlay 的 reserveSpace：Provider 沒有內容容器可加 padding。上下以前後的佔位區塊保留，
-     左右以直接子節點的外距保留；百分比與原本一樣以 Provider 內容寬度計算。浮層 portal 不受影響。 */
-  [data-moe-illust-slot-reserve] { display: block; }
-  [data-moe-illust-slot-reserve='top'] { padding-top: var(--mi-top, 0px); }
-  [data-moe-illust-slot-reserve='bottom'] { padding-bottom: var(--mi-bottom, 0px); }
-  [data-moe-theme][data-illust-slot-explicit] > :not([data-moe-illust-slot-layer], [data-moe-illust-slot-reserve], [data-moe-part='dialog'], [data-moe-part='dialog-overlay'], [data-radix-popper-content-wrapper]) {
-    margin-left: var(--mi-left, revert-layer); margin-right: var(--mi-right, revert-layer);
+  /* overlay 的 reserveSpace：Provider 沒有內容容器，改用透明邊框縮小 Provider 自己的內容盒，
+     寬度 100% 的子元件也會在剩餘空間內計算，且不新增任何排版節點；呼叫端的 padding 保持不變。
+     覆疊與背景圖層向外延伸到邊框，定位結果與原本內容容器 padding 的做法相同。 */
+  [data-moe-theme][data-illust-slot-explicit] {
+    border-style: solid; border-color: transparent;
+    border-width: var(--mi-top, 0px) var(--mi-right, 0px) var(--mi-bottom, 0px) var(--mi-left, 0px);
+  }
+  [data-moe-part='theme-provider-illust-slot']:is([data-illust-slot-mode='overlay'], [data-illust-slot-mode='background'], [data-illust-slot-mode='anchor']) {
+    inset: calc(-1 * var(--mi-top, 0px)) calc(-1 * var(--mi-right, 0px)) calc(-1 * var(--mi-bottom, 0px)) calc(-1 * var(--mi-left, 0px));
+    width: auto; height: auto;
   }
   :is([data-illust-slot-mode='overlay'],[data-illust-slot-mode='background']) > img {
     position: absolute; width: min(var(--moe-illust-slot-width),var(--moe-illust-slot-max-width)); height: var(--moe-illust-slot-height);
