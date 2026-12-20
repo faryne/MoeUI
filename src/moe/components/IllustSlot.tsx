@@ -62,7 +62,8 @@ function Layer({ part, art, defaultSize }: { part: string; art: ResolvedIllustSl
     data-illust-slot-cover={cover || undefined} data-illust-slot-mask={background ? p.mask : undefined}
     data-illust-slot-pattern={background && !picture ? true : undefined}
     aria-hidden={background || !art.alt ? true : undefined} style={layerStyle(art, defaultSize)}>
-    {picture && <img src={art.src} alt={background ? '' : art.alt ?? ''} />}
+    {picture && <img src={art.src} alt={background ? '' : art.alt ?? ''} width={art.width} height={art.height}
+      loading="lazy" decoding="async" />}
     {background && p.scrim != null && <span data-moe-illust-slot-scrim="" />}
   </span>;
 }
@@ -74,9 +75,9 @@ export function IllustSlotLayers({ part, art, kind = 'explicit', target }: { par
 }
 
 // 固定內容節點讓呈現模式切換時保留輸入、焦點與 React state，無額外佈局時 display: contents。
-export function IllustSlotFrame({ art, part, children }: { art: IllustSlotResolution; part: string; children: ReactNode }) {
+export function IllustSlotFrame({ art, part, as: Content = 'span', children }: { art: IllustSlotResolution; part: string; as?: 'span' | 'div'; children: ReactNode }) {
   return <>
-    <span data-moe-illust-slot-content="">{children}</span>
+    <Content data-moe-illust-slot-content="">{children}</Content>
     <IllustSlotLayers part={part} art={art} />
   </>;
 }

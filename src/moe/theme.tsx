@@ -124,7 +124,8 @@ export function ThemeProvider({ theme = baseTheme, mode = 'surface', className, 
     <ThemeContext.Provider value={value}>
       <div {...props} ref={setPortal} className={className ? `moe-theme ${className}` : 'moe-theme'}
         data-moe-theme={theme.id} data-moe-mode={mode} {...art.host({ ...theme.tokens, ...style })}>
-        <IllustSlotFrame art={art} part="theme-provider-illust-slot">{children}</IllustSlotFrame>
+        {/* 沒有插圖時直接輸出 children，保留宿主的 DOM 結構與子選擇器。 */}
+        {art.hasAny ? <IllustSlotFrame art={art} part="theme-provider-illust-slot" as="div">{children}</IllustSlotFrame> : children}
       </div>
     </ThemeContext.Provider>
   );

@@ -34,6 +34,10 @@ export interface IllustSlot {
   src: string;
   alt?: string;
   label?: string;
+  /** 圖檔原始寬度（px）。與 height 一起提供時，載入前即可保留版面空間，避免內容跳動。 */
+  width?: number;
+  /** 圖檔原始高度（px）。 */
+  height?: number;
   presentation?: IllustSlotPresentation | null;
   /** 由較小斷點沿用；null 在該斷點起隱藏圖層。 */
   responsive?: Partial<Record<LayoutBreakpoint, IllustSlotPresentation | null>>;
@@ -76,6 +80,8 @@ export interface ResolvedIllustSlot {
   src: string;
   alt?: string;
   label?: string;
+  width?: number;
+  height?: number;
   presentation: ResolvedPresentation;
   from: LayoutBreakpoint;
   until?: LayoutBreakpoint;
@@ -109,6 +115,7 @@ function mergeAsset(previous: ResolvedAsset | undefined, next: IllustSlotOverrid
   }
   return {
     src, alt: next.alt ?? (sourceChanged ? undefined : previous?.alt), label: next.label ?? (sourceChanged ? undefined : previous?.label),
+    width: next.width ?? (sourceChanged ? undefined : previous?.width), height: next.height ?? (sourceChanged ? undefined : previous?.height),
     side: next.side ?? previous?.side,
     presentation: mergePresentation(previous?.presentation, next.presentation),
     responsive,
@@ -177,7 +184,48 @@ function flowDirection(p: Exclude<ResolvedPresentation, LegacyPresentation>, opt
   return { left: 'row-reverse', right: 'row', top: 'column-reverse', bottom: 'column' }[configured];
 }
 
-export function resolveIllustSlot(instance: IllustSlotProps, defaults?: IllustSlotProps, options: IllustSlotHostOptions = {}) {
+// 沒有任何素材時不需逐斷點計算，所有元件共用同一份結果。
+function emptyResolution(options: IllustSlotHostOptions) {
+  const layers: ResolvedIllustSlot[] = [];
+  return {
+    layers, legacyLayers: layers, explicitLayers: layers,
+    legacy: undefined as ResolvedIllustSlot | undefined, hasLegacy: false, hasAny: false,
+    defaultSize: length(options.defaultSize, options.inline ? '1.75rem' : '6rem'),
+    host: (localStyle?: CSSProperties) => ({
+      'data-has-illust-slot': false,
+      'data-has-legacy-illust-slot': undefined as true | undefined,
+      'data-moe-illust-slot-host': undefined as '' | undefined,
+      'data-illust-slot-explicit': undefined as true | undefined,
+      style: { ...localStyle } as CSSProperties,
+    }),
+  };
+}
+
+const emptyCache = new Map<string, ReturnType<typeof emptyResolution>>();
+// 只使用 theme 預設值時，相同的設定物件與選項可共用解析結果，避免每次 render 重算。
+const themeCache = new WeakMap<object, Map<string, IllustSlotResolution>>();
+
+export function resolveIllustSlot(instance: IllustSlotProps, defaults?: IllustSlotProps, options: IllustSlotHostOptions = {}): IllustSlotResolution {
+  const configured = input(instance);
+  const themeInput = input(defaults);
+  if (configured === null || (configured === undefined && themeInput == null)) {
+    const key = JSON.stringify([options.defaultSize, options.inline]);
+    let empty = emptyCache.get(key);
+    if (!empty) emptyCache.set(key, empty = emptyResolution(options));
+    return empty;
+  }
+  if (configured === undefined && themeInput) {
+    const key = JSON.stringify(options);
+    let byOptions = themeCache.get(themeInput);
+    if (!byOptions) themeCache.set(themeInput, byOptions = new Map());
+    let cached = byOptions.get(key);
+    if (!cached) byOptions.set(key, cached = computeIllustSlot(instance, defaults, options));
+    return cached;
+  }
+  return computeIllustSlot(instance, defaults, options);
+}
+
+function computeIllustSlot(instance: IllustSlotProps, defaults: IllustSlotProps | undefined, options: IllustSlotHostOptions) {
   const assets = assetsFor(instance, defaults);
   const at = breakpoints.map((_, bpIndex) => {
     let layoutTaken = false;
@@ -188,7 +236,7 @@ export function resolveIllustSlot(instance: IllustSlotProps, defaults?: IllustSl
         if (layoutTaken) p = p.mode === 'legacy' ? { mode: 'overlay', anchor: 'top-right' } : mergePresentation(p, { mode: 'overlay', anchor: 'top-right' })!;
         else layoutTaken = true;
       }
-      return { src: asset.src, alt: asset.alt, label: asset.label, presentation: p, index };
+      return { src: asset.src, alt: asset.alt, label: asset.label, width: asset.width, height: asset.height, presentation: p, index };
     });
   });
   const layers: ResolvedIllustSlot[] = [];
@@ -236,7 +284,7 @@ export function resolveIllustSlot(instance: IllustSlotProps, defaults?: IllustSl
   const legacyLayers = layers.filter(layer => layer.presentation.mode === 'legacy');
   return {
     layers, legacyLayers, explicitLayers: layers.filter(layer => layer.presentation.mode !== 'legacy'),
-    legacy: legacyLayers[0], hasLegacy: legacyLayers.length > 0, hasAny: layers.length > 0,
+    legacy: legacyLayers[0] as ResolvedIllustSlot | undefined, hasLegacy: legacyLayers.length > 0, hasAny: layers.length > 0,
     defaultSize: length(options.defaultSize, options.inline ? '1.75rem' : '6rem'),
     host: (localStyle?: CSSProperties) => ({
       'data-has-illust-slot': layers.length > 0,
@@ -248,4 +296,4 @@ export function resolveIllustSlot(instance: IllustSlotProps, defaults?: IllustSl
   };
 }
 
-export type IllustSlotResolution = ReturnType<typeof resolveIllustSlot>;
+export type IllustSlotResolution = ReturnType<typeof computeIllustSlot>;
