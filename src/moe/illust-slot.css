@@ -76,6 +76,12 @@
   [data-moe-part='input'][data-illust-slot-explicit] > [data-moe-illust-slot-content] { align-items: center; width: auto; }
   [data-moe-part='tabs'][data-layout='vertical'][data-illust-slot-explicit] > [data-moe-illust-slot-content] { grid-template-columns: minmax(0, .35fr) minmax(0, 1fr); }
   [data-moe-part='dialog-content'] { min-width: 0; }
+  /* ThemeProvider 不包裝 children：flow／stage／slot 以 float 置於側邊，上下方則作為前後區塊。 */
+  [data-moe-theme][data-illust-slot-explicit]:has(> [data-illust-slot-edge]) { display: flow-root; }
+  [data-moe-part='theme-provider-illust-slot'][data-illust-slot-edge='left'] { float: left; margin-inline-end: var(--moe-space-md, 1rem); }
+  [data-moe-part='theme-provider-illust-slot'][data-illust-slot-edge='right'] { float: right; margin-inline-start: var(--moe-space-md, 1rem); }
+  [data-moe-part='theme-provider-illust-slot'][data-illust-slot-edge='top'] { margin-block-end: var(--moe-space-md, 1rem); }
+  [data-moe-part='theme-provider-illust-slot'][data-illust-slot-edge='bottom'] { margin-block-start: var(--moe-space-md, 1rem); }
   :is([data-illust-slot-mode='overlay'],[data-illust-slot-mode='background']) > img {
     position: absolute; width: min(var(--moe-illust-slot-width),var(--moe-illust-slot-max-width)); height: var(--moe-illust-slot-height);
     max-height: var(--moe-illust-slot-max-height); left: var(--moe-illust-slot-x); top: var(--moe-illust-slot-y); opacity: var(--moe-illust-slot-opacity);

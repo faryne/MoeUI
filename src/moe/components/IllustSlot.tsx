@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { cssLength } from '../layout.js';
 import { useMoePart } from '../theme.js';
-import type { IllustSlotAnchor, IllustSlotResolution, ResolvedIllustSlot } from '../illustSlot.js';
+import { illustSlotEdge, type IllustSlotAnchor, type IllustSlotResolution, type ResolvedIllustSlot } from '../illustSlot.js';
 
 const points: Record<IllustSlotAnchor, [number, number]> = {
   'top-left': [0, 0], 'top-center': [50, 0], 'top-right': [100, 0],
@@ -53,8 +53,11 @@ function Layer({ part, art, defaultSize }: { part: string; art: ResolvedIllustSl
   const picture = !(background && ((p.repeat && p.repeat !== 'no-repeat') || p.mask === 'silhouette'));
   const anchor = p.mode !== 'legacy' ? p.anchor : undefined;
   const cover = background && p.fit === 'cover' && p.size === undefined && p.width === undefined;
+  // 原始尺寸只提供比例：載入前可預留空間，載入後沿用圖片本身比例；不用 width/height 屬性，避免其 presentational hint 影響元件的版型尺寸。
+  const ratio = art.width && art.height ? `auto ${art.width} / ${art.height}` : undefined;
+  const flowEdge = p.mode === 'flow' || p.mode === 'stage' || p.mode === 'slot' ? illustSlotEdge(p) : undefined;
   return <span {...attrs} data-moe-illust-slot-layer="" data-illust-slot-mode={p.mode}
-    data-illust-slot-from={art.from} data-illust-slot-until={art.until}
+    data-illust-slot-from={art.from} data-illust-slot-until={art.until} data-illust-slot-edge={flowEdge}
     data-illust-slot-layout={p.mode === 'flow' ? p.layout ?? 'inline' : undefined}
     data-illust-slot-anchor={anchor} data-illust-slot-target={p.mode === 'slot' || p.mode === 'anchor' ? p.target : undefined}
     data-illust-slot-overflow={'overflow' in p ? p.overflow ?? (p.mode === 'anchor' ? 'visible' : 'clip') : 'clip'}
@@ -62,22 +65,27 @@ function Layer({ part, art, defaultSize }: { part: string; art: ResolvedIllustSl
     data-illust-slot-cover={cover || undefined} data-illust-slot-mask={background ? p.mask : undefined}
     data-illust-slot-pattern={background && !picture ? true : undefined}
     aria-hidden={background || !art.alt ? true : undefined} style={layerStyle(art, defaultSize)}>
-    {picture && <img src={art.src} alt={background ? '' : art.alt ?? ''} width={art.width} height={art.height}
-      loading="lazy" decoding="async" />}
+    {picture && <img src={art.src} alt={background ? '' : art.alt ?? ''} loading="lazy" decoding="async"
+      style={ratio ? { aspectRatio: ratio } : undefined} />}
     {background && p.scrim != null && <span data-moe-illust-slot-scrim="" />}
   </span>;
 }
 
-export function IllustSlotLayers({ part, art, kind = 'explicit', target }: { part: string; art: IllustSlotResolution; kind?: 'legacy' | 'explicit' | 'all'; target?: string }) {
+export function IllustSlotLayers({ part, art, kind = 'explicit', target, placement }: { part: string; art: IllustSlotResolution; kind?: 'legacy' | 'explicit' | 'all'; target?: string; placement?: 'before' | 'after' }) {
   const layers = kind === 'legacy' ? art.legacyLayers : kind === 'all' ? art.layers : art.explicitLayers;
-  return <>{layers.filter(layer => layer.presentation.mode === 'anchor' ? layer.presentation.target === target : target === undefined)
+  const after = (layer: ResolvedIllustSlot) => {
+    const p = layer.presentation;
+    return (p.mode === 'flow' || p.mode === 'stage' || p.mode === 'slot') && illustSlotEdge(p) === 'bottom';
+  };
+  return <>{layers.filter(layer => placement === undefined || (placement === 'after') === after(layer))
+    .filter(layer => layer.presentation.mode === 'anchor' ? layer.presentation.target === target : target === undefined)
     .map(layer => <Layer key={`${layer.index}-${layer.from}`} part={part} art={layer} defaultSize={art.defaultSize} />)}</>;
 }
 
 // 固定內容節點讓呈現模式切換時保留輸入、焦點與 React state，無額外佈局時 display: contents。
-export function IllustSlotFrame({ art, part, as: Content = 'span', children }: { art: IllustSlotResolution; part: string; as?: 'span' | 'div'; children: ReactNode }) {
+export function IllustSlotFrame({ art, part, children }: { art: IllustSlotResolution; part: string; children: ReactNode }) {
   return <>
-    <Content data-moe-illust-slot-content="">{children}</Content>
+    <span data-moe-illust-slot-content="">{children}</span>
     <IllustSlotLayers part={part} art={art} />
   </>;
 }

@@ -26,7 +26,7 @@ const descriptions: Record<string, string> = {
   GridItemOptions: 'Grid.Item 的可主題化欄列跨距，把 colSpan 設為 full 可佔據完整一列。',
   ListDensity: '清單項目的密度，compact 使用較緊湊的 padding 與 gap，comfortable 保留較寬裕的空間。',
   ListOptions: 'List 的可主題化設定，包含密度、分隔線、項目間距、原生清單標記及 illustSlot 角色立繪。',
-  IllustSlot: '單張插圖資產。src 為圖片 URL，alt 與 label 選填；presentation 定義呈現方式，responsive 可在斷點切換模式或隱藏。適用角色、場景、紋樣及其他圖像。',
+  IllustSlot: '單張插圖資產。src 為圖片 URL，alt 與 label 選填（label 只作為素材名稱，不會輸出到畫面）；width、height 為圖檔原始像素尺寸，只用來在載入前保留比例，實際顯示尺寸仍由元件與 presentation 決定；presentation 定義呈現方式，responsive 可在斷點切換模式或隱藏。適用角色、場景、紋樣及其他圖像。',
   IllustSlotOverride: '允許只提供 presentation 或 responsive，從 Theme 沿用圖片來源；更換 src 時清除未指定的舊 alt、label。',
   IllustSlotInput: '接受單張插圖、選用來源的覆寫物件或多圖層陣列。陣列取代整組 Theme 圖層；單張合併第一層，其他 Theme 圖層保留。',
   IllustSlotProps: '共通元件屬性。undefined 採用 Theme 預設，null 清除所有圖層。舊 characterArt 屬性仍接受相容輸入。',

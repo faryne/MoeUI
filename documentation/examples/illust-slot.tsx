@@ -317,6 +317,12 @@ export function ToastIllustSlot() {
   </div>;
 }
 
+function ThemeIllustSlotContent() {
+  // 切換 Provider 插圖時，草稿、計數與焦點都應保留，可用來檢查子樹沒有 remount。
+  const [count, setCount] = useState(0);
+  return <><Card>本週推薦作品</Card><Button onClick={() => setCount(value => value + 1)}>瀏覽作品（{count}）</Button><Input aria-label="收藏備註" placeholder="輸入備註後切換插圖" /></>;
+}
+
 export function ThemeIllustSlot() {
   const [mode, setMode] = useState<"first" | "second" | "none">("first");
   const { theme } = useMoeTheme();
@@ -324,7 +330,7 @@ export function ThemeIllustSlot() {
   const art: IllustSlotInput | null = mode === "none" ? null : { src: "./assets/cafe-character.webp", presentation };
   return <div className="demo-stack">
     <div className="demo-row"><Button size="sm" onClick={() => setMode("first")}>flow</Button><Button size="sm" onClick={() => setMode("second")}>background</Button><Button size="sm" onClick={() => setMode("none")}>移除插圖</Button></div>
-    <ThemeProvider theme={theme} illustSlot={art} style={{ minHeight: 120, padding: "1rem" }}><Card>本週推薦作品</Card><Button>瀏覽作品</Button></ThemeProvider>
+    <ThemeProvider theme={theme} illustSlot={art} style={{ minHeight: 120, padding: "1rem" }}><ThemeIllustSlotContent /></ThemeProvider>
   </div>;
 }
 

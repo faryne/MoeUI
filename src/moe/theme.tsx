@@ -27,7 +27,7 @@ import type { ProgressOptions } from './components/Progress.js';
 import type { SkeletonOptions } from './components/Skeleton.js';
 
 import { resolveIllustSlot, type IllustSlotProps } from './illustSlot.js';
-import { IllustSlotFrame } from './components/IllustSlot.js';
+import { IllustSlotLayers } from './components/IllustSlot.js';
 export type { CharacterArt, CharacterArtSide, DialogCharacterArt } from './illustSlot.js';
 
 export type DialogPresentation = 'standard' | 'stage';
@@ -116,7 +116,7 @@ interface ThemeContextValue {
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 export function ThemeProvider({ theme = baseTheme, mode = 'surface', className, style, children, illustSlot, characterArt, ...props }: ThemeProviderProps) {
-  const art = resolveIllustSlot(mode === 'surface' ? { illustSlot, characterArt } : { illustSlot: null }, theme.components?.themeProvider, { defaultPresentation: { mode: 'background', opacity: .15 }, defaultSize: '30%' });
+  const art = resolveIllustSlot(mode === 'surface' ? { illustSlot, characterArt } : { illustSlot: null }, theme.components?.themeProvider, { defaultPresentation: { mode: 'background', opacity: .15 }, defaultSize: '30%', unwrapped: true });
   const [portal, setPortal] = useState<HTMLDivElement | null>(null);
   const value = useMemo(() => ({ theme, portal }), [theme, portal]);
 
@@ -124,8 +124,10 @@ export function ThemeProvider({ theme = baseTheme, mode = 'surface', className, 
     <ThemeContext.Provider value={value}>
       <div {...props} ref={setPortal} className={className ? `moe-theme ${className}` : 'moe-theme'}
         data-moe-theme={theme.id} data-moe-mode={mode} {...art.host({ ...theme.tokens, ...style })}>
-        {/* 沒有插圖時直接輸出 children，保留宿主的 DOM 結構與子選擇器。 */}
-        {art.hasAny ? <IllustSlotFrame art={art} part="theme-provider-illust-slot" as="div">{children}</IllustSlotFrame> : children}
+        {/* children 固定在同一位置且不包裝：加入、移除或切換插圖都不會 remount，也保留宿主的直接子節點。 */}
+        <IllustSlotLayers part="theme-provider-illust-slot" art={art} placement="before" />
+        {children}
+        <IllustSlotLayers part="theme-provider-illust-slot" art={art} placement="after" />
       </div>
     </ThemeContext.Provider>
   );

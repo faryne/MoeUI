@@ -71,6 +71,8 @@ export interface IllustSlotHostOptions {
   slotTargets?: readonly string[];
   slotLayout?: 'inline' | 'stacked';
   anchorTargets?: readonly string[];
+  /** 宿主不包裝 children（ThemeProvider）：flow／stage／slot 圖層以 float 或前後區塊排版，不切換宿主 display。 */
+  unwrapped?: boolean;
 }
 
 type LegacyPresentation = { mode: 'legacy'; side?: CharacterArtSide };
@@ -179,6 +181,12 @@ function edge(anchor: IllustSlotAnchor | undefined): 'left' | 'right' | 'top' | 
   return 'right';
 }
 
+/** flow／stage／slot 圖層位於內容的哪一側，未指定 anchor 時依 layout 推導。 */
+export function illustSlotEdge(p: IllustSlotPresentation, options: IllustSlotHostOptions = {}): 'left' | 'right' | 'top' | 'bottom' {
+  if (p.mode === 'slot') return options.slotLayout === 'stacked' ? 'top' : p.target === 'trailing' ? 'right' : 'left';
+  return edge(p.anchor ?? (p.mode === 'flow' && (p.layout === 'stack' || p.layout === 'banner') ? 'top-center' : p.mode === 'flow' && p.layout === 'inline' ? 'left-center' : 'right-center'));
+}
+
 function flowDirection(p: Exclude<ResolvedPresentation, LegacyPresentation>, options: IllustSlotHostOptions) {
   const configured = p.mode === 'slot' ? (options.slotLayout === 'stacked' ? 'top' : p.target === 'trailing' ? 'right' : 'left') : edge(p.anchor ?? (p.mode === 'flow' && (p.layout === 'stack' || p.layout === 'banner') ? 'top-center' : p.mode === 'flow' && p.layout === 'inline' ? 'left-center' : 'right-center'));
   return { left: 'row-reverse', right: 'row', top: 'column-reverse', bottom: 'column' }[configured];
@@ -202,8 +210,9 @@ function emptyResolution(options: IllustSlotHostOptions) {
 }
 
 const emptyCache = new Map<string, ReturnType<typeof emptyResolution>>();
-// 只使用 theme 預設值時，相同的設定物件與選項可共用解析結果，避免每次 render 重算。
-const themeCache = new WeakMap<object, Map<string, IllustSlotResolution>>();
+// 只使用 theme 預設值時，相同設定與選項共用解析結果，避免每次 render 重算。
+// 另以內容簽章確認：直接修改既有設定物件時也會重新解析。
+const themeCache = new WeakMap<object, Map<string, { signature: string; resolution: IllustSlotResolution }>>();
 
 export function resolveIllustSlot(instance: IllustSlotProps, defaults?: IllustSlotProps, options: IllustSlotHostOptions = {}): IllustSlotResolution {
   const configured = input(instance);
@@ -218,9 +227,10 @@ export function resolveIllustSlot(instance: IllustSlotProps, defaults?: IllustSl
     const key = JSON.stringify(options);
     let byOptions = themeCache.get(themeInput);
     if (!byOptions) themeCache.set(themeInput, byOptions = new Map());
+    const signature = JSON.stringify(themeInput);
     let cached = byOptions.get(key);
-    if (!cached) byOptions.set(key, cached = computeIllustSlot(instance, defaults, options));
-    return cached;
+    if (!cached || cached.signature !== signature) byOptions.set(key, cached = { signature, resolution: computeIllustSlot(instance, defaults, options) });
+    return cached.resolution;
   }
   return computeIllustSlot(instance, defaults, options);
 }
@@ -261,10 +271,10 @@ function computeIllustSlot(instance: IllustSlotProps, defaults: IllustSlotProps 
     const reserve = values.find(v => v.presentation.mode === 'overlay' && v.presentation.reserveSpace)?.presentation;
     const hasSlot = values.some(v => v.presentation.mode === 'slot' && (v.presentation.target === undefined || v.presentation.target === 'icon' || v.presentation.target === 'indicator') || (options.legacyReplaces && v.presentation.mode === 'legacy'));
     for (const target of ['leading', 'trailing']) style[`--moe-illust-slot-slot-${target}-${bp}`] = values.some(v => v.presentation.mode === 'slot' && v.presentation.target === target) ? 'none' : 'initial';
-    const grouping = Boolean(flow || reserve);
-    const stage = flow?.mode === 'stage';
-    style[`--moe-illust-slot-display-${bp}`] = flow ? options.inline ? 'inline-flex' : 'flex' : options.hostDisplay ?? 'initial';
-    style[`--moe-illust-slot-direction-${bp}`] = flow && flow.mode !== 'legacy' ? flowDirection(flow, options) : 'initial';
+    const grouping = !options.unwrapped && Boolean(flow || reserve);
+    const stage = flow?.mode === 'stage' && !options.unwrapped;
+    style[`--moe-illust-slot-display-${bp}`] = flow && !options.unwrapped ? options.inline ? 'inline-flex' : 'flex' : options.hostDisplay ?? 'initial';
+    style[`--moe-illust-slot-direction-${bp}`] = flow && flow.mode !== 'legacy' && !options.unwrapped ? flowDirection(flow, options) : 'initial';
     style[`--moe-illust-slot-body-${bp}`] = grouping ? options.nativeBody ? 'initial' : options.bodyDisplay ?? (options.inline ? 'inline-flex' : 'block') : options.nativeBody ? 'initial' : 'contents';
     style[`--moe-illust-slot-flex-${bp}`] = grouping ? options.inline ? '0 1 auto' : '1 1 0%' : 'initial';
     style[`--moe-illust-slot-slot-${bp}`] = hasSlot ? 'none' : 'initial';
@@ -276,7 +286,7 @@ function computeIllustSlot(instance: IllustSlotProps, defaults: IllustSlotProps 
     style[`--moe-illust-slot-stage-outline-${bp}`] = stage ? 'transparent' : 'initial';
     style[`--moe-illust-slot-stage-outer-shadow-${bp}`] = stage ? 'none' : 'initial';
     for (const side of ['top', 'bottom', 'left', 'right'] as const) {
-      const r = reserve?.mode === 'overlay' && edge(reserve.anchor) === side
+      const r = !options.unwrapped && reserve?.mode === 'overlay' && edge(reserve.anchor) === side
         ? `min(calc(${length(reserve.width ?? reserve.size, length(options.defaultSize, '6rem'))} * .75 + .5rem), 38%)` : 'initial';
       style[`--moe-illust-slot-reserve-${side}-${bp}`] = r;
     }
