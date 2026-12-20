@@ -126,7 +126,9 @@ export function ThemeProvider({ theme = baseTheme, mode = 'surface', className, 
         data-moe-theme={theme.id} data-moe-mode={mode} {...art.host({ ...theme.tokens, ...style })}>
         {/* children 固定在同一位置且不包裝：加入、移除或切換插圖都不會 remount，也保留宿主的直接子節點。 */}
         <IllustSlotLayers part="theme-provider-illust-slot" art={art} placement="before" />
+        {art.hasAny && <span data-moe-illust-slot-reserve="top" aria-hidden="true" />}
         {children}
+        {art.hasAny && <span data-moe-illust-slot-reserve="bottom" aria-hidden="true" />}
         <IllustSlotLayers part="theme-provider-illust-slot" art={art} placement="after" />
       </div>
     </ThemeContext.Provider>

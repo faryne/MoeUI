@@ -1,3 +1,7 @@
+@layer moe-illust-slot-defaults {
+  [data-moe-illust-slot-layer] img { aspect-ratio: var(--moe-illust-slot-ratio, auto); }
+}
+
 /* 獨立 layer 可用 revert-layer 還原元件原有的 display、padding 與輪廓。 */
 @layer moe-illust-slot {
   [data-moe-illust-slot-content] { display: contents; border-radius: inherit; }
@@ -82,6 +86,14 @@
   [data-moe-part='theme-provider-illust-slot'][data-illust-slot-edge='right'] { float: right; margin-inline-start: var(--moe-space-md, 1rem); }
   [data-moe-part='theme-provider-illust-slot'][data-illust-slot-edge='top'] { margin-block-end: var(--moe-space-md, 1rem); }
   [data-moe-part='theme-provider-illust-slot'][data-illust-slot-edge='bottom'] { margin-block-start: var(--moe-space-md, 1rem); }
+  /* overlay 的 reserveSpace：Provider 沒有內容容器可加 padding。上下以前後的佔位區塊保留，
+     左右以直接子節點的外距保留；百分比與原本一樣以 Provider 內容寬度計算。浮層 portal 不受影響。 */
+  [data-moe-illust-slot-reserve] { display: block; }
+  [data-moe-illust-slot-reserve='top'] { padding-top: var(--mi-top, 0px); }
+  [data-moe-illust-slot-reserve='bottom'] { padding-bottom: var(--mi-bottom, 0px); }
+  [data-moe-theme][data-illust-slot-explicit] > :not([data-moe-illust-slot-layer], [data-moe-illust-slot-reserve], [data-moe-part='dialog'], [data-moe-part='dialog-overlay'], [data-radix-popper-content-wrapper]) {
+    margin-left: var(--mi-left, revert-layer); margin-right: var(--mi-right, revert-layer);
+  }
   :is([data-illust-slot-mode='overlay'],[data-illust-slot-mode='background']) > img {
     position: absolute; width: min(var(--moe-illust-slot-width),var(--moe-illust-slot-max-width)); height: var(--moe-illust-slot-height);
     max-height: var(--moe-illust-slot-max-height); left: var(--moe-illust-slot-x); top: var(--moe-illust-slot-y); opacity: var(--moe-illust-slot-opacity);

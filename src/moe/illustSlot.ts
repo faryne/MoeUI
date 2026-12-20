@@ -286,7 +286,7 @@ function computeIllustSlot(instance: IllustSlotProps, defaults: IllustSlotProps 
     style[`--moe-illust-slot-stage-outline-${bp}`] = stage ? 'transparent' : 'initial';
     style[`--moe-illust-slot-stage-outer-shadow-${bp}`] = stage ? 'none' : 'initial';
     for (const side of ['top', 'bottom', 'left', 'right'] as const) {
-      const r = !options.unwrapped && reserve?.mode === 'overlay' && edge(reserve.anchor) === side
+      const r = reserve?.mode === 'overlay' && edge(reserve.anchor) === side
         ? `min(calc(${length(reserve.width ?? reserve.size, length(options.defaultSize, '6rem'))} * .75 + .5rem), 38%)` : 'initial';
       style[`--moe-illust-slot-reserve-${side}-${bp}`] = r;
     }
