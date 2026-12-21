@@ -1,5 +1,7 @@
 # Moe UI 元件與擴充規劃
 
+> 歷史紀錄：保留當時提案及驗收資訊。現行規格與進度見 [開發文件索引](../README.md)。
+
 2026-12-18 · **Radix Primitives 已確認採用。** 首版規劃 20 個可重用 UI 元件家族，另有 theme 基礎設施。M2a–M2d 已完成全部 20 個元件家族，其中 M2d 完成四個排版與清單元件家族。現行介面、theme 設定與可執行範例以 [docs](https://faryne.github.io/MoeUI/docs/index.html) 為準。
 
 ## v0.1 元件列表
@@ -194,7 +196,7 @@ function GameCardCorner({ decoration }: { decoration?: ReactNode | null }) {
 
 GameCard 在適合的位置插入 `<GameCardCorner />`，並透過元件的 CSS 設定 `pointer-events: none`、角落定位與窄版縮放。元件內可替換這個裝飾，或用 `decoration={null}` 清空。外部 theme 作者以同一個 component key 提供素材，無需修改 core 的元件清單。M2 將驗證型別擴充、theme 作用範圍和沒有自訂欄位時的 fallback。
 
-角色插槽與支援 layout 的元件沿用這個思路。已運作的進階外部 theme 可先參考 [Observatory Stage](../site/examples/observatory/stage.tsx) 及 [它的 CSS](../site/examples/observatory/stage.css)；正式 API 將整理其設定位置並保持既有可視化能力。
+角色插槽與支援 layout 的元件沿用這個思路。已運作的進階外部 theme 可先參考 [Observatory Stage](../../site/examples/observatory/stage.tsx) 及 [它的 CSS](../../site/examples/observatory/stage.css)；正式 API 將整理其設定位置並保持既有可視化能力。
 
 ## 下一批擴充候選
 

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Avatar, Button, Chip, Link, Pagination, ThemeProvider, useMoeTheme, type Theme } from 'moe-ui';
+import { Avatar, Button, Chip, Link, Pagination, ThemeProvider, useMoeTheme, type Theme } from '@faryne/moe-ui';
 
 export function LinkStyles() {
   return <div className="demo-row">

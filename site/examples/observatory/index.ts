@@ -1,4 +1,4 @@
-import type { Theme } from 'moe-ui';
+import type { Theme } from '@faryne/moe-ui';
 import curator from './curator.webp';
 import './theme.css';
 

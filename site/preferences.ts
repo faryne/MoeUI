@@ -1,4 +1,4 @@
-import type { Theme } from 'moe-ui';
+import type { Theme } from '@faryne/moe-ui';
 
 const themeKey = 'moe-ui.site-theme';
 

@@ -1,7 +1,7 @@
 import { useRef, useState, type FormEvent } from 'react';
 import { customizeValidator } from '@rjsf/validator-ajv8';
 import type { RJSFValidationError } from '@rjsf/utils';
-import { Alert, Button, Dialog, Field, Input, Select, useMoeTheme, type IllustSlotInput, type IllustSlotOverride, type Theme } from 'moe-ui';
+import { Alert, Button, Dialog, Field, Input, Select, useMoeTheme, type IllustSlotInput, type IllustSlotOverride, type Theme } from '@faryne/moe-ui';
 import { genres, schema, statuses, uiSchema, type Work, type WorkFields } from './model';
 import type { RequestResult } from './useCatalogCollection';
 

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Alert, Badge, Button, EmptyState, Loading, Toast, useMoeTheme, type FeedbackTone } from 'moe-ui';
+import { Alert, Badge, Button, EmptyState, Loading, Toast, useMoeTheme, type FeedbackTone } from '@faryne/moe-ui';
 import './feedback.css';
 
 const tones: { tone: FeedbackTone; label: string }[] = [

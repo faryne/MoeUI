@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, IconButton, Card, Tabs, Dialog, useMoeTheme, type IllustSlotInput } from 'moe-ui';
+import { Button, IconButton, Card, Tabs, Dialog, useMoeTheme, type IllustSlotInput } from '@faryne/moe-ui';
 import cafe from '../../catalog/covers/cafe.webp';
 import { ThemeExtensionExample } from './ThemeExtension';
 import './examples.css';

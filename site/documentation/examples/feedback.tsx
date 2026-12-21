@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Badge, Alert, Loading, EmptyState, Toast, Button, Progress, Skeleton, Card, Stack, ThemeProvider, useMoeTheme, type Theme, type ToastPosition, type LoadingLayout, type EmptyStateVariant, type FeedbackVariant } from 'moe-ui';
+import { Badge, Alert, Loading, EmptyState, Toast, Button, Progress, Skeleton, Card, Stack, ThemeProvider, useMoeTheme, type Theme, type ToastPosition, type LoadingLayout, type EmptyStateVariant, type FeedbackVariant } from '@faryne/moe-ui';
 
 export function BadgeTones() {
   return <div className="demo-row">

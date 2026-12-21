@@ -1,11 +1,13 @@
 # Dialog
 
+> 歷史 API 文件：M2 期間的介面紀錄。現行元件介面見 [元件規格](../../specs/components.md) 與 [正式文件](https://faryne.github.io/MoeUI/docs/)。
+
 使用 Radix Dialog 管理焦點及視窗語意，內部 portal 自動進入最近一層 ThemeProvider。Dialog 的角色圖、位置及跨框呈現可由 theme 或個別視窗指定。
 
 ## 用法
 
 ```tsx
-import { Button, Dialog, ThemeProvider } from 'moe-ui';
+import { Button, Dialog, ThemeProvider } from '@faryne/moe-ui';
 
 <ThemeProvider>
   <Dialog.Root>
@@ -50,7 +52,7 @@ Artwork 使用 `{ src, alt?, label? }`，alt 省略時作為純裝飾。窄版�
 ## Theme 與實例覆寫範例
 
 ```tsx
-import type { Theme } from 'moe-ui';
+import type { Theme } from '@faryne/moe-ui';
 
 const theme = {
   id: 'guide-stage', label: 'Guide stage',
@@ -72,4 +74,4 @@ const theme = {
 </Dialog.Content>
 ```
 
-上述實例須放在 Dialog.Root 下。切換 artwork 與 theme 不變更 Root 或 Content 的 key，可保留表單內容與互動狀態。角色插槽明確覆寫範例見 [M2aExamples](./examples/M2aExamples.tsx)，巢狀 theme 的 portal 範例見 [ThemeExtension](./examples/ThemeExtension.tsx)。
+上述實例須放在 Dialog.Root 下。切換 artwork 與 theme 不變更 Root 或 Content 的 key，可保留表單內容與互動狀態。角色插槽明確覆寫範例見 [M2aExamples](../../../site/examples/components/M2aExamples.tsx)，巢狀 theme 的 portal 範例見 [ThemeExtension](../../../site/examples/components/ThemeExtension.tsx)。

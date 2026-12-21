@@ -1,5 +1,7 @@
 # Moe UI 元件文件
 
+> 歷史 API 文件：M2 期間的介面紀錄。現行元件介面見 [元件規格](../../specs/components.md) 與 [正式文件](https://faryne.github.io/MoeUI/docs/)。
+
 M2a · React 19 + TypeScript + Radix Primitives。
 
 ```bash
@@ -9,11 +11,11 @@ npm run dev -- --host 127.0.0.1 --port 5173
 
 [作品清單](http://127.0.0.1:5173/) · [可操作的元件範例](http://127.0.0.1:5173/?view=components) · [進階主題的元件範例](http://127.0.0.1:5173/?view=components&theme=observatory-stage)
 
-`moe-ui` 是目前工作區設定的 TypeScript 與 Vite import alias，入口為 `src/moe/index.ts`。內建 theme 從 `moe-ui/themes` 匯入。直接匯入 core 即載入共用 CSS。
+`@faryne/moe-ui` 是目前工作區設定的 TypeScript 與 Vite import alias，入口為 `src/moe/index.ts`。內建 theme 從 `@faryne/moe-ui/themes` 匯入。直接匯入 core 即載入共用 CSS。
 
 ```tsx
-import { ThemeProvider, Button } from 'moe-ui';
-import { sliceOfLife } from 'moe-ui/themes';
+import { ThemeProvider, Button } from '@faryne/moe-ui';
+import { sliceOfLife } from '@faryne/moe-ui/themes';
 
 export function App() {
   return (
@@ -39,9 +41,9 @@ export function App() {
 
 ## 可執行範例
 
-- [M2aExamples.tsx](./examples/M2aExamples.tsx) — 以上五個元件的整合示範，由本機元件範例頁直接執行。
-- [ThemeExtension.tsx](./examples/ThemeExtension.tsx) — 用 module augmentation 增加自訂作品卡設定，示範巢狀 theme 與 Dialog portal。
-- [進階外部主題](../examples/observatory/stage.tsx) — 異形按鈕、多層卡片裝飾、垂直 Tabs 與跨框角色 Dialog。
+- [M2aExamples.tsx](../../../site/examples/components/M2aExamples.tsx) — 以上五個元件的整合示範，由本機元件範例頁直接執行。
+- [ThemeExtension.tsx](../../../site/examples/components/ThemeExtension.tsx) — 用 module augmentation 增加自訂作品卡設定，示範巢狀 theme 與 Dialog portal。
+- [進階外部主題](../../../site/examples/observatory/stage.tsx) — 異形按鈕、多層卡片裝飾、垂直 Tabs 與跨框角色 Dialog。
 
 範例與應用程式均納入 `npm run build` 的 TypeScript 檢查。元件庫 core 位於 `src/moe/`，作品清單的 RJSF schema 與資料操作位於 `src/catalog/`。目前為工作區內的 source library，套件封裝與公開名稱在後續里程碑確認。
 

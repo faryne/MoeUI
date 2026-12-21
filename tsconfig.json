@@ -14,15 +14,16 @@
     "noEmit": true,
     "skipLibCheck": true,
     "paths": {
-      "moe-ui": [
+      "@faryne/moe-ui": [
         "./src/moe/index.ts"
       ],
-      "moe-ui/themes": [
+      "@faryne/moe-ui/themes": [
         "./src/themes/index.ts"
       ]
     },
     "types": [
-      "vite/client"
+      "vite/client",
+      "node"
     ]
   },
   "include": [

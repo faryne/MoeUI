@@ -1,5 +1,7 @@
 # IllustSlot 呈現方式 review
 
+> 歷史紀錄：保留當時提案及驗收資訊。現行規格與進度見 [開發文件索引](../README.md)。
+
 2026-12-20 · M5e 設計試驗
 
 [互動比較頁](./reviews/character-art.html) 包含 19 組呈現方式以及可調整錨點、尺寸、透明度、位移、露出比例、旋轉、裁切和遮罩的試驗區。可使用六套現有 Theme、三個既有角色素材或本機圖片，切換 Dialog／Card／Alert／Pagination 樣品與 320px 窄容器。樣品中的表單、收藏操作及分頁可正常操作。此頁的 TSX 為 API 設計草稿，正式 API 使用 IllustSlot，型別與互動範例見 [共用型別](https://faryne.github.io/MoeUI/docs/types.html#type-IllustSlot) 與 [實際元件呈現試驗](https://faryne.github.io/MoeUI/docs/card.html#IllustSlotGallery)。
@@ -115,7 +117,7 @@ Responsive 的既有斷點可用於尺寸、位置、顯示與 mode 切換，例
 | 進階與響應式 | Slot、動態錨點、多層組合、露出比例、裁切、跨框及窄版策略。用 Dialog、Pagination、Progress 及小型控制項實際驗證 |
 | 文件與實際網站 | 每個元件說明支援的呈現模式及範例；Theme 作者指南與型別更新，用六套 Theme 及 galgame.tv preview 驗收 |
 
-初版視覺試驗位於 notes/reviews/character-art.html、character-art-review.css 與 character-art-review.js，作為本機試驗紀錄保留。
+初版視覺試驗位於 notes/archive/reviews/character-art.html、character-art-review.css 與 character-art-review.js，作為本機試驗紀錄保留。
 
 ## M5e 實作
 

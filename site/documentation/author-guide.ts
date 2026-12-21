@@ -9,8 +9,8 @@ const files = [
   ['theme.css', '主題根節點、public parts 及互動狀態的樣式', cssSource, 'CSS'],
   ['WorkLabel.tsx', '讀取自訂 Theme 設定的外部元件', labelSource, 'TSX'],
   ['Demo.tsx', '可直接執行的三組互動範例', demoSource, 'TSX'],
-  ['assets/guide.webp', '預設角色立繪'],
-  ['assets/guest.webp', '實例覆寫使用的角色立繪'],
+  ['README.md', '範本安裝與自備圖片說明'],
+  ['LICENSE', 'MIT 授權與圖像排除說明'],
 ];
 const type = (name: string) => `<a class="type-link" href="./types.html#type-${name}"><code>${name}</code></a>`;
 const component = (slug: string, label: string) => `<a href="./${slug}.html#customization">${label}</a>`;
@@ -20,11 +20,11 @@ export function authorGuideBody(codeBox: (source: string, language: string) => s
   return `<div class="breadcrumb"><a href="./index.html">元件文件</a><span>/</span>開始使用</div>
 <div class="page-heading"><h1>Theme 作者指南</h1><p>從零建立自己的 Moe UI Theme，定義整體視覺、元件樣式、原創角色立繪與可擴充的自訂元件。Starlight 是一份可直接使用的第三方 Theme 範本。</p></div>
 <nav class="page-nav" aria-label="頁面區段">${sections.map(([id, label]) => `<a href="#${id}">${label}</a>`).join('')}</nav>
-<section class="doc-section" id="download"><h2>取得範本</h2><p>先依 <a href="./getting-started.html">快速開始</a> 在 React 19 + TypeScript 專案安裝 Moe UI。下載並解壓縮範本，將整個 <code>theme-template/</code> 放入專案的 <code>src/</code>，保留角色圖片的相對路徑。</p>
+<section class="doc-section" id="download"><h2>取得範本</h2><p>先依 <a href="./getting-started.html">快速開始</a> 在 React 19 + TypeScript 專案安裝 Moe UI。下載並解壓縮範本，將整個 <code>theme-template/</code> 放入專案的 <code>src/</code>，範本預設不使用圖片，可透過 createStarlightTheme 傳入自行準備且獲授權的素材。站內預覽使用專屬展示立繪，這些素材不包含在下載範本及 MIT 授權中。</p>
 <a class="doc-action-link template-download" href="./assets/moe-ui-theme-template.tar.gz" download>下載完整 Theme 範本 ↓</a>
 <div class="table-scroll template-files"><table><thead><tr><th>檔案（可個別下載）</th><th>用途</th></tr></thead><tbody>${files.map(([name, description]) => `<tr><th scope="row"><a href="./assets/theme-template/${name}" download><code>${name}</code></a></th><td>${description}</td></tr>`).join('')}</tbody></table></div>
-<h3>在應用程式載入 Theme</h3>${codeBox(`import { Button, ThemeProvider } from 'moe-ui';
-import 'moe-ui/styles.css';
+<h3>在應用程式載入 Theme</h3>${codeBox(`import { Button, ThemeProvider } from '@faryne/moe-ui';
+import '@faryne/moe-ui/styles.css';
 import { starlightTheme } from './theme-template/theme.js';
 
 export default function App() {
@@ -32,17 +32,17 @@ export default function App() {
     <Button variant="primary">收藏作品</Button>
   </ThemeProvider>;
 }`, 'TSX')}
-<p>如需執行完整範例，可直接使用下列 App。範例包含兩個內建 Theme，因此也匯入 <code>moe-ui/themes.css</code>。</p>${codeBox(`import 'moe-ui/styles.css';
-import 'moe-ui/themes.css';
+<p>如需執行完整範例，可直接使用下列 App。範例包含兩個內建 Theme，因此也匯入 <code>moe-ui/themes.css</code>。</p>${codeBox(`import '@faryne/moe-ui/styles.css';
+import '@faryne/moe-ui/themes.css';
 import { ThemeTemplateDemo } from './theme-template/Demo.js';
 
 export default function App() {
   return <ThemeTemplateDemo />;
 }`, 'TSX')}
-<p class="small-note">範本使用 Vite 的靜態資產與 CSS import。其他 React bundler 須支援 WebP、CSS import 與對應的 TypeScript 資產宣告。範例中的相對 import 以 theme-template 目錄為基準。</p></section>
-<section class="doc-section" id="preview"><h2>主題實際效果</h2><p>這三組範例直接載入下載檔的 Theme，擁有各自的 ThemeProvider。也可從網站頁首的主題選單選擇 Starlight，套用在作品清單及其他元件文件範例。</p>${example(['TemplatePreview', 'Starlight 主題', '切換 Tabs、表單控制項及收藏狀態，並開啟含有預設角色的 Dialog。'])}</section>
+<p class="small-note">範本使用 TSX 與 CSS import。自行匯入圖片時，請依所用 bundler 的靜態資產規則處理。範例中的相對 import 以 theme-template 目錄為基準。</p></section>
+<section class="doc-section" id="preview"><h2>主題實際效果</h2><p>這三組範例載入下載範本的 Theme 並傳入網站專用的示範圖片，擁有各自的 ThemeProvider。也可從網站頁首的主題選單選擇 Starlight，套用在作品清單及其他元件文件範例。</p>${example(['TemplatePreview', 'Starlight 主題', '切換 Tabs、表單控制項及收藏狀態，並開啟含有預設角色的 Dialog。'])}</section>
 <section class="doc-section" id="tokens"><h2>定義 Theme 與 semantic tokens</h2><p>建立一個符合 ${type('Theme')} 的物件。<code>id</code> 是 CSS scope 及主題識別值，應取唯一名稱。<code>label</code> 是主題的顯示名稱。<code>tokens</code> 定義共用 CSS custom properties，<code>components</code> 提供各元件的預設設定。範本以 <code>satisfies Theme</code> 檢查配置。</p>
-${codeBox(`import type { Theme } from 'moe-ui';
+${codeBox(`import type { Theme } from '@faryne/moe-ui';
 import './theme.css';
 
 export const myTheme = {
@@ -96,8 +96,9 @@ ${codeBox(`[data-moe-owner='my-theme'][data-moe-part='button'] {
 <tr><th>版型與標籤</th><td><code>tabs.layout, tabs.renderLabel, dialog.presentation</code></td><td>Tabs 橫向／rail 排列、分類標籤渲染；Dialog standard／stage 版型。</td></tr></tbody></table></div>
 <h3>共通插圖 IllustSlot</h3><p>所有視覺元件家族可透過 ${type('IllustSlotInput')} 配置插圖。素材欄位及呈現分別參考 ${type('IllustSlot')} 與 ${type('IllustSlotPresentation')}。支援 flow、overlay、background、stage、slot、anchor 六種模式。undefined 沿用 Theme，null 清空，單一物件合併第一層，陣列覆寫整組；presentation 與 responsive 可單獨覆寫。背景、平鋪及遮罩視為裝飾。素材可提供原始像素尺寸 <code>width</code>、<code>height</code>，在圖片載入前保留比例，避免 Dialog 等元件內容跳動；顯示尺寸仍由元件與 presentation 決定。ThemeProvider 不包裝 children，flow、stage、slot 會以 float 放在側邊或作為內容前後的區塊，切換插圖不會重設子元件狀態；Provider 上的 stage 不繪製獨立內容面板，需要面板時請在 Provider 內使用 Card、Dialog 等元件。Provider 的 overlay reserveSpace 會在原本的 padding 外再加上保留區，Provider 的 border 與 padding 照常設定即可。Theme 設定直接修改後也會重新解析。公開 CSS 部位為 <code>*-illust-slot</code>，搭配 <code>data-illust-slot-mode</code>。<a href="./card.html#IllustSlotGallery">IllustSlot 呈現方式範例</a>。</p>
 <p>slot 專用 target 包含 Alert、Toast、EmptyState、Badge、IconButton 的 icon，Loading、Checkbox 的 indicator，Button、Input 的 leading/trailing。anchor 支援 Progress 的 progress-value、Pagination 的 current-page、BottomNavigation 的 active-item。不支援 target 的元件會回退至行內或角落呈現。Tabs 的 asChild 需由自訂根元件繪製其插圖。原生控制項的主圖、文字與可操作區域依然由元件管理。</p>
-${codeBox(`import guide from './assets/guide.webp';
-import type { Theme } from 'moe-ui';
+${codeBox(`// 使用自己提供且獲授權的圖片路徑。
+const guide = '/my-art/guide.webp';
+import type { Theme } from '@faryne/moe-ui';
 
 const illustSlot = { src: guide, alt: '觀星館員' };
 const myTheme: Theme = {
@@ -126,7 +127,7 @@ const myTheme: Theme = {
   },
 };`, 'TSX')}
 <h3>自訂元件共用機制</h3><p>使用 <code>resolveIllustSlot</code> 接收實例屬性與 Theme 預設值，再將 <code>art.host(style)</code> 展開至元件根節點，透過 <code>IllustSlotFrame</code> 繪製內容與插圖。可利用 ComponentThemeMap module augmentation 加入自訂元件的預設值。</p>
-<pre><code>import { resolveIllustSlot, IllustSlotFrame, useMoePart, type IllustSlotProps } from 'moe-ui';
+<pre><code>import { resolveIllustSlot, IllustSlotFrame, useMoePart, type IllustSlotProps } from '@faryne/moe-ui';
 
 function WorkHeader({ illustSlot }: IllustSlotProps) {
   const art = resolveIllustSlot({ illustSlot }, undefined, {
@@ -145,7 +146,7 @@ function WorkHeader({ illustSlot }: IllustSlotProps) {
 <p>Tabs 的 ${type('TabOption')} 會提供給 <code>renderLabel</code>；若 Trigger 已指定 children，會直接使用 children。請確保標籤的文字及可存取名稱清楚。</p>
 ${example(['TemplateOverrides', '預設角色、替換角色與清空', '選擇任一模式，再開啟 Dialog，觀察 List 的立繪、Dialog 的立繪及其位置，以及按鈕裝飾。'])}</section>
 <section class="doc-section" id="scope"><h2>同頁多套 Theme、巢狀 Theme 與 Portal</h2><p>ThemeProvider 會建立自己的 data-moe-theme 容器；Moe UI 元件讀取最近的 ThemeProvider，所以同頁可以載入數個主題。Dialog、Select、Toast、DropdownMenu、Popover 與 Tooltip 的浮層也會掛載在對應的主題範圍，維持正確 tokens、parts 與角色預設值。切換 theme prop 時可保留原本 React 元件的狀態。</p>
-<h3>嵌入既有 React 應用程式</h3><p>在已存在的 Header、Grid 或其他 layout 中使用 <code>ThemeProvider mode="embedded"</code>，讓外層以 display: contents 提供 tokens、context 及 portal，保留既有文字、color-scheme 與排版。使用 <code>--moe-portal-z-index</code> 統一提升浮層疊層，例如與另一個 UI 套件共存時。Button、IconButton、Link 與 Card.ActionArea 的 <code>as</code> 接受自行匯入的路由連結元件，應轉傳 ref、data attributes、ARIA 與事件。</p>${codeBox(`import { Button, Card, ThemeProvider, type Theme } from 'moe-ui';
+<h3>嵌入既有 React 應用程式</h3><p>在已存在的 Header、Grid 或其他 layout 中使用 <code>ThemeProvider mode="embedded"</code>，讓外層以 display: contents 提供 tokens、context 及 portal，保留既有文字、color-scheme 與排版。使用 <code>--moe-portal-z-index</code> 統一提升浮層疊層，例如與另一個 UI 套件共存時。Button、IconButton、Link 與 Card.ActionArea 的 <code>as</code> 接受自行匯入的路由連結元件，應轉傳 ref、data attributes、ARIA 與事件。</p>${codeBox(`import { Button, Card, ThemeProvider, type Theme } from '@faryne/moe-ui';
 import { Link } from 'react-router-dom';
 
 const theme: Theme = { id: 'embedded', label: 'Embedded',
@@ -162,7 +163,7 @@ function EmbeddedCard() {
   </ThemeProvider>;
 }`, 'TSX')}<p>實際嵌入模式及浮層的互動示範見 <a href="./theme.html#ThemeEmbedded">Theme 範例</a>。</p>
 <p>自製 portal 元件可使用 <code>useMoeTheme().portal</code> 取得最近 provider 的 DOM 節點；第一次 render 可能為 null，應等容器掛載後才建立 portal。</p>${codeBox(`import { createPortal } from 'react-dom';
-import { useMoePart, useMoeTheme } from 'moe-ui';
+import { useMoePart, useMoeTheme } from '@faryne/moe-ui';
 
 function MyOverlay() {
   const { portal } = useMoeTheme();
@@ -173,7 +174,7 @@ ${example(['TemplateScope', '內外兩層 Theme 與浮層', '輸入作品名稱�
 <section class="doc-section" id="extension"><h2>讓外部自訂元件支援 Theme</h2><p>用 TypeScript module augmentation 擴充 ${type('ComponentThemeMap')}，宣告外部元件接受的主題設定。以帶有作者或套件名稱的 key 避免與其他擴充衝突。範本的 <code>starlight.workLabel</code> 設定可被任意 Theme 採用。</p>
 ${codeBox(`import type { ReactNode } from 'react';
 
-declare module 'moe-ui' {
+declare module '@faryne/moe-ui' {
   interface ComponentThemeMap {
     'starlight.workLabel': { symbol?: ReactNode };
   }

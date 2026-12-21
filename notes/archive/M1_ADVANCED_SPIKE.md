@@ -1,5 +1,7 @@
 # M1 第二輪客製化 spike
 
+> 歷史紀錄：保留當時提案及驗收資訊。現行規格與進度見 [開發文件索引](../README.md)。
+
 此頁保留兩條路線的 M1 實測紀錄。現行 M2a 以 Radix 實作，進階 theme 使用方式見 [元件文件](https://faryne.github.io/MoeUI/docs/index.html)。
 
 2026-12-18 · **四種進階客製化在 Headless 與 MUI 均通過。** 這次用實際 DOM、adapter 改動量和 build 體積比較。在目前需求下，MUI 也有足夠的造型自由度，但 Tabs 的內部容器仍需額外處理。
@@ -22,7 +24,7 @@
 | 多層 Card | 外層描邊、內框、角落徽飾與跨出卡片的角線 | Article 可直接插入三層 theme 裝飾 | MUI Card 可插入同樣的三層，沿用 M1 的 overflow 覆寫 |
 | 特殊 Tabs | 桌面垂直導覽、手機水平導覽，外部 theme 自訂標籤、作品數以及延伸至標籤外的選中菱形。鍵盤方向隨版型轉換 | Root 與 List 直接組合，設定 orientation | 另有 root 與 scroller 兩層，使用 slotProps 標記 `list`、`scroller`，並覆寫垂直時 scroller 的 inline overflow |
 
-進階 theme 從消費端的 [stage.tsx](../site/examples/observatory/stage.tsx) 與 [stage.css](../site/examples/observatory/stage.css) 載入，沿用 Observatory 角色素材。Theme 可提供 Button、Card 裝飾節點、Tab label renderer、Tabs rail layout、Dialog presentation 與預設立繪方向。裝飾插槽包在 `aria-hidden`、不可接收 pointer events 的視覺層，Tab label renderer 保留可讀標籤及可及性語意。第三方樣式只經公開 `data-moe-*` 部位、狀態和 CSS tokens 套用，MUI 專有 slot 的對接集中於 adapter。
+進階 theme 從消費端的 [stage.tsx](../../site/examples/observatory/stage.tsx) 與 [stage.css](../../site/examples/observatory/stage.css) 載入，沿用 Observatory 角色素材。Theme 可提供 Button、Card 裝飾節點、Tab label renderer、Tabs rail layout、Dialog presentation 與預設立繪方向。裝飾插槽包在 `aria-hidden`、不可接收 pointer events 的視覺層，Tab label renderer 保留可讀標籤及可及性語意。第三方樣式只經公開 `data-moe-*` 部位、狀態和 CSS tokens 套用，MUI 專有 slot 的對接集中於 adapter。
 
 ## 最明顯的差異
 

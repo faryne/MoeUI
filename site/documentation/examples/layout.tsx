@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Badge, Button, Card, Container, Grid, List, ListItem, Stack, ThemeProvider, useMoeTheme, type ListDensity, type StackDirection, type Theme } from 'moe-ui';
+import { Badge, Button, Card, Container, Grid, List, ListItem, Stack, ThemeProvider, useMoeTheme, type ListDensity, type StackDirection, type Theme } from '@faryne/moe-ui';
 
 export function ContainerCentered() {
   return <Container maxWidth={360} padding="md" style={{ border: '1px dashed var(--moe-border)', background: 'var(--moe-surface)' }}>

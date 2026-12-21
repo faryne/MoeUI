@@ -1,11 +1,13 @@
 # Button
 
+> 歷史 API 文件：M2 期間的介面紀錄。現行元件介面見 [元件規格](../../specs/components.md) 與 [正式文件](https://faryne.github.io/MoeUI/docs/)。
+
 原生 HTML `button` 的封裝。可在一般表單、Card 或 Radix 的 `asChild` Trigger／Close 中使用。
 
 ## 用法
 
 ```tsx
-import { Button, ThemeProvider } from 'moe-ui';
+import { Button, ThemeProvider } from '@faryne/moe-ui';
 
 <ThemeProvider>
   <Button variant="primary" leading="＋" onClick={() => console.log('add')}>新增作品</Button>
@@ -49,4 +51,4 @@ import { Button, ThemeProvider } from 'moe-ui';
 }
 ```
 
-異形按鈕可讓裝飾層使用 clip-path，保留 root 的鍵盤焦點顯示與 hit area。實際範例見 [M2aExamples](./examples/M2aExamples.tsx) 與 [Observatory Stage](../examples/observatory/stage.tsx)。
+異形按鈕可讓裝飾層使用 clip-path，保留 root 的鍵盤焦點顯示與 hit area。實際範例見 [M2aExamples](../../../site/examples/components/M2aExamples.tsx) 與 [Observatory Stage](../../../site/examples/observatory/stage.tsx)。

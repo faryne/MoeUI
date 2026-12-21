@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, IconButton, Card, Tabs, Dialog, Input, Field, Badge, Grid, ThemeProvider, useMoeTheme, type Theme } from 'moe-ui';
+import { Button, IconButton, Card, Tabs, Dialog, Input, Field, Badge, Grid, ThemeProvider, useMoeTheme, type Theme } from '@faryne/moe-ui';
 
 export function ButtonVariants() {
   return <div className="demo-row">

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BottomNavigation, Breadcrumbs, Button, DropdownMenu, Field, IconButton, Input, Link, Popover, ThemeProvider, Tooltip, useMoeTheme, type Theme } from 'moe-ui';
+import { BottomNavigation, Breadcrumbs, Button, DropdownMenu, Field, IconButton, Input, Link, Popover, ThemeProvider, Tooltip, useMoeTheme, type Theme } from '@faryne/moe-ui';
 
 export function DropdownMenuActions() {
   const [action, setAction] = useState('尚未操作');

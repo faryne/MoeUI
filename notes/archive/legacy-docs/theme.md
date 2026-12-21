@@ -1,13 +1,15 @@
 # Theme
 
+> 歷史 API 文件：M2 期間的介面紀錄。現行元件介面見 [元件規格](../../specs/components.md) 與 [正式文件](https://faryne.github.io/MoeUI/docs/)。
+
 `ThemeProvider` 管理 React context、CSS token 作用範圍與疊層元件的 portal 容器。內建主題、外部自訂 theme 及應用自訂元件共用這個機制。
 
 ## 載入與切換
 
 ```tsx
 import { useState } from 'react';
-import { Button, ThemeProvider, baseTheme } from 'moe-ui';
-import { gothicLolita, sliceOfLife } from 'moe-ui/themes';
+import { Button, ThemeProvider, baseTheme } from '@faryne/moe-ui';
+import { gothicLolita, sliceOfLife } from '@faryne/moe-ui/themes';
 
 const themes = [baseTheme, sliceOfLife, gothicLolita];
 
@@ -52,10 +54,10 @@ export function ThemePreview() {
 | 角色圖與疊層 | `--moe-artwork-width`、`--moe-stage-offset`、`--moe-dialog-z-index` |
 | 動效 | `--moe-motion`、`--moe-ease`；`prefers-reduced-motion` 下停止必要部位的動畫與非必要 transition |
 
-完整的預設值在 [`src/moe/base.css`](../src/moe/base.css)。主題可以用 CSS 或 TypeScript `tokens` 覆寫，provider 的 `style` 可進一步覆寫實例層的 CSS variables。長度 token 建議包含單位。
+完整的預設值在 [`src/moe/base.css`](../../../src/moe/base.css)。主題可以用 CSS 或 TypeScript `tokens` 覆寫，provider 的 `style` 可進一步覆寫實例層的 CSS variables。長度 token 建議包含單位。
 
 ```tsx
-import type { Theme } from 'moe-ui';
+import type { Theme } from '@faryne/moe-ui';
 
 export const magical = {
   id: 'magical', label: 'Magical',
@@ -111,9 +113,9 @@ export const magical = {
 
 ```tsx
 import type { ReactNode } from 'react';
-import { useMoePart, useMoeTheme } from 'moe-ui';
+import { useMoePart, useMoeTheme } from '@faryne/moe-ui';
 
-declare module 'moe-ui' {
+declare module '@faryne/moe-ui' {
   interface ComponentThemeMap {
     'galgame.workCard': { corner?: ReactNode };
   }
@@ -127,4 +129,4 @@ export function GameCardCorner({ decoration }: { decoration?: ReactNode }) {
 }
 ```
 
-外部 theme 可用 `components: { 'galgame.workCard': { corner: ... } }` 提供設定。樣式透過 `data-moe-owner` 與 `data-moe-part` 作用在自訂部位。完整的型別擴充與巢狀 theme 範例見 [ThemeExtension.tsx](./examples/ThemeExtension.tsx)。現有 [Observatory Stage](../examples/observatory/stage.tsx) 則示範如何用同一套契約客製複雜的內建元件。
+外部 theme 可用 `components: { 'galgame.workCard': { corner: ... } }` 提供設定。樣式透過 `data-moe-owner` 與 `data-moe-part` 作用在自訂部位。完整的型別擴充與巢狀 theme 範例見 [ThemeExtension.tsx](../../../site/examples/components/ThemeExtension.tsx)。現有 [Observatory Stage](../../../site/examples/observatory/stage.tsx) 則示範如何用同一套契約客製複雜的內建元件。

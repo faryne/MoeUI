@@ -1,6 +1,6 @@
 # Moe UI 獨立 React 驗證專案
 
-使用安裝自本機 tarball 的 `moe-ui`，包含 20 個元件家族、內建 Theme、消費端自訂 Theme、獨立角色素材與 `ComponentThemeMap` 擴充範例。
+使用安裝自本機 tarball 的 `@faryne/moe-ui`，包含 20 個元件家族、內建 Theme、消費端自訂 Theme、 `ComponentThemeMap` 擴充範例。此專案不依賴角色圖片。
 
 ## 在本機執行
 
@@ -19,6 +19,8 @@ npm run dev
 npm run build
 ```
 
-`package.json` 指向 `../../artifacts/moe-ui-0.1.0-alpha.0.tgz`。若修改套件後重新打包相同版本，在此專案重新執行 `npm install ../../artifacts/moe-ui-0.1.0-alpha.0.tgz` 更新安裝內容及 lockfile。
+`package.json` 指向 `../../artifacts/faryne-moe-ui-0.1.0-alpha.0.tgz`。若修改套件後重新打包相同版本，在此專案重新執行 `npm install ../../artifacts/faryne-moe-ui-0.1.0-alpha.0.tgz` 更新安裝內容及 lockfile。
 
-入口只匯入 `moe-ui`、`moe-ui/themes`、套件公開的 CSS 與圖片素材。Vite 設定沒有 alias，`theme.tsx` 和 `theme.css` 位於消費端。
+入口只匯入 `@faryne/moe-ui`、`@faryne/moe-ui/themes`、套件公開的 CSS。Vite 設定沒有 alias，`theme.tsx` 和 `theme.css` 位於消費端。
+
+Next.js App Router 的最小驗證位於 [next](./next/)。

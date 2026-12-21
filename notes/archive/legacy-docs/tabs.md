@@ -1,11 +1,13 @@
 # Tabs
 
+> 歷史 API 文件：M2 期間的介面紀錄。現行元件介面見 [元件規格](../../specs/components.md) 與 [正式文件](https://faryne.github.io/MoeUI/docs/)。
+
 使用 Radix Tabs 的複合元件，可自行配置標籤與每個 panel，並透過 theme 選擇水平 tabs 或回應視窗寬度的垂直導覽。
 
 ## 用法
 
 ```tsx
-import { Tabs, ThemeProvider } from 'moe-ui';
+import { Tabs, ThemeProvider } from '@faryne/moe-ui';
 
 <ThemeProvider>
   <Tabs.Root defaultValue="intro">
@@ -39,7 +41,7 @@ Trigger 的 `label` 提供可讀名稱，也讓 theme 的 `renderLabel` 接收 `
 ## Theme
 
 ```tsx
-import type { Theme } from 'moe-ui';
+import type { Theme } from '@faryne/moe-ui';
 
 const theme = {
   id: 'work-rail', label: 'Work rail',
@@ -61,4 +63,4 @@ const theme = {
 
 Root 上的 `data-layout` 為實際生效的 `horizontal` 或 `vertical`。也可利用 Radix 的 `data-state`、`data-disabled`、`data-orientation` 選擇器客製化。Radix 負責 focus、箭頭鍵及 Home／End 等行為；選中 panel 的 layout、label 與裝飾由 theme 控制。 [Radix Tabs](https://www.radix-ui.com/primitives/docs/components/tabs)
 
-具作品數標籤、垂直 rail 及跨框選中裝飾的實際範例見 [Observatory Stage](../examples/observatory/stage.tsx) 和 [M2aExamples](./examples/M2aExamples.tsx)。
+具作品數標籤、垂直 rail 及跨框選中裝飾的實際範例見 [Observatory Stage](../../../site/examples/observatory/stage.tsx) 和 [M2aExamples](../../../site/examples/components/M2aExamples.tsx)。

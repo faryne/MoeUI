@@ -1,5 +1,7 @@
 # Moe UI 首版工作規劃
 
+> 歷史紀錄：保留當時提案及驗收資訊。現行規格與進度見 [開發文件索引](../README.md)。
+
 2026-12-17 · 討論稿 · 依 [產品規劃草案](./MOE_UI_PRODUCT_BRIEF.md) 整理
 
 M0 已確認視覺方向，M1 已用可操作的作品清單比較兩條實作路線。2026-12-18 確認採用 React + Radix Primitives + TypeScript。M2a–M2d 已完成 theme 基礎與全部 20 個元件家族，現行公開介面見 [元件文件](https://faryne.github.io/MoeUI/docs/index.html)。M2d 依 [M2 元件與擴充規劃](./MOE_UI_COMPONENT_PLAN.md) 完成排版與清單元件。M3 已完成套件化、文件與驗收，M4 以 galgame.tv 實際導入，M5a 已完成第一批 API 改善，M5b 已新增 Link、Pagination、Avatar、Chip，M5c 完成導覽與選單元件，M5d 完成回饋元件的第一輪改善。
@@ -80,7 +82,7 @@ M2a–M2d 的 20 個元件家族、Theme 基礎及主要操作範例已實作。
 M3a 驗證紀錄（2026-12-18）
 
 - `npm run build:lib` 產生獨立 ESM、TypeScript 型別、核心 CSS、內建 Theme CSS 與角色 WebP 素材至 `dist-lib/`。`npm run pack:lib` 產生 `artifacts/moe-ui-0.1.0-alpha.0.tgz`（約 206 kB），套件維持 private。
-- [獨立 React 消費端範例](../examples/consumer/) 透過 tarball 安裝，無原始碼 alias 或 workspaces 依賴。將範例及 tarball 複製到工作區之外的暫存目錄，執行全新 `npm install`、TypeScript `Bundler` 與 `NodeNext` 型別檢查及 Vite production build，均成功。React／ReactDOM 由消費端提供，六個 Radix runtime dependencies 正常解析，RJSF 留在開發依賴。
+- [獨立 React 消費端範例](../../examples/consumer/) 透過 tarball 安裝，無原始碼 alias 或 workspaces 依賴。將範例及 tarball 複製到工作區之外的暫存目錄，執行全新 `npm install`、TypeScript `Bundler` 與 `NodeNext` 型別檢查及 Vite production build，均成功。React／ReactDOM 由消費端提供，六個 Radix runtime dependencies 正常解析，RJSF 留在開發依賴。
 - Chrome 已於獨立專案的 Vite dev 與 production preview 驗證 20 個元件家族的匯入、核心與內建 Theme CSS、WebP 素材、內建 Theme 切換、自訂 Theme 與 module augmentation、Dialog portal、Toast、表單互動及窄版排版。元件庫、原示範站與靜態文件 build 亦成功。
 
 M3b 驗證紀錄（2026-12-18）
@@ -92,7 +94,7 @@ M3b 驗證紀錄（2026-12-18）
 M3c 驗證紀錄（2026-12-18）
 
 - [Theme 作者指南](https://faryne.github.io/MoeUI/docs/theme-author.html) 提供完整靜態 HTML 使用流程，連結既有型別說明與各元件公開 parts。新增 Starlight 範本、三組互動範例及對應 TSX／HTML，文件共 25 頁、68 組範例。示範站與其他元件文件亦可選用 Starlight。
-- [外部 Theme 原始碼](../examples/theme-template/) 包含 Theme 定義、CSS、自訂 WorkLabel 與 module augmentation、Demo 及兩張角色立繪；docs 可逐一下載檔案或下載 [完整範本](https://faryne.github.io/MoeUI/docs/assets/moe-ui-theme-template.tar.gz)。
+- [外部 Theme 原始碼](../../examples/theme-template/) 包含 Theme 定義、CSS、自訂 WorkLabel 與 module augmentation、Demo 及兩張角色立繪；docs 可逐一下載檔案或下載 [完整範本](https://faryne.github.io/MoeUI/docs/assets/moe-ui-theme-template.tar.gz)。
 - 從 docs 的壓縮檔解壓至工作區外全新 React 19 專案，使用 M3a npm tarball 安裝，TypeScript Bundler／NodeNext 與 production build 均成功。Chrome 驗證角色預設、替換、清空、裝飾、自訂元件型別設定、巢狀 Theme 切換後表單狀態，以及 Dialog／Select／Toast portal 的作用範圍。另驗證 360px 手機版面、靜態與整合網站 docs、離線互動、下載及停用 JavaScript 的基本呈現。
 
 M3d 驗收紀錄（2026-12-18）

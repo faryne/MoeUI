@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Button, Card, Checkbox, Field, Input, Select, Switch, Textarea } from 'moe-ui';
+import { Button, Card, Checkbox, Field, Input, Select, Switch, Textarea } from '@faryne/moe-ui';
 import './forms.css';
 
 const tags = [

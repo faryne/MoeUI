@@ -1,7 +1,8 @@
 name: GitHub Pages
 
-# The publication follow-up enables automatic deployment after the template assets are isolated.
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -22,6 +23,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - run: npm run build:lib
+      - run: npm run verify:public-assets
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

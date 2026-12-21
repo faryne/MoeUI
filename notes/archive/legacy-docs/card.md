@@ -1,11 +1,13 @@
 # Card
 
+> 歷史 API 文件：M2 期間的介面紀錄。現行元件介面見 [元件規格](../../specs/components.md) 與 [正式文件](https://faryne.github.io/MoeUI/docs/)。
+
 使用語意化 article 容器，透過可組合的區塊、可選裝飾與角色素材呈現資料。標題的 heading level 由呼叫端按頁面語意決定。
 
 ## 用法
 
 ```tsx
-import { Button, Card, ThemeProvider } from 'moe-ui';
+import { Button, Card, ThemeProvider } from '@faryne/moe-ui';
 
 <ThemeProvider>
   <Card artwork={{ src: '/assets/guide.webp', alt: '作品收藏的向導' }}>
@@ -57,4 +59,4 @@ Theme 可以提供 `components.card.decoration`，其中放入多個自訂裝飾
 }
 ```
 
-實際的角色及清空插槽範例見 [M2aExamples](./examples/M2aExamples.tsx)。
+實際的角色及清空插槽範例見 [M2aExamples](../../../site/examples/components/M2aExamples.tsx)。
