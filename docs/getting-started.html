@@ -16,7 +16,7 @@
     &lt;/<span class="syntax-component">Card</span>&gt;
   &lt;/<span class="syntax-component">ThemeProvider</span>&gt;;
 }</code></pre></div><p class="small-note">切換 Theme 時只需更新 ThemeProvider 的 theme。自行建立主題及角色素材的方式見 <a href="./theme-author.html">Theme 作者指南</a>。</p></section>
-<section class="doc-section" id="first-component"><h2>第一個元件</h2><section class="example" id="QuickStartExample"><h3>收藏作品</h3><p>點擊按鈕切換收藏狀態，並使用頁首選單觀察各主題呈現。</p><div class="example-frame"><div class="preview" data-preview="QuickStartExample"><div class="moe-theme doc-preview-theme" data-moe-theme="slice-of-life" data-moe-mode="surface" data-has-illust-slot="false"><span data-moe-illust-slot-content=""><article data-moe-part="card" data-moe-owner="slice-of-life" data-variant="elevated" data-has-illust-slot="false"><span data-moe-illust-slot-content=""><div data-moe-part="card-body" data-moe-owner="slice-of-life" data-has-illust-slot="false"><span data-moe-illust-slot-content=""><strong>午後咖啡館</strong><p>使用目前 Theme 的作品卡片。</p></span></div><div data-moe-part="card-actions" data-moe-owner="slice-of-life" data-has-illust-slot="false"><span data-moe-illust-slot-content=""><button aria-pressed="false" data-moe-part="button" data-moe-owner="slice-of-life" data-variant="primary" data-size="md" data-has-illust-slot="false" type="button"><span data-moe-illust-slot-content=""><span data-moe-part="button-content" data-moe-owner="slice-of-life">收藏作品</span></span></button></span></div></span></article></span></div></div><div class="code-box"><div class="code-toolbar"><span>TSX</span><button type="button" data-copy>複製</button></div><pre><code><span class="syntax-keyword">import</span> { useState } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;react&#39;</span>;
+<section class="doc-section" id="first-component"><h2>第一個元件</h2><section class="example" id="QuickStartExample"><h3>收藏作品</h3><p>點擊按鈕切換收藏狀態，並使用頁首選單觀察各主題呈現。</p><div class="example-frame"><div class="preview" data-preview="QuickStartExample"><div class="moe-theme doc-preview-theme" data-moe-theme="slice-of-life" data-moe-mode="surface" data-has-illust-slot="false"><article data-moe-part="card" data-moe-owner="slice-of-life" data-variant="elevated" data-has-illust-slot="false"><span data-moe-illust-slot-content=""><div data-moe-part="card-body" data-moe-owner="slice-of-life" data-has-illust-slot="false"><span data-moe-illust-slot-content=""><strong>午後咖啡館</strong><p>使用目前 Theme 的作品卡片。</p></span></div><div data-moe-part="card-actions" data-moe-owner="slice-of-life" data-has-illust-slot="false"><span data-moe-illust-slot-content=""><button aria-pressed="false" data-moe-part="button" data-moe-owner="slice-of-life" data-variant="primary" data-size="md" data-has-illust-slot="false" type="button"><span data-moe-illust-slot-content=""><span data-moe-part="button-content" data-moe-owner="slice-of-life">收藏作品</span></span></button></span></div></span></article></div></div><div class="code-box"><div class="code-toolbar"><span>TSX</span><button type="button" data-copy>複製</button></div><pre><code><span class="syntax-keyword">import</span> { useState } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;react&#39;</span>;
 <span class="syntax-keyword">import</span> { <span class="syntax-component">Button</span>, <span class="syntax-component">Card</span> } <span class="syntax-keyword">from</span> <span class="syntax-string">&#39;moe-ui&#39;</span>;
 
 <span class="syntax-keyword">export</span> <span class="syntax-keyword">function</span> <span class="syntax-component">QuickStartExample</span>() {
@@ -26,32 +26,30 @@
     &lt;<span class="syntax-component">Card</span>.<span class="syntax-component">Actions</span>&gt;&lt;<span class="syntax-component">Button</span> variant=<span class="syntax-string">&quot;primary&quot;</span> onClick={() =&gt; setSaved(!saved)} aria-pressed={saved}&gt;{saved ? <span class="syntax-string">&#39;已收藏&#39;</span> : <span class="syntax-string">&#39;收藏作品&#39;</span>}&lt;/<span class="syntax-component">Button</span>&gt;&lt;/<span class="syntax-component">Card</span>.<span class="syntax-component">Actions</span>&gt;
   &lt;/<span class="syntax-component">Card</span>&gt;;
 }</code></pre></div><details class="html-details"><summary>HTML 輸出 <span data-html-label>預設主題的初始 DOM</span></summary><div class="code-box"><div class="code-toolbar"><span>HTML</span><button type="button" data-copy>複製</button></div><pre><code>&lt;div class=&quot;moe-theme doc-preview-theme&quot; data-moe-theme=&quot;slice-of-life&quot; data-moe-mode=&quot;surface&quot; data-has-illust-slot=&quot;false&quot;&gt;
-  &lt;span data-moe-illust-slot-content=&quot;&quot;&gt;
-    &lt;article data-moe-part=&quot;card&quot; data-moe-owner=&quot;slice-of-life&quot; data-variant=&quot;elevated&quot; data-has-illust-slot=&quot;false&quot;&gt;
-      &lt;span data-moe-illust-slot-content=&quot;&quot;&gt;
-        &lt;div data-moe-part=&quot;card-body&quot; data-moe-owner=&quot;slice-of-life&quot; data-has-illust-slot=&quot;false&quot;&gt;
-          &lt;span data-moe-illust-slot-content=&quot;&quot;&gt;
-            &lt;strong&gt;
-              午後咖啡館
-            &lt;/strong&gt;
-            &lt;p&gt;
-              使用目前 Theme 的作品卡片。
-            &lt;/p&gt;
-          &lt;/span&gt;
-        &lt;/div&gt;
-        &lt;div data-moe-part=&quot;card-actions&quot; data-moe-owner=&quot;slice-of-life&quot; data-has-illust-slot=&quot;false&quot;&gt;
-          &lt;span data-moe-illust-slot-content=&quot;&quot;&gt;
-            &lt;button aria-pressed=&quot;false&quot; data-moe-part=&quot;button&quot; data-moe-owner=&quot;slice-of-life&quot; data-variant=&quot;primary&quot; data-size=&quot;md&quot; data-has-illust-slot=&quot;false&quot; type=&quot;button&quot;&gt;
-              &lt;span data-moe-illust-slot-content=&quot;&quot;&gt;
-                &lt;span data-moe-part=&quot;button-content&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
-                  收藏作品
-                &lt;/span&gt;
+  &lt;article data-moe-part=&quot;card&quot; data-moe-owner=&quot;slice-of-life&quot; data-variant=&quot;elevated&quot; data-has-illust-slot=&quot;false&quot;&gt;
+    &lt;span data-moe-illust-slot-content=&quot;&quot;&gt;
+      &lt;div data-moe-part=&quot;card-body&quot; data-moe-owner=&quot;slice-of-life&quot; data-has-illust-slot=&quot;false&quot;&gt;
+        &lt;span data-moe-illust-slot-content=&quot;&quot;&gt;
+          &lt;strong&gt;
+            午後咖啡館
+          &lt;/strong&gt;
+          &lt;p&gt;
+            使用目前 Theme 的作品卡片。
+          &lt;/p&gt;
+        &lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div data-moe-part=&quot;card-actions&quot; data-moe-owner=&quot;slice-of-life&quot; data-has-illust-slot=&quot;false&quot;&gt;
+        &lt;span data-moe-illust-slot-content=&quot;&quot;&gt;
+          &lt;button aria-pressed=&quot;false&quot; data-moe-part=&quot;button&quot; data-moe-owner=&quot;slice-of-life&quot; data-variant=&quot;primary&quot; data-size=&quot;md&quot; data-has-illust-slot=&quot;false&quot; type=&quot;button&quot;&gt;
+            &lt;span data-moe-illust-slot-content=&quot;&quot;&gt;
+              &lt;span data-moe-part=&quot;button-content&quot; data-moe-owner=&quot;slice-of-life&quot;&gt;
+                收藏作品
               &lt;/span&gt;
-            &lt;/button&gt;
-          &lt;/span&gt;
-        &lt;/div&gt;
-      &lt;/span&gt;
-    &lt;/article&gt;
-  &lt;/span&gt;
+            &lt;/span&gt;
+          &lt;/button&gt;
+        &lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/span&gt;
+  &lt;/article&gt;
 &lt;/div&gt;</code></pre></div></details><details class="html-details expanded-html" hidden><summary>展開的浮層 HTML <span>最近一次開啟時的 DOM</span></summary><div class="code-box"><div class="code-toolbar"><span>HTML</span><button type="button" data-copy>複製</button></div><pre><code></code></pre></div></details></div></section></section>
 <section class="doc-section" id="demo"><h2>操作示範</h2><p>在作品清單體驗實際的篩選、檢視切換、作品編輯、表單錯誤、載入與重試情境。全站使用同一組 Theme。</p><a class="doc-action-link" data-site-link href="../index.html">開啟作品清單 →</a><p class="small-note">完整元件 API、互動範例與型別說明位於 <a href="./index.html">元件文件</a>。</p></section></main></div></body></html>
