@@ -9,11 +9,11 @@ npm run dev -- --host 127.0.0.1 --port 5173
 
 [作品清單](http://127.0.0.1:5173/) · [可操作的元件範例](http://127.0.0.1:5173/?view=components) · [進階主題的元件範例](http://127.0.0.1:5173/?view=components&theme=observatory-stage)
 
-`moe-ui` 是目前工作區設定的 TypeScript 與 Vite import alias，入口為 `src/moe/index.ts`。內建 theme 從 `moe-ui/themes` 匯入。直接匯入 core 即載入共用 CSS。
+`@faryne/moe-ui` 是目前工作區設定的 TypeScript 與 Vite import alias，入口為 `src/moe/index.ts`。內建 theme 從 `@faryne/moe-ui/themes` 匯入。直接匯入 core 即載入共用 CSS。
 
 ```tsx
-import { ThemeProvider, Button } from 'moe-ui';
-import { sliceOfLife } from 'moe-ui/themes';
+import { ThemeProvider, Button } from '@faryne/moe-ui';
+import { sliceOfLife } from '@faryne/moe-ui/themes';
 
 export function App() {
   return (

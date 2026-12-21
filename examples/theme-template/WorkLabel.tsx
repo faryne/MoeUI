@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { useMoePart, useMoeTheme } from 'moe-ui';
+import { useMoePart, useMoeTheme } from '@faryne/moe-ui';
 
 export function WorkLabel({ children }: { children: ReactNode }) {
   const { theme } = useMoeTheme();

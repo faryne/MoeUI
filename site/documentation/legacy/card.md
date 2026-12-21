@@ -5,7 +5,7 @@
 ## 用法
 
 ```tsx
-import { Button, Card, ThemeProvider } from 'moe-ui';
+import { Button, Card, ThemeProvider } from '@faryne/moe-ui';
 
 <ThemeProvider>
   <Card artwork={{ src: '/assets/guide.webp', alt: '作品收藏的向導' }}>

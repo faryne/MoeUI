@@ -5,7 +5,7 @@
 ## 用法
 
 ```tsx
-import { Tabs, ThemeProvider } from 'moe-ui';
+import { Tabs, ThemeProvider } from '@faryne/moe-ui';
 
 <ThemeProvider>
   <Tabs.Root defaultValue="intro">
@@ -39,7 +39,7 @@ Trigger 的 `label` 提供可讀名稱，也讓 theme 的 `renderLabel` 接收 `
 ## Theme
 
 ```tsx
-import type { Theme } from 'moe-ui';
+import type { Theme } from '@faryne/moe-ui';
 
 const theme = {
   id: 'work-rail', label: 'Work rail',

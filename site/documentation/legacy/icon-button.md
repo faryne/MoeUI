@@ -6,7 +6,7 @@
 
 ```tsx
 import { useState } from 'react';
-import { IconButton, ThemeProvider } from 'moe-ui';
+import { IconButton, ThemeProvider } from '@faryne/moe-ui';
 
 function Favorite() {
   const [liked, setLiked] = useState(false);

@@ -46,7 +46,7 @@ npm run dev -- --host 127.0.0.1 --port 5173
 
 ## 圖像來源
 
-三張封面與三張角色立繪使用內建 ImageGen，以 [M0 Dialog 草圖](./design/m0/galgame-theme-dialog-artwork.png) 為參考，輸出後分割並壓成 WebP。封面在 [`src/catalog/covers`](../site/catalog/covers/)，內建角色在 [`src/themes/artwork`](../src/themes/artwork/)，Observatory 角色隨第三方範例放置。
+三張封面與三張角色立繪使用內建 ImageGen，以 [M0 Dialog 草圖](./design/m0/galgame-theme-dialog-artwork.png) 為參考，輸出後分割並壓成 WebP。封面在 [`src/catalog/covers`](../site/catalog/covers/)，內建角色在 [`src/themes/artwork`](../site/artwork/)，Observatory 角色隨第三方範例放置。
 
 <details>
 <summary>ImageGen prompts</summary>

@@ -5,7 +5,7 @@
 ## 用法
 
 ```tsx
-import { Button, Dialog, ThemeProvider } from 'moe-ui';
+import { Button, Dialog, ThemeProvider } from '@faryne/moe-ui';
 
 <ThemeProvider>
   <Dialog.Root>
@@ -50,7 +50,7 @@ Artwork 使用 `{ src, alt?, label? }`，alt 省略時作為純裝飾。窄版�
 ## Theme 與實例覆寫範例
 
 ```tsx
-import type { Theme } from 'moe-ui';
+import type { Theme } from '@faryne/moe-ui';
 
 const theme = {
   id: 'guide-stage', label: 'Guide stage',

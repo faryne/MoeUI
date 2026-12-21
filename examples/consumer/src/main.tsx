@@ -1,10 +1,9 @@
 import { StrictMode, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Alert, Avatar, Badge, BottomNavigation, Breadcrumbs, Button, Card, Checkbox, Chip, Container, Dialog, DropdownMenu, EmptyState, Field, Grid, IconButton, Input, Link, List, ListItem, Loading, Pagination, Popover, Progress, Select, Skeleton, Stack, Switch, Tabs, Textarea, ThemeProvider, Toast, Tooltip, baseTheme, type Theme } from 'moe-ui';
-import { gothicLolita, sliceOfLife } from 'moe-ui/themes';
-import packagedArt from 'moe-ui/assets/cafe.webp';
-import 'moe-ui/styles.css';
-import 'moe-ui/themes.css';
+import { Alert, Avatar, Badge, BottomNavigation, Breadcrumbs, Button, Card, Checkbox, Chip, Container, Dialog, DropdownMenu, EmptyState, Field, Grid, IconButton, Input, Link, List, ListItem, Loading, Pagination, Popover, Progress, Select, Skeleton, Stack, Switch, Tabs, Textarea, ThemeProvider, Toast, Tooltip, baseTheme, type Theme } from '@faryne/moe-ui';
+import { gothicLolita, sliceOfLife } from '@faryne/moe-ui/themes';
+import '@faryne/moe-ui/styles.css';
+import '@faryne/moe-ui/themes.css';
 import { twilight, WorkLabel } from './theme.js';
 import './app.css';
 
@@ -32,14 +31,14 @@ function App() {
             <Tabs.List aria-label="驗證項目"><Tabs.Trigger value="overview" label="作品"/><Tabs.Trigger value="form" label="表單"/></Tabs.List>
             <Tabs.Content value="overview">
               <Grid columns={{ base: 1, md: 2 }} gap="lg">
-                <Card illustSlot={{ src: packagedArt, alt: '內建咖啡店員素材' }}>
+                <Card>
                   <Card.Header><WorkLabel>{title}</WorkLabel></Card.Header>
-                  <Card.Body><Badge tone="success">已收藏</Badge><p className="muted">由安裝套件匯入的角色素材。</p></Card.Body>
+                  <Card.Body><Badge tone="success">已收藏</Badge><p className="muted">由安裝套件提供的元件與樣式。</p></Card.Body>
                   <Card.Actions>
                     <Dialog.Root open={dialogOpen} onOpenChange={open => { setDialogOpen(open); if (open) setDraft(title); }}>
                       <Dialog.Trigger asChild><Button variant="primary">編輯作品</Button></Dialog.Trigger>
                       <Dialog.Content>
-                        <Dialog.Title>編輯作品</Dialog.Title><Dialog.Description>切換主題可變更預設角色立繪。</Dialog.Description>
+                        <Dialog.Title>編輯作品</Dialog.Title><Dialog.Description>切換主題可變更元件樣式，也可自行設定插圖。</Dialog.Description>
                         <Field label="作品名稱" required><Input value={draft} onChange={event => setDraft(event.target.value)} /></Field>
                         <Dialog.Actions>
                           <Dialog.Close asChild><Button>取消</Button></Dialog.Close>
@@ -51,12 +50,12 @@ function App() {
                   </Card.Actions>
                 </Card>
                 <Card><Card.Header><strong>作品清單</strong></Card.Header><Card.Body>
-                  <List divider><ListItem leading={<Avatar alt="咖啡館" src={packagedArt} size={32} illustSlot={null} />} trailing={<Chip size="sm" tone="success">已收藏</Chip>}><Link href="#works">{title}</Link></ListItem><ListItem>星光書信</ListItem></List>
-                  <Pagination count={3} size="sm" illustSlot={{ src: packagedArt }} />
+                  <List divider><ListItem leading={<Avatar alt="咖啡館" fallback="珈" size={32} illustSlot={null} />} trailing={<Chip size="sm" tone="success">已收藏</Chip>}><Link href="#works">{title}</Link></ListItem><ListItem>星光書信</ListItem></List>
+                  <Pagination count={3} size="sm" />
                   <Breadcrumbs><Link href="#works">作品</Link><span aria-current="page">{title}</span></Breadcrumbs>
                   <BottomNavigation defaultValue="works"><BottomNavigation.Item value="works" icon="▦">作品</BottomNavigation.Item><BottomNavigation.Item value="favorites" icon="♡">收藏</BottomNavigation.Item></BottomNavigation>
                   <Stack direction="row" wrap>
-                    <DropdownMenu.Root><DropdownMenu.Trigger asChild><Button>操作</Button></DropdownMenu.Trigger><DropdownMenu.Content illustSlot={{ src: packagedArt }}><DropdownMenu.Item>查看作品</DropdownMenu.Item></DropdownMenu.Content></DropdownMenu.Root>
+                    <DropdownMenu.Root><DropdownMenu.Trigger asChild><Button>操作</Button></DropdownMenu.Trigger><DropdownMenu.Content><DropdownMenu.Item>查看作品</DropdownMenu.Item></DropdownMenu.Content></DropdownMenu.Root>
                     <Popover.Root><Popover.Trigger asChild><Button>面板</Button></Popover.Trigger><Popover.Content aria-label="作品面板">{title}<Popover.Close asChild><Button>關閉</Button></Popover.Close></Popover.Content></Popover.Root>
                     <Tooltip content="作品提示"><Button>提示</Button></Tooltip>
                   </Stack>

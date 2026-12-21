@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Button, Card, Dialog, Select, ThemeProvider, useMoePart, type Theme } from 'moe-ui';
-import { gothicLolita, sliceOfLife } from 'moe-ui/themes';
+import { Button, Card, Dialog, Select, ThemeProvider, useMoePart, type Theme } from '@faryne/moe-ui';
+import { gothicLolita, sliceOfLife } from '@faryne/moe-ui/themes';
 
 export function ThemeTokens() {
   const theme: Theme = { id: 'my-theme', label: 'Mint tea', tokens: {

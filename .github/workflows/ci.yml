@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_call:
 
 permissions:
   contents: read
@@ -20,14 +21,24 @@ jobs:
           cache-dependency-path: |
             package-lock.json
             examples/consumer/package-lock.json
+            examples/consumer/next/package-lock.json
       - run: npm ci
       - run: npx tsc --noEmit
       - run: npm run build
       - run: npm run build:lib
       - run: npm pack --dry-run --ignore-scripts
+      - run: npm run verify:public-assets
       - run: npm run pack:lib
       - run: npm ci
         working-directory: examples/consumer
       - run: npm run build
         working-directory: examples/consumer
-      - run: git diff --exit-code
+      - run: npx tsc --noEmit --module NodeNext --moduleResolution NodeNext
+        working-directory: examples/consumer
+      - run: npm ci
+        working-directory: examples/consumer/next
+      - run: npm run build
+        working-directory: examples/consumer/next
+        env:
+          NEXT_TELEMETRY_DISABLED: 1
+      - run: test -z "$(git status --porcelain)"

@@ -6,8 +6,8 @@
 
 ```tsx
 import { useState } from 'react';
-import { Button, ThemeProvider, baseTheme } from 'moe-ui';
-import { gothicLolita, sliceOfLife } from 'moe-ui/themes';
+import { Button, ThemeProvider, baseTheme } from '@faryne/moe-ui';
+import { gothicLolita, sliceOfLife } from '@faryne/moe-ui/themes';
 
 const themes = [baseTheme, sliceOfLife, gothicLolita];
 
@@ -55,7 +55,7 @@ export function ThemePreview() {
 完整的預設值在 [`src/moe/base.css`](../src/moe/base.css)。主題可以用 CSS 或 TypeScript `tokens` 覆寫，provider 的 `style` 可進一步覆寫實例層的 CSS variables。長度 token 建議包含單位。
 
 ```tsx
-import type { Theme } from 'moe-ui';
+import type { Theme } from '@faryne/moe-ui';
 
 export const magical = {
   id: 'magical', label: 'Magical',
@@ -111,9 +111,9 @@ export const magical = {
 
 ```tsx
 import type { ReactNode } from 'react';
-import { useMoePart, useMoeTheme } from 'moe-ui';
+import { useMoePart, useMoeTheme } from '@faryne/moe-ui';
 
-declare module 'moe-ui' {
+declare module '@faryne/moe-ui' {
   interface ComponentThemeMap {
     'galgame.workCard': { corner?: ReactNode };
   }

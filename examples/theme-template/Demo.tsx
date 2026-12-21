@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import { Badge, Button, Card, Checkbox, Dialog, EmptyState, Field, Grid, Input, List, ListItem, Select, Stack, Switch, Tabs, ThemeProvider, Toast } from 'moe-ui';
-import { gothicLolita, sliceOfLife } from 'moe-ui/themes';
-import { guestArt, starlightTheme } from './theme.js';
+import { Badge, Button, Card, Checkbox, Dialog, EmptyState, Field, Grid, Input, List, ListItem, Select, Stack, Switch, Tabs, ThemeProvider, Toast, type IllustSlot, type Theme } from '@faryne/moe-ui';
+import { gothicLolita, sliceOfLife } from '@faryne/moe-ui/themes';
+import { starlightTheme } from './theme.js';
 import { WorkLabel } from './WorkLabel.js';
 
-export function TemplatePreview() {
+export function TemplatePreview({ theme = starlightTheme }: { theme?: Theme } = {}) {
   const [saved, setSaved] = useState(false);
-  return <ThemeProvider theme={starlightTheme} style={{ padding: 20, borderRadius: 12 }}>
+  return <ThemeProvider theme={theme} style={{ padding: 20, borderRadius: 12 }}>
     <Stack gap="md">
       <WorkLabel>星見手帳</WorkLabel>
       <Tabs.Root defaultValue="works">
@@ -28,7 +28,7 @@ export function TemplatePreview() {
         <Tabs.Content value="later"><EmptyState title="尚未加入待玩作品" description="從作品清單開始收藏。" /></Tabs.Content>
       </Tabs.Root>
       <Dialog.Root><Dialog.Trigger asChild><Button>開啟範本 Dialog</Button></Dialog.Trigger>
-        <Dialog.Content><Dialog.Title>觀星館的新作品</Dialog.Title><Dialog.Description>立繪與位置由範本 Theme 提供。</Dialog.Description>
+        <Dialog.Content><Dialog.Title>觀星館的新作品</Dialog.Title><Dialog.Description>插圖與位置可由範本 Theme 提供。</Dialog.Description>
           <Field label="作品名稱"><Input defaultValue="星光書信" /></Field>
           <Dialog.Actions><Dialog.Close asChild><Button variant="primary">確定</Button></Dialog.Close></Dialog.Actions>
         </Dialog.Content>
@@ -37,11 +37,11 @@ export function TemplatePreview() {
   </ThemeProvider>;
 }
 
-export function TemplateOverrides() {
+export function TemplateOverrides({ theme = starlightTheme, guestArt = null }: { theme?: Theme; guestArt?: IllustSlot | null } = {}) {
   const [mode, setMode] = useState<'theme' | 'instance' | 'none'>('theme');
   const illustSlot = mode === 'theme' ? undefined : mode === 'instance' ? guestArt : null;
   const decoration = mode === 'theme' ? undefined : mode === 'instance' ? <span className="starlight-button-star">☾</span> : null;
-  return <ThemeProvider theme={starlightTheme} style={{ padding: 20, borderRadius: 12 }}>
+  return <ThemeProvider theme={theme} style={{ padding: 20, borderRadius: 12 }}>
     <Stack gap="md">
       <Stack direction="row" gap="xs" wrap role="group" aria-label="插槽設定">
         <Button size="sm" onClick={() => setMode('theme')} aria-pressed={mode === 'theme'}>Theme 預設</Button>
@@ -58,12 +58,12 @@ export function TemplateOverrides() {
   </ThemeProvider>;
 }
 
-export function TemplateScope() {
+export function TemplateScope({ theme = starlightTheme, innerThemes = [sliceOfLife, gothicLolita] }: { theme?: Theme; innerThemes?: [Theme, Theme] } = {}) {
   const [dark, setDark] = useState(false);
   const [toast, setToast] = useState(false);
   const [title, setTitle] = useState('午後咖啡館');
-  const innerTheme = dark ? gothicLolita : sliceOfLife;
-  return <ThemeProvider theme={starlightTheme} style={{ padding: 20, borderRadius: 12 }}>
+  const innerTheme = innerThemes[dark ? 1 : 0];
+  return <ThemeProvider theme={theme} style={{ padding: 20, borderRadius: 12 }}>
     <Stack gap="md">
       <WorkLabel>外層 · Starlight</WorkLabel>
       <Button variant="primary" onClick={() => setDark(!dark)}>切換內層 Theme</Button>

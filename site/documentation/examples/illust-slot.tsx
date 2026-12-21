@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Alert, Avatar, Badge, BottomNavigation, Breadcrumbs, Button, Card, Checkbox, Chip, Container, Dialog, DropdownMenu, EmptyState, Field, Grid, IconButton, Input, Link, List, ListItem, Loading, Pagination, Popover, Progress, Select, Skeleton, Stack, Switch, Tabs, Textarea, ThemeProvider, Toast, Tooltip, useMoeTheme, type IllustSlotInput, type IllustSlotPresentation } from "moe-ui";
+import { Alert, Avatar, Badge, BottomNavigation, Breadcrumbs, Button, Card, Checkbox, Chip, Container, Dialog, DropdownMenu, EmptyState, Field, Grid, IconButton, Input, Link, List, ListItem, Loading, Pagination, Popover, Progress, Select, Skeleton, Stack, Switch, Tabs, Textarea, ThemeProvider, Toast, Tooltip, useMoeTheme, type IllustSlotInput, type IllustSlotPresentation } from "@faryne/moe-ui";
 
 export function DropdownMenuIllustSlot() {
   const [mode, setMode] = useState<"first" | "second" | "none">("first");

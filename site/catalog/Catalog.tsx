@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState, type MouseEvent } from 'react';
-import { Alert, Badge, Button, Card, Container, EmptyState, Field, Grid, Input, List, ListItem, Loading, Select, Stack, Switch, Tabs, Toast, type Theme } from 'moe-ui';
+import { Alert, Badge, Button, Card, Container, EmptyState, Field, Grid, Input, List, ListItem, Loading, Select, Stack, Switch, Tabs, Toast, type Theme } from '@faryne/moe-ui';
 import { genres, initialWorks, newWork, statuses, type Work } from './model';
 import { useCatalogCollection, type LoadScenario, type RequestResult } from './useCatalogCollection';
 import { DeleteWorkDialog, WorkEditor } from './WorkEditor';

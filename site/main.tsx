@@ -1,7 +1,7 @@
 import './catalog/catalog.css';
 import { lazy, StrictMode, Suspense, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Loading, Select, ThemeProvider } from 'moe-ui';
+import { Loading, Select, ThemeProvider } from '@faryne/moe-ui';
 import { siteThemes } from './themes';
 import { readSiteTheme, rememberSiteTheme, withSiteTheme } from './preferences';
 

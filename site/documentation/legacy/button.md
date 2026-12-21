@@ -5,7 +5,7 @@
 ## 用法
 
 ```tsx
-import { Button, ThemeProvider } from 'moe-ui';
+import { Button, ThemeProvider } from '@faryne/moe-ui';
 
 <ThemeProvider>
   <Button variant="primary" leading="＋" onClick={() => console.log('add')}>新增作品</Button>

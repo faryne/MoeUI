@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
-import { Button, Card, Dialog, ThemeProvider, useMoePart, useMoeTheme, type Theme } from 'moe-ui';
+import { Button, Card, Dialog, ThemeProvider, useMoePart, useMoeTheme, type Theme } from '@faryne/moe-ui';
 
 // 自訂元件的 theme 欄位由消費端宣告，不需要修改 core。
-declare module 'moe-ui' {
+declare module '@faryne/moe-ui' {
   interface ComponentThemeMap {
     'galgame.workCard': { corner?: ReactNode };
   }

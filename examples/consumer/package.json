@@ -9,7 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "moe-ui": "file:../../artifacts/moe-ui-0.1.0-alpha.0.tgz",
+    "@faryne/moe-ui": "file:../../artifacts/faryne-moe-ui-0.1.0-alpha.0.tgz",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },

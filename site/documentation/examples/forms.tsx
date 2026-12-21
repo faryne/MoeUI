@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Field, Input, Textarea, Select, Checkbox, Switch } from 'moe-ui';
+import { Field, Input, Textarea, Select, Checkbox, Switch } from '@faryne/moe-ui';
 
 export function FieldBasic() {
   return <Field label="作品名稱" required description="請輸入遊戲的原文名稱。">

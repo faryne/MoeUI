@@ -1,16 +1,16 @@
 {
-  "name": "moe-ui",
-  "private": true,
+  "name": "@faryne/moe-ui",
   "version": "0.1.0-alpha.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "npm run docs:build && vite",
     "build": "tsc --noEmit && vite build && npm run docs:build -- --site",
     "preview": "vite preview",
     "docs:build": "node scripts/build-docs.mjs",
     "build:lib": "vite build --config vite.lib.config.ts && tsc -p tsconfig.lib.json && node scripts/finalize-library.mjs",
     "pack:lib": "node -e \"require('node:fs').mkdirSync('artifacts', { recursive: true })\" && npm pack --pack-destination artifacts",
-    "prepack": "npm run build:lib"
+    "prepack": "npm run build:lib",
+    "verify:public-assets": "node scripts/verify-public-assets.mjs"
   },
   "dependencies": {
     "@radix-ui/react-checkbox": "^1.4.6",
@@ -26,6 +26,7 @@
   "devDependencies": {
     "@rjsf/utils": "^6.0.0",
     "@rjsf/validator-ajv8": "^6.0.0",
+    "@types/node": "22.20.8",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^5.2.0",
@@ -57,7 +58,6 @@
       "types": "./dist-lib/themes.css.d.ts",
       "default": "./dist-lib/themes.css"
     },
-    "./assets/*": "./dist-lib/themes/artwork/*",
     "./package.json": "./package.json"
   },
   "files": [
@@ -79,5 +79,26 @@
     "@types/react-dom": {
       "optional": true
     }
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/faryne/MoeUI.git"
+  },
+  "homepage": "https://faryne.github.io/MoeUI/docs/",
+  "bugs": {
+    "url": "https://github.com/faryne/MoeUI/issues"
+  },
+  "author": "Faryne",
+  "keywords": [
+    "react",
+    "radix",
+    "ui",
+    "theme",
+    "typescript",
+    "illustration"
+  ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
   }
 }
