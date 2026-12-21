@@ -122,7 +122,8 @@
   .moe-theme [data-size='sm'] > [data-moe-part='loading-spinner'] { width: var(--moe-loading-spinner-size-sm); height: var(--moe-loading-spinner-size-sm); border-width: 2px; }
   .moe-theme [data-size='lg'] > [data-moe-part='loading-spinner'] { width: var(--moe-loading-spinner-size-lg); height: var(--moe-loading-spinner-size-lg); }
   .moe-theme [data-moe-part='loading-indicator'] { color: var(--moe-accent); font-size: 1.6rem; }
-  .moe-theme [data-moe-part='loading-illust-slot'][data-illust-slot-mode='legacy'] img { max-width: 100%; height: 5rem; object-fit: contain; display: block; }
+  /* 以 min/max-height 固定高度：消費端常見的 img { height: auto } reset 不在 layer 內，會蓋過 height。 */
+  .moe-theme [data-moe-part='loading-illust-slot'][data-illust-slot-mode='legacy'] img { width: auto; height: auto; min-height: 5rem; max-height: 5rem; max-width: 100%; object-fit: contain; display: block; }
   .moe-theme [data-moe-part='loading-label'] { min-width: 0; overflow-wrap: anywhere; }
 
   .moe-theme [data-moe-part='empty-state'] {

@@ -116,7 +116,8 @@
 .moe-theme [data-moe-part='button'][data-variant='destructive']:hover:not(:disabled):not([data-disabled]) { background: color-mix(in srgb, var(--moe-danger), var(--moe-ink) 16%); }
 .moe-theme [data-moe-part='button']:is(:disabled, [data-disabled]) { opacity: .55; cursor: default; }
 .moe-theme [data-moe-decoration], .moe-theme [data-moe-decoration] * { pointer-events: none; }
-.moe-theme [data-moe-decoration] { position: absolute; inset: 0; }
+/* 裝飾預設可超出元件（例如主題範本的星星）；設 --moe-decoration-overflow: clip 可限制在元件範圍內，避免遮住相鄰元素。 */
+.moe-theme [data-moe-decoration] { position: absolute; inset: 0; overflow: var(--moe-decoration-overflow, visible); border-radius: inherit; }
 .moe-theme :where([data-moe-part='button-content'], [data-moe-part='button-leading'], [data-moe-part='button-trailing'], [data-moe-part='icon-button-icon']) {
   display: inline-flex; align-items: center; justify-content: center; gap: .3rem;
 }
@@ -254,6 +255,27 @@
 .moe-theme [data-moe-part='dialog-layout'][data-has-legacy-illust-slot='true'][data-illust-slot-side='left'] { grid-template-columns: var(--moe-illust-slot-width) minmax(0, 1fr); }
 .moe-theme [data-has-legacy-illust-slot='true'][data-illust-slot-side='left'] > [data-moe-part='dialog-content'] { grid-column: 2; grid-row: 1; }
 .moe-theme [data-illust-slot-side='left'] > [data-moe-part='dialog-illust-slot'][data-illust-slot-mode='legacy'] { grid-column: 1; grid-row: 1; }
+/* 立繪（legacy）載入失敗時收回保留欄位，內容使用整個寬度。只看目前斷點啟用中的 legacy 圖層（每個區間都有上下界）；其他模式的圖層失敗只隱藏自己。 */
+@media (width < 36rem) {
+  .moe-theme [data-moe-part='dialog-layout'][data-has-legacy-illust-slot='true']:has(> [data-illust-slot-mode='legacy'][data-illust-slot-failed][data-illust-slot-from='base']) { grid-template-columns: minmax(0, 1fr); }
+  .moe-theme [data-has-legacy-illust-slot='true']:has(> [data-illust-slot-mode='legacy'][data-illust-slot-failed][data-illust-slot-from='base']) > [data-moe-part='dialog-content'] { grid-column: 1; }
+}
+@media (36rem <= width < 54rem) {
+  .moe-theme [data-moe-part='dialog-layout'][data-has-legacy-illust-slot='true']:has(> [data-illust-slot-mode='legacy'][data-illust-slot-failed]:is([data-illust-slot-from='base'], [data-illust-slot-from='sm']):not([data-illust-slot-until='sm'])) { grid-template-columns: minmax(0, 1fr); }
+  .moe-theme [data-has-legacy-illust-slot='true']:has(> [data-illust-slot-mode='legacy'][data-illust-slot-failed]:is([data-illust-slot-from='base'], [data-illust-slot-from='sm']):not([data-illust-slot-until='sm'])) > [data-moe-part='dialog-content'] { grid-column: 1; }
+}
+@media (54rem <= width < 72rem) {
+  .moe-theme [data-moe-part='dialog-layout'][data-has-legacy-illust-slot='true']:has(> [data-illust-slot-mode='legacy'][data-illust-slot-failed]:not([data-illust-slot-from='lg'], [data-illust-slot-from='xl'], [data-illust-slot-until='sm'], [data-illust-slot-until='md'])) { grid-template-columns: minmax(0, 1fr); }
+  .moe-theme [data-has-legacy-illust-slot='true']:has(> [data-illust-slot-mode='legacy'][data-illust-slot-failed]:not([data-illust-slot-from='lg'], [data-illust-slot-from='xl'], [data-illust-slot-until='sm'], [data-illust-slot-until='md'])) > [data-moe-part='dialog-content'] { grid-column: 1; }
+}
+@media (72rem <= width < 90rem) {
+  .moe-theme [data-moe-part='dialog-layout'][data-has-legacy-illust-slot='true']:has(> [data-illust-slot-mode='legacy'][data-illust-slot-failed]:not([data-illust-slot-from='xl'], [data-illust-slot-until='sm'], [data-illust-slot-until='md'], [data-illust-slot-until='lg'])) { grid-template-columns: minmax(0, 1fr); }
+  .moe-theme [data-has-legacy-illust-slot='true']:has(> [data-illust-slot-mode='legacy'][data-illust-slot-failed]:not([data-illust-slot-from='xl'], [data-illust-slot-until='sm'], [data-illust-slot-until='md'], [data-illust-slot-until='lg'])) > [data-moe-part='dialog-content'] { grid-column: 1; }
+}
+@media (width >= 90rem) {
+  .moe-theme [data-moe-part='dialog-layout'][data-has-legacy-illust-slot='true']:has(> [data-illust-slot-mode='legacy'][data-illust-slot-failed]:not([data-illust-slot-until])) { grid-template-columns: minmax(0, 1fr); }
+  .moe-theme [data-has-legacy-illust-slot='true']:has(> [data-illust-slot-mode='legacy'][data-illust-slot-failed]:not([data-illust-slot-until])) > [data-moe-part='dialog-content'] { grid-column: 1; }
+}
 .moe-theme [data-moe-part='dialog-content'] { min-width: 0; }
 .moe-theme [data-moe-part='dialog-illust-slot'][data-illust-slot-mode='legacy'] { pointer-events: none; }
 .moe-theme [data-moe-part='dialog-illust-slot'][data-illust-slot-mode='legacy'] img { display: block; width: 100%; height: auto; object-fit: contain; }
