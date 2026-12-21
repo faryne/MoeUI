@@ -1,3 +1,5 @@
+/* 宣告 layer 順序：插圖的原始比例預設值最弱，元件自己的形狀規則（例如 1:1 徽飾）優先。 */
+@layer moe-illust-slot-defaults, moe-base, moe-illust-slot;
 @import './base.css';
 @import './forms.css';
 @import './feedback.css';

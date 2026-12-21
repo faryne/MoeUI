@@ -34,6 +34,10 @@ export interface IllustSlot {
   src: string;
   alt?: string;
   label?: string;
+  /** 圖檔原始寬度（px）。與 height 一起提供時，載入前即可保留版面空間，避免內容跳動。 */
+  width?: number;
+  /** 圖檔原始高度（px）。 */
+  height?: number;
   presentation?: IllustSlotPresentation | null;
   /** 由較小斷點沿用；null 在該斷點起隱藏圖層。 */
   responsive?: Partial<Record<LayoutBreakpoint, IllustSlotPresentation | null>>;
@@ -67,6 +71,8 @@ export interface IllustSlotHostOptions {
   slotTargets?: readonly string[];
   slotLayout?: 'inline' | 'stacked';
   anchorTargets?: readonly string[];
+  /** 宿主不包裝 children（ThemeProvider）：flow／stage／slot 圖層以 float 或前後區塊排版，不切換宿主 display。 */
+  unwrapped?: boolean;
 }
 
 type LegacyPresentation = { mode: 'legacy'; side?: CharacterArtSide };
@@ -76,6 +82,8 @@ export interface ResolvedIllustSlot {
   src: string;
   alt?: string;
   label?: string;
+  width?: number;
+  height?: number;
   presentation: ResolvedPresentation;
   from: LayoutBreakpoint;
   until?: LayoutBreakpoint;
@@ -109,6 +117,7 @@ function mergeAsset(previous: ResolvedAsset | undefined, next: IllustSlotOverrid
   }
   return {
     src, alt: next.alt ?? (sourceChanged ? undefined : previous?.alt), label: next.label ?? (sourceChanged ? undefined : previous?.label),
+    width: next.width ?? (sourceChanged ? undefined : previous?.width), height: next.height ?? (sourceChanged ? undefined : previous?.height),
     side: next.side ?? previous?.side,
     presentation: mergePresentation(previous?.presentation, next.presentation),
     responsive,
@@ -172,12 +181,62 @@ function edge(anchor: IllustSlotAnchor | undefined): 'left' | 'right' | 'top' | 
   return 'right';
 }
 
+/** flow／stage／slot 圖層位於內容的哪一側，未指定 anchor 時依 layout 推導。 */
+export function illustSlotEdge(p: IllustSlotPresentation, options: IllustSlotHostOptions = {}): 'left' | 'right' | 'top' | 'bottom' {
+  if (p.mode === 'slot') return options.slotLayout === 'stacked' ? 'top' : p.target === 'trailing' ? 'right' : 'left';
+  return edge(p.anchor ?? (p.mode === 'flow' && (p.layout === 'stack' || p.layout === 'banner') ? 'top-center' : p.mode === 'flow' && p.layout === 'inline' ? 'left-center' : 'right-center'));
+}
+
 function flowDirection(p: Exclude<ResolvedPresentation, LegacyPresentation>, options: IllustSlotHostOptions) {
   const configured = p.mode === 'slot' ? (options.slotLayout === 'stacked' ? 'top' : p.target === 'trailing' ? 'right' : 'left') : edge(p.anchor ?? (p.mode === 'flow' && (p.layout === 'stack' || p.layout === 'banner') ? 'top-center' : p.mode === 'flow' && p.layout === 'inline' ? 'left-center' : 'right-center'));
   return { left: 'row-reverse', right: 'row', top: 'column-reverse', bottom: 'column' }[configured];
 }
 
-export function resolveIllustSlot(instance: IllustSlotProps, defaults?: IllustSlotProps, options: IllustSlotHostOptions = {}) {
+// 沒有任何素材時不需逐斷點計算，所有元件共用同一份結果。
+function emptyResolution(options: IllustSlotHostOptions) {
+  const layers: ResolvedIllustSlot[] = [];
+  return {
+    layers, legacyLayers: layers, explicitLayers: layers,
+    legacy: undefined as ResolvedIllustSlot | undefined, hasLegacy: false, hasAny: false, hasReserve: false,
+    defaultSize: length(options.defaultSize, options.inline ? '1.75rem' : '6rem'),
+    host: (localStyle?: CSSProperties) => ({
+      'data-has-illust-slot': false,
+      'data-has-legacy-illust-slot': undefined as true | undefined,
+      'data-moe-illust-slot-host': undefined as '' | undefined,
+      'data-illust-slot-explicit': undefined as true | undefined,
+      style: { ...localStyle } as CSSProperties,
+    }),
+  };
+}
+
+const emptyCache = new Map<string, ReturnType<typeof emptyResolution>>();
+// 只使用 theme 預設值時，相同設定與選項共用解析結果，避免每次 render 重算。
+// 另以內容簽章確認：直接修改既有設定物件時也會重新解析。
+const themeCache = new WeakMap<object, Map<string, { signature: string; resolution: IllustSlotResolution }>>();
+
+export function resolveIllustSlot(instance: IllustSlotProps, defaults?: IllustSlotProps, options: IllustSlotHostOptions = {}): IllustSlotResolution {
+  const configured = input(instance);
+  const themeInput = input(defaults);
+  if (configured === null || (configured === undefined && themeInput == null)) {
+    const key = JSON.stringify([options.defaultSize, options.inline]);
+    let empty = emptyCache.get(key);
+    if (!empty) emptyCache.set(key, empty = emptyResolution(options));
+    return empty;
+  }
+  if (configured === undefined && themeInput) {
+    const key = JSON.stringify(options);
+    let byOptions = themeCache.get(themeInput);
+    if (!byOptions) themeCache.set(themeInput, byOptions = new Map());
+    const signature = JSON.stringify(themeInput);
+    let cached = byOptions.get(key);
+    if (!cached || cached.signature !== signature) byOptions.set(key, cached = { signature, resolution: computeIllustSlot(instance, defaults, options) });
+    return cached.resolution;
+  }
+  return computeIllustSlot(instance, defaults, options);
+}
+
+function computeIllustSlot(instance: IllustSlotProps, defaults: IllustSlotProps | undefined, options: IllustSlotHostOptions) {
+  let hasReserve = false;
   const assets = assetsFor(instance, defaults);
   const at = breakpoints.map((_, bpIndex) => {
     let layoutTaken = false;
@@ -188,7 +247,7 @@ export function resolveIllustSlot(instance: IllustSlotProps, defaults?: IllustSl
         if (layoutTaken) p = p.mode === 'legacy' ? { mode: 'overlay', anchor: 'top-right' } : mergePresentation(p, { mode: 'overlay', anchor: 'top-right' })!;
         else layoutTaken = true;
       }
-      return { src: asset.src, alt: asset.alt, label: asset.label, presentation: p, index };
+      return { src: asset.src, alt: asset.alt, label: asset.label, width: asset.width, height: asset.height, presentation: p, index };
     });
   });
   const layers: ResolvedIllustSlot[] = [];
@@ -213,10 +272,10 @@ export function resolveIllustSlot(instance: IllustSlotProps, defaults?: IllustSl
     const reserve = values.find(v => v.presentation.mode === 'overlay' && v.presentation.reserveSpace)?.presentation;
     const hasSlot = values.some(v => v.presentation.mode === 'slot' && (v.presentation.target === undefined || v.presentation.target === 'icon' || v.presentation.target === 'indicator') || (options.legacyReplaces && v.presentation.mode === 'legacy'));
     for (const target of ['leading', 'trailing']) style[`--moe-illust-slot-slot-${target}-${bp}`] = values.some(v => v.presentation.mode === 'slot' && v.presentation.target === target) ? 'none' : 'initial';
-    const grouping = Boolean(flow || reserve);
-    const stage = flow?.mode === 'stage';
-    style[`--moe-illust-slot-display-${bp}`] = flow ? options.inline ? 'inline-flex' : 'flex' : options.hostDisplay ?? 'initial';
-    style[`--moe-illust-slot-direction-${bp}`] = flow && flow.mode !== 'legacy' ? flowDirection(flow, options) : 'initial';
+    const grouping = !options.unwrapped && Boolean(flow || reserve);
+    const stage = flow?.mode === 'stage' && !options.unwrapped;
+    style[`--moe-illust-slot-display-${bp}`] = flow && !options.unwrapped ? options.inline ? 'inline-flex' : 'flex' : options.hostDisplay ?? 'initial';
+    style[`--moe-illust-slot-direction-${bp}`] = flow && flow.mode !== 'legacy' && !options.unwrapped ? flowDirection(flow, options) : 'initial';
     style[`--moe-illust-slot-body-${bp}`] = grouping ? options.nativeBody ? 'initial' : options.bodyDisplay ?? (options.inline ? 'inline-flex' : 'block') : options.nativeBody ? 'initial' : 'contents';
     style[`--moe-illust-slot-flex-${bp}`] = grouping ? options.inline ? '0 1 auto' : '1 1 0%' : 'initial';
     style[`--moe-illust-slot-slot-${bp}`] = hasSlot ? 'none' : 'initial';
@@ -228,16 +287,19 @@ export function resolveIllustSlot(instance: IllustSlotProps, defaults?: IllustSl
     style[`--moe-illust-slot-stage-outline-${bp}`] = stage ? 'transparent' : 'initial';
     style[`--moe-illust-slot-stage-outer-shadow-${bp}`] = stage ? 'none' : 'initial';
     for (const side of ['top', 'bottom', 'left', 'right'] as const) {
-      const r = reserve?.mode === 'overlay' && edge(reserve.anchor) === side
-        ? `min(calc(${length(reserve.width ?? reserve.size, length(options.defaultSize, '6rem'))} * .75 + .5rem), 38%)` : 'initial';
+      const active = reserve?.mode === 'overlay' && edge(reserve.anchor) === side;
+      const size = active ? length(reserve.width ?? reserve.size, length(options.defaultSize, '6rem')) : '';
+      const r = active ? `min(calc(${size} * .75 + .5rem), 38%)` : 'initial';
       style[`--moe-illust-slot-reserve-${side}-${bp}`] = r;
+      if (active) hasReserve = true;
     }
   });
   const legacyLayers = layers.filter(layer => layer.presentation.mode === 'legacy');
   return {
     layers, legacyLayers, explicitLayers: layers.filter(layer => layer.presentation.mode !== 'legacy'),
-    legacy: legacyLayers[0], hasLegacy: legacyLayers.length > 0, hasAny: layers.length > 0,
+    legacy: legacyLayers[0] as ResolvedIllustSlot | undefined, hasLegacy: legacyLayers.length > 0, hasAny: layers.length > 0,
     defaultSize: length(options.defaultSize, options.inline ? '1.75rem' : '6rem'),
+    hasReserve,
     host: (localStyle?: CSSProperties) => ({
       'data-has-illust-slot': layers.length > 0,
       'data-has-legacy-illust-slot': legacyLayers.length > 0 || undefined,
@@ -248,4 +310,4 @@ export function resolveIllustSlot(instance: IllustSlotProps, defaults?: IllustSl
   };
 }
 
-export type IllustSlotResolution = ReturnType<typeof resolveIllustSlot>;
+export type IllustSlotResolution = ReturnType<typeof computeIllustSlot>;

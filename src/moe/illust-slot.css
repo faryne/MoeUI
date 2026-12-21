@@ -1,3 +1,7 @@
+@layer moe-illust-slot-defaults {
+  [data-moe-illust-slot-layer] img { aspect-ratio: var(--moe-illust-slot-ratio, auto); }
+}
+
 /* 獨立 layer 可用 revert-layer 還原元件原有的 display、padding 與輪廓。 */
 @layer moe-illust-slot {
   [data-moe-illust-slot-content] { display: contents; border-radius: inherit; }
@@ -76,6 +80,29 @@
   [data-moe-part='input'][data-illust-slot-explicit] > [data-moe-illust-slot-content] { align-items: center; width: auto; }
   [data-moe-part='tabs'][data-layout='vertical'][data-illust-slot-explicit] > [data-moe-illust-slot-content] { grid-template-columns: minmax(0, .35fr) minmax(0, 1fr); }
   [data-moe-part='dialog-content'] { min-width: 0; }
+  /* ThemeProvider 不包裝 children：flow／stage／slot 以 float 置於側邊，上下方則作為前後區塊。 */
+  [data-moe-theme][data-illust-slot-explicit]:has(> [data-illust-slot-edge]) { display: flow-root; }
+  [data-moe-part='theme-provider-illust-slot'][data-illust-slot-edge='left'] { float: left; margin-inline-end: var(--moe-space-md, 1rem); }
+  [data-moe-part='theme-provider-illust-slot'][data-illust-slot-edge='right'] { float: right; margin-inline-start: var(--moe-space-md, 1rem); }
+  [data-moe-part='theme-provider-illust-slot'][data-illust-slot-edge='top'] { margin-block-end: var(--moe-space-md, 1rem); }
+  [data-moe-part='theme-provider-illust-slot'][data-illust-slot-edge='bottom'] { margin-block-start: var(--moe-space-md, 1rem); }
+  /* overlay 的 reserveSpace：Provider 不包裝 children，由 ThemeProvider 量測後把保留區加在 Provider 的 padding 上，
+     呼叫端原本的 padding 與 border 都保留；圖層仍以同一個 padding box 定位。probe 為絕對定位，不參與 Flex／Grid 排版。 */
+  [data-moe-illust-slot-probe] {
+    position: absolute; top: 0; left: 0; width: var(--moe-illust-slot-base-width, 0px); height: 0;
+    overflow: hidden; visibility: hidden; pointer-events: none;
+  }
+  [data-moe-illust-slot-probe] > [data-side] { display: block; height: 0; max-width: none; }
+  [data-moe-illust-slot-probe] > [data-side='top'] { width: var(--mi-top, 0px); }
+  [data-moe-illust-slot-probe] > [data-side='right'] { width: var(--mi-right, 0px); }
+  [data-moe-illust-slot-probe] > [data-side='bottom'] { width: var(--mi-bottom, 0px); }
+  [data-moe-illust-slot-probe] > [data-side='left'] { width: var(--mi-left, 0px); }
+  [data-moe-theme][data-moe-reserve-applied] {
+    padding-top: calc(var(--moe-illust-slot-caller-padding-top, 0px) + var(--moe-illust-slot-reserve-top, 0px)) !important;
+    padding-right: calc(var(--moe-illust-slot-caller-padding-right, 0px) + var(--moe-illust-slot-reserve-right, 0px)) !important;
+    padding-bottom: calc(var(--moe-illust-slot-caller-padding-bottom, 0px) + var(--moe-illust-slot-reserve-bottom, 0px)) !important;
+    padding-left: calc(var(--moe-illust-slot-caller-padding-left, 0px) + var(--moe-illust-slot-reserve-left, 0px)) !important;
+  }
   :is([data-illust-slot-mode='overlay'],[data-illust-slot-mode='background']) > img {
     position: absolute; width: min(var(--moe-illust-slot-width),var(--moe-illust-slot-max-width)); height: var(--moe-illust-slot-height);
     max-height: var(--moe-illust-slot-max-height); left: var(--moe-illust-slot-x); top: var(--moe-illust-slot-y); opacity: var(--moe-illust-slot-opacity);
