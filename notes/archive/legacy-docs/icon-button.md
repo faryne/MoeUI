@@ -1,5 +1,7 @@
 # IconButton
 
+> 歷史 API 文件：M2 期間的介面紀錄。現行元件介面見 [元件規格](../../specs/components.md) 與 [正式文件](https://faryne.github.io/MoeUI/docs/)。
+
 以 Button 建立的方形圖示按鈕，支援相同的互動、主題與狀態。適用於收藏、關閉、設定等有明確名稱的操作。
 
 ## 用法
@@ -43,4 +45,4 @@ Root 延用 `data-moe-part='button'`，另有 `data-moe-icon-button` 屬性，�
 }
 ```
 
-可操作的收藏範例見 [M2aExamples](./examples/M2aExamples.tsx)。
+可操作的收藏範例見 [M2aExamples](../../../site/examples/components/M2aExamples.tsx)。

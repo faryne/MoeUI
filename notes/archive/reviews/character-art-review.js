@@ -56,8 +56,8 @@ function initialTheme() {
 }
 
 themeSelect.value = initialTheme();
-artSelect.value = themeSelect.value === 'gothic-lolita' ? '../../docs/assets/librarian.webp'
-  : themeSelect.value.startsWith('observatory') ? '../../docs/assets/curator.webp' : '../../docs/assets/cafe-character.webp';
+artSelect.value = themeSelect.value === 'gothic-lolita' ? '../../../docs/assets/librarian.webp'
+  : themeSelect.value.startsWith('observatory') ? '../../../docs/assets/curator.webp' : '../../../docs/assets/cafe-character.webp';
 
 function setThemePreference() {
   try {
@@ -278,7 +278,7 @@ function renderPreview(container, config, key) {
       surface.append(layer(config,layerMode), body);
     } else {
       if (config.id === 'multi') {
-        const alternate = artSelect.value === '../../docs/assets/librarian.webp' ? '../../docs/assets/cafe-character.webp' : '../../docs/assets/librarian.webp';
+        const alternate = artSelect.value === '../../../docs/assets/librarian.webp' ? '../../../docs/assets/cafe-character.webp' : '../../../docs/assets/librarian.webp';
         surface.append(layer({ ...config, anchor: 'center', size: 220, opacity: 14, x: 0, y: 0, overflow: 'clip', scrim: 0, rotation: 0, visible: 100 }, 'watermark','behind', alternate));
       }
       surface.dataset.safe = String(config.safe); surface.dataset.safeEdge = safeEdge(config.anchor);
@@ -336,8 +336,8 @@ function proposal(config) {
   }
   if (config.mode==='slot') presentation.target=config.id==='portrait-button'?'icon':'indicator';
   if (config.mode==='anchor') presentation.target='progress-value';
-  const art={src:artSelect.value==='custom'?'../../docs/assets/your-character.png':artSource(),presentation};
-  return config.id==='multi' ? [{src:artSelect.value==='../../docs/assets/librarian.webp'?'../../docs/assets/cafe-character.webp':'../../docs/assets/librarian.webp',presentation:{mode:'background',opacity:.14}},art] : art;
+  const art={src:artSelect.value==='custom'?'../../../docs/assets/your-character.png':artSource(),presentation};
+  return config.id==='multi' ? [{src:artSelect.value==='../../../docs/assets/librarian.webp'?'../../../docs/assets/cafe-character.webp':'../../../docs/assets/librarian.webp',presentation:{mode:'background',opacity:.14}},art] : art;
 }
 
 function renderInspector() {

@@ -1,5 +1,7 @@
 # Moe UI M1 spike
 
+> 歷史紀錄：保留當時提案及驗收資訊。現行規格與進度見 [開發文件索引](../README.md)。
+
 此頁保留 M1 期間的比較紀錄與試用方式。M2a 採用 Radix Primitives，現行的元件入口及試用方式見 [元件文件](https://faryne.github.io/MoeUI/docs/index.html)。
 
 ## 本機試用
@@ -17,7 +19,7 @@ npm run dev -- --host 127.0.0.1 --port 5173
 
 ## 外部 theme
 
-[`examples/observatory`](../site/examples/observatory/) 自帶 theme 定義、CSS 和角色 WebP。複製這個資料夾，換掉 `id`、`label` 和素材，在應用端載入新的定義並交給 `ThemeProvider`。示範頁在 [`src/main.tsx`](../site/main.tsx) 註冊可選主題，選單會從註冊項目列出可替換的角色。
+[`examples/observatory`](../../site/examples/observatory/) 自帶 theme 定義、CSS 和角色 WebP。複製這個資料夾，換掉 `id`、`label` 和素材，在應用端載入新的定義並交給 `ThemeProvider`。示範頁在 [`src/main.tsx`](../../site/main.tsx) 註冊可選主題，選單會從註冊項目列出可替換的角色。
 
 - `[data-moe-theme='<id>']` 是主題 CSS 的作用範圍。`--moe-*` tokens 控制排版、色彩、輪廓、陰影、動效及角色欄寬。
 - `data-moe-part` 標示可自訂的部位，例如 `button`、`card`、`tab`、`dialog`、`dialog-title`、`dialog-artwork`。按鈕可用 `data-variant`，Tab 選中樣式可用 `aria-selected`，Dialog 版面可用 `data-has-artwork`。
@@ -46,7 +48,7 @@ npm run dev -- --host 127.0.0.1 --port 5173
 
 ## 圖像來源
 
-三張封面與三張角色立繪使用內建 ImageGen，以 [M0 Dialog 草圖](./design/m0/galgame-theme-dialog-artwork.png) 為參考，輸出後分割並壓成 WebP。封面在 [`src/catalog/covers`](../site/catalog/covers/)，內建角色在 [`src/themes/artwork`](../site/artwork/)，Observatory 角色隨第三方範例放置。
+三張封面與三張角色立繪使用內建 ImageGen，以 [M0 Dialog 草圖](./design/m0/galgame-theme-dialog-artwork.png) 為參考，輸出後分割並壓成 WebP。封面在 [`src/catalog/covers`](../../site/catalog/covers/)，內建角色在 [`src/themes/artwork`](../../site/artwork/)，Observatory 角色隨第三方範例放置。
 
 <details>
 <summary>ImageGen prompts</summary>

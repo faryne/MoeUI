@@ -49,6 +49,7 @@ npm run preview
 - `site/` — 示範站、文件原始碼與展示範例。
 - [examples/consumer](./examples/consumer/) — 獨立 React 消費端。
 - [examples/theme-template](./examples/theme-template/) — 第三方 Theme 範本。
+- [開發規格與工作紀錄](./notes/README.md) — 架構、元件、IllustSlot、發佈流程及里程碑。
 
 ## 授權
 
