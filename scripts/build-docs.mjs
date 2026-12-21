@@ -15,10 +15,10 @@ const cacheDir = path.join(root, 'node_modules/.vite-docs');
 const staticAssets = {
   'cafe-character.webp': 'src/themes/artwork/cafe.webp',
   'librarian.webp': 'src/themes/artwork/librarian.webp',
-  'curator.webp': 'examples/observatory/curator.webp',
-  'cafe-cover.webp': 'src/catalog/covers/cafe.webp',
-  'bookshop-cover.webp': 'src/catalog/covers/bookshop.webp',
-  'station-cover.webp': 'src/catalog/covers/station.webp',
+  'curator.webp': 'site/examples/observatory/curator.webp',
+  'cafe-cover.webp': 'site/catalog/covers/cafe.webp',
+  'bookshop-cover.webp': 'site/catalog/covers/bookshop.webp',
+  'station-cover.webp': 'site/catalog/covers/station.webp',
 };
 const templateSource = path.join(root, 'examples/theme-template');
 const templateAssets = {
@@ -35,23 +35,21 @@ try {
   await mkdir(assets, { recursive: true });
   await build({ root, configFile, cacheDir, base: './', plugins: [staticCharacterArt], define: { 'process.env.NODE_ENV': JSON.stringify('production') }, build: {
     outDir: assets, emptyOutDir: true, manifest: false,
-    lib: { entry: path.join(root, 'documentation/client.tsx'), name: 'MoeDocs', formats: ['iife'], fileName: () => 'demos.js', cssFileName: 'demos' },
+    lib: { entry: path.join(root, 'site/documentation/client.tsx'), name: 'MoeDocs', formats: ['iife'], fileName: () => 'demos.js', cssFileName: 'demos' },
   } });
   const server = await createServer({ root, configFile, cacheDir, plugins: [staticCharacterArt], optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, hmr: false, ws: false, watch: null }, appType: 'custom' });
   try {
-    const { renderPages } = await server.ssrLoadModule('/documentation/render.tsx');
+    const { renderPages } = await server.ssrLoadModule('/site/documentation/render.tsx');
     const pages = renderPages();
     await Promise.all(Object.entries(pages).map(([name, html]) => writeFile(path.join(staging, name), html)));
   } finally { await server.close(); }
   await Promise.all(Object.entries(staticAssets).map(([name, source]) => copyFile(path.join(root, source), path.join(assets, name))));
-  // 角色呈現 review 為獨立 HTML 試驗，與正式元件文件一起產生及部署。
-  await Promise.all([
-    copyFile(path.join(root, 'documentation/reviews/character-art.html'), path.join(staging, 'character-art-review.html')),
-    ...['character-art-review.css', 'character-art-review.js'].map(name => copyFile(path.join(root, 'documentation/reviews', name), path.join(assets, name))),
-  ]);
   await cp(templateSource, path.join(assets, 'theme-template'), { recursive: true });
   await promisify(execFile)('tar', ['-czf', path.join(assets, 'moe-ui-theme-template.tar.gz'), '-C', path.dirname(templateSource), path.basename(templateSource)], { env: { ...process.env, COPYFILE_DISABLE: '1' } });
-  await cp(staging, path.join(root, 'docs'), { recursive: true, force: true });
-  if (process.argv.includes('--site')) await cp(staging, path.join(root, 'dist/docs'), { recursive: true, force: true });
+  for (const output of ['docs', ...(process.argv.includes('--site') ? ['dist/docs'] : [])]) {
+    const destination = path.join(root, output);
+    await rm(destination, { recursive: true, force: true });
+    await cp(staging, destination, { recursive: true });
+  }
   console.log('Static documentation generated in docs/');
 } finally { await rm(staging, { recursive: true, force: true }); }
