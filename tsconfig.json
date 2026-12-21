@@ -27,8 +27,8 @@
   },
   "include": [
     "src",
-    "examples",
-    "documentation",
+    "site",
+    "examples/theme-template",
     "vite.config.ts"
   ]
 }
