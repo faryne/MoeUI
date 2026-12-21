@@ -54,6 +54,6 @@
 
 ## 已知後續改善
 
-[Issue #1](https://github.com/faryne/MoeUI/issues/1) 已完成兩輪主要效能與失敗處理修正，仍留待評估 responsive 多區間的重複 DOM，以及所有 reserveSpace 情況下的失敗空間收回。Pagination 多角色左右呈現及更進階跨框、懸掛構圖依後續使用需求研議。
+[Issue #1](https://github.com/faryne/MoeUI/issues/1) 已由 PR #2、#3 修正並關閉，尚留待評估（未另開 issue） responsive 多區間的重複 DOM，以及所有 reserveSpace 情況下的失敗空間收回。Pagination 多角色左右呈現及更進階跨框、懸掛構圖依後續使用需求研議。
 
 歷史推演與 19 種呈現方式試驗見 [M5e 設計紀錄](../archive/MOE_UI_CHARACTER_ART_PLAN.md)。

@@ -19,7 +19,7 @@
 
 ## 審查修正
 
-[Issue #1](https://github.com/faryne/MoeUI/issues/1) 的 [PR #2](https://github.com/faryne/MoeUI/pull/2) 及 [PR #3](https://github.com/faryne/MoeUI/pull/3) 已合併 main。
+[Issue #1](https://github.com/faryne/MoeUI/issues/1) 的 [PR #2](https://github.com/faryne/MoeUI/pull/2) 及 [PR #3](https://github.com/faryne/MoeUI/pull/3) 已合併 main，Issue #1 已關閉。
 
 - Provider 保留直接 children 與原本排版、輸入及焦點狀態，改善解析與重複 style 開銷。
 - 素材比例、lazy loading、CSS reset、失敗圖層、responsive fallback 與 decoration clip 修正已通過驗收。
@@ -46,7 +46,7 @@
 
 ## 尚待排程
 
-- [Issue #1](https://github.com/faryne/MoeUI/issues/1) 留下的插圖效能與失敗空間改善。
+- [Issue #1](https://github.com/faryne/MoeUI/issues/1) 關閉後記錄的插圖效能與失敗空間改善，暫未另開 issue。
 - v0.1 後的候選元件，例如 RadioGroup、Accordion、AlertDialog、Table，依真實導入需求評估。
 - Pagination 左右多角色呈現、更進階跨框／懸掛配置及可能的 theme authoring 工具。
 - npmjs 發佈安排。
