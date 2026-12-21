@@ -58,7 +58,9 @@ function Layer({ part, art, defaultSize }: { part: string; art: ResolvedIllustSl
   // 比例以 CSS 變數傳入，由最弱的 layer 套用；元件 CSS 指定的固定比例（如 1:1）仍會優先。
   const flowEdge = p.mode === 'flow' || p.mode === 'stage' || p.mode === 'slot' ? illustSlotEdge(p) : undefined;
   // 載入失敗的圖層整個隱藏，宿主依 CSS :has() 收回保留的欄位，不顯示破圖示。
+  // 失敗狀態只屬於當次的 src：素材切換時立即清除（隱藏中的 lazy 圖片不會重新請求，無法等 onLoad），成功載入也會清除。
   const [failedSrc, setFailedSrc] = useState<string>();
+  if (failedSrc !== undefined && failedSrc !== art.src) setFailedSrc(undefined);
   const failed = failedSrc === art.src;
   const watchImage = (img: HTMLImageElement | null) => {
     // SSR 時圖片可能在 hydration 前就已失敗，錯過 onError。
@@ -74,7 +76,7 @@ function Layer({ part, art, defaultSize }: { part: string; art: ResolvedIllustSl
     data-illust-slot-pattern={background && !picture ? true : undefined}
     aria-hidden={background || !art.alt ? true : undefined} style={layerStyle(art, defaultSize)}>
     {picture && <img src={art.src} alt={background ? '' : art.alt ?? ''} loading="lazy" decoding="async"
-      style={ratio ? { '--moe-illust-slot-ratio': ratio } as CSSProperties : undefined} ref={watchImage} onError={() => setFailedSrc(art.src)} />}
+      style={ratio ? { '--moe-illust-slot-ratio': ratio } as CSSProperties : undefined} ref={watchImage} onError={() => setFailedSrc(art.src)} onLoad={() => setFailedSrc(undefined)} />}
     {background && p.scrim != null && <span data-moe-illust-slot-scrim="" />}
   </span>;
 }

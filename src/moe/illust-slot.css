@@ -129,6 +129,9 @@
   }
   [data-moe-illust-slot-host][data-illust-slot-explicit] > [data-illust-slot-native-body] { display: var(--mi-body, revert-layer); padding-top: var(--mi-top, revert-layer); padding-bottom: var(--mi-bottom, revert-layer); padding-left: var(--mi-left, revert-layer); padding-right: var(--mi-right, revert-layer); align-items: revert-layer; justify-content: revert-layer; gap: revert-layer; border-radius: revert-layer; }
   [data-moe-illust-slot-host] > [data-moe-illust-slot-fallback], [data-moe-illust-slot-host] > [data-moe-illust-slot-content] > [data-moe-illust-slot-fallback] { display: var(--moe-illust-slot-fallback-display, var(--mi-slot, revert-layer)); }
+  /* 取代指示器的圖片（legacy 或 slot）載入失敗時，恢復元件原本的指示器，例如 Loading 的 spinner。 */
+  [data-moe-illust-slot-host]:has(> [data-illust-slot-failed]:is([data-illust-slot-mode='legacy'], [data-illust-slot-mode='slot']:not([data-illust-slot-target='leading'], [data-illust-slot-target='trailing']))) > [data-moe-illust-slot-fallback]:not([data-moe-illust-slot-fallback='leading'], [data-moe-illust-slot-fallback='trailing']),
+  [data-moe-illust-slot-host]:has(> [data-illust-slot-failed]:is([data-illust-slot-mode='legacy'], [data-illust-slot-mode='slot']:not([data-illust-slot-target='leading'], [data-illust-slot-target='trailing']))) > [data-moe-illust-slot-content] > [data-moe-illust-slot-fallback]:not([data-moe-illust-slot-fallback='leading'], [data-moe-illust-slot-fallback='trailing']) { display: revert-layer; }
   [data-moe-illust-slot-fallback='leading'] { --moe-illust-slot-fallback-display: var(--mi-slot-leading, revert-layer); }
   [data-moe-illust-slot-fallback='trailing'] { --moe-illust-slot-fallback-display: var(--mi-slot-trailing, revert-layer); }
   [data-moe-illust-slot-layer]:where(:not([data-illust-slot-mode='legacy'])) {

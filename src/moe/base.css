@@ -255,9 +255,25 @@
 .moe-theme [data-moe-part='dialog-layout'][data-has-legacy-illust-slot='true'][data-illust-slot-side='left'] { grid-template-columns: var(--moe-illust-slot-width) minmax(0, 1fr); }
 .moe-theme [data-has-legacy-illust-slot='true'][data-illust-slot-side='left'] > [data-moe-part='dialog-content'] { grid-column: 2; grid-row: 1; }
 .moe-theme [data-illust-slot-side='left'] > [data-moe-part='dialog-illust-slot'][data-illust-slot-mode='legacy'] { grid-column: 1; grid-row: 1; }
-/* 立繪載入失敗時收回保留欄位，內容使用整個寬度。 */
-.moe-theme [data-moe-part='dialog-layout'][data-has-legacy-illust-slot='true']:has(> [data-illust-slot-failed]) { grid-template-columns: minmax(0, 1fr); }
-.moe-theme [data-has-legacy-illust-slot='true']:has(> [data-illust-slot-failed]) > [data-moe-part='dialog-content'] { grid-column: 1; }
+/* 立繪（legacy）載入失敗時收回保留欄位，內容使用整個寬度。只看目前斷點啟用中的 legacy 圖層；其他模式的圖層失敗只隱藏自己。 */
+.moe-theme [data-moe-part='dialog-layout'][data-has-legacy-illust-slot='true']:has(> [data-illust-slot-mode='legacy'][data-illust-slot-failed][data-illust-slot-from='base']) { grid-template-columns: minmax(0, 1fr); }
+.moe-theme [data-has-legacy-illust-slot='true']:has(> [data-illust-slot-mode='legacy'][data-illust-slot-failed][data-illust-slot-from='base']) > [data-moe-part='dialog-content'] { grid-column: 1; }
+@media (min-width: 36rem) {
+  .moe-theme [data-moe-part='dialog-layout'][data-has-legacy-illust-slot='true']:has(> [data-illust-slot-mode='legacy'][data-illust-slot-failed]:is([data-illust-slot-from='base'], [data-illust-slot-from='sm']):not([data-illust-slot-until='sm'])) { grid-template-columns: minmax(0, 1fr); }
+  .moe-theme [data-has-legacy-illust-slot='true']:has(> [data-illust-slot-mode='legacy'][data-illust-slot-failed]:is([data-illust-slot-from='base'], [data-illust-slot-from='sm']):not([data-illust-slot-until='sm'])) > [data-moe-part='dialog-content'] { grid-column: 1; }
+}
+@media (min-width: 54rem) {
+  .moe-theme [data-moe-part='dialog-layout'][data-has-legacy-illust-slot='true']:has(> [data-illust-slot-mode='legacy'][data-illust-slot-failed]:not([data-illust-slot-from='lg'], [data-illust-slot-from='xl'], [data-illust-slot-until='sm'], [data-illust-slot-until='md'])) { grid-template-columns: minmax(0, 1fr); }
+  .moe-theme [data-has-legacy-illust-slot='true']:has(> [data-illust-slot-mode='legacy'][data-illust-slot-failed]:not([data-illust-slot-from='lg'], [data-illust-slot-from='xl'], [data-illust-slot-until='sm'], [data-illust-slot-until='md'])) > [data-moe-part='dialog-content'] { grid-column: 1; }
+}
+@media (min-width: 72rem) {
+  .moe-theme [data-moe-part='dialog-layout'][data-has-legacy-illust-slot='true']:has(> [data-illust-slot-mode='legacy'][data-illust-slot-failed]:not([data-illust-slot-from='xl'], [data-illust-slot-until='sm'], [data-illust-slot-until='md'], [data-illust-slot-until='lg'])) { grid-template-columns: minmax(0, 1fr); }
+  .moe-theme [data-has-legacy-illust-slot='true']:has(> [data-illust-slot-mode='legacy'][data-illust-slot-failed]:not([data-illust-slot-from='xl'], [data-illust-slot-until='sm'], [data-illust-slot-until='md'], [data-illust-slot-until='lg'])) > [data-moe-part='dialog-content'] { grid-column: 1; }
+}
+@media (min-width: 90rem) {
+  .moe-theme [data-moe-part='dialog-layout'][data-has-legacy-illust-slot='true']:has(> [data-illust-slot-mode='legacy'][data-illust-slot-failed]:not([data-illust-slot-until])) { grid-template-columns: minmax(0, 1fr); }
+  .moe-theme [data-has-legacy-illust-slot='true']:has(> [data-illust-slot-mode='legacy'][data-illust-slot-failed]:not([data-illust-slot-until])) > [data-moe-part='dialog-content'] { grid-column: 1; }
+}
 .moe-theme [data-moe-part='dialog-content'] { min-width: 0; }
 .moe-theme [data-moe-part='dialog-illust-slot'][data-illust-slot-mode='legacy'] { pointer-events: none; }
 .moe-theme [data-moe-part='dialog-illust-slot'][data-illust-slot-mode='legacy'] img { display: block; width: 100%; height: auto; object-fit: contain; }
