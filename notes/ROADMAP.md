@@ -31,17 +31,18 @@
 
 | PR | 內容 | 狀態 |
 | --- | --- | --- |
-| [#5](https://github.com/faryne/MoeUI/pull/5) | repo 目錄、靜態文件產出、MIT、CI／Pages | 本機驗收完成，可先合併，CI 待恢復 |
-| [#6](https://github.com/faryne/MoeUI/pull/6) | scoped package、素材隔離、ESM、Next.js、CD、開發規格整理 | 本機驗收完成，疊在 #5，CI 待恢復 |
+| [#5](https://github.com/faryne/MoeUI/pull/5) | repo 目錄、靜態文件產出、MIT、CI／Pages | 已合併 main（8528063），CI 待恢復 |
+| [#6](https://github.com/faryne/MoeUI/pull/6) | scoped package、素材隔離、ESM、Next.js、CD、開發規格整理 | 已合併 main（93b106a），CI 待恢復 |
 
 本機已通過 64 組文件互動、六套 Theme × 桌面／手機 12 組作品清單操作、87 個套件檔案與下載範本的素材清單、React／Next.js consumer build，以及單獨匯入 Button 的 tree-shaking 驗證。GitHub Actions 因帳號付款或 spending limit 問題，兩個 PR 的 runner 均未啟動。
 
 後續順序：
 
-1. 依 Faryne 12/21 決策，2027-01-01 免費額度重置前可依本機驗收先行合併。先合併 #5，再將 #6 以 main 為 base 驗收及合併。
-2. GitHub Actions 恢復後重跑 CI，處理審查問題。
-3. 確認 GitHub Pages 的 Actions source 與實際部署結果。
-4. 依專案擁有者決定的發佈版本建立相符 v* tag，驗證 GitHub Packages 正式安裝。
+依 2026-12-21 確認的決策，2027-01-01 免費額度重置前以本機驗收先行合併。#5 與 #6 已依序合併，Issue #4 已關閉。
+
+1. GitHub Actions 恢復後重跑 CI，處理審查問題。
+2. 確認 GitHub Pages 的 Actions source 與實際部署結果。
+3. 依專案擁有者決定的發佈版本建立相符 v* tag，驗證 GitHub Packages 正式安裝。
 
 ## 尚待排程
 
