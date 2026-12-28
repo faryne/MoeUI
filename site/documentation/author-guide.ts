@@ -32,7 +32,7 @@ export default function App() {
     <Button variant="primary">收藏作品</Button>
   </ThemeProvider>;
 }`, 'TSX')}
-<p>如需執行完整範例，可直接使用下列 App。範例包含兩個內建 Theme，因此也匯入 <code>moe-ui/themes.css</code>。</p>${codeBox(`import '@faryne/moe-ui/styles.css';
+<p>如需執行完整範例，可直接使用下列 App。範例包含兩個內建 Theme，因此也匯入 <code>@faryne/moe-ui/themes.css</code>。</p>${codeBox(`import '@faryne/moe-ui/styles.css';
 import '@faryne/moe-ui/themes.css';
 import { ThemeTemplateDemo } from './theme-template/Demo.js';
 
@@ -127,7 +127,7 @@ const myTheme: Theme = {
   },
 };`, 'TSX')}
 <h3>自訂元件共用機制</h3><p>使用 <code>resolveIllustSlot</code> 接收實例屬性與 Theme 預設值，再將 <code>art.host(style)</code> 展開至元件根節點，透過 <code>IllustSlotFrame</code> 繪製內容與插圖。可利用 ComponentThemeMap module augmentation 加入自訂元件的預設值。</p>
-<pre><code>import { resolveIllustSlot, IllustSlotFrame, useMoePart, type IllustSlotProps } from '@faryne/moe-ui';
+${codeBox(`import { resolveIllustSlot, IllustSlotFrame, useMoePart, type IllustSlotProps } from '@faryne/moe-ui';
 
 function WorkHeader({ illustSlot }: IllustSlotProps) {
   const art = resolveIllustSlot({ illustSlot }, undefined, {
@@ -135,12 +135,12 @@ function WorkHeader({ illustSlot }: IllustSlotProps) {
     defaultSize: '6rem'
   });
   const part = useMoePart('work-header');
-  return &lt;section {...part} {...art.host()}&gt;
-    &lt;IllustSlotFrame art={art} part="work-header-illust-slot"&gt;
-      &lt;h2&gt;推薦作品&lt;/h2&gt;
-    &lt;/IllustSlotFrame&gt;
-  &lt;/section&gt;;
-}</code></pre>
+  return <section {...part} {...art.host()}>
+    <IllustSlotFrame art={art} part="work-header-illust-slot">
+      <h2>推薦作品</h2>
+    </IllustSlotFrame>
+  </section>;
+}`, 'TSX')}
 <p>原本的 characterArt、CharacterArt、DialogCharacterArt 仍接受相容輸入。CSS 公開 part 及尺寸 token 已使用 <code>illust-slot</code> 命名，外部 Theme 需將舊 <code>*-character-art</code> selectors 與 tokens 更新。直接子節點 selectors 若涉及通用內容容器，加入 <code>[data-moe-illust-slot-content]</code> 路徑；該容器在無須占位時使用 display: contents。</p>
 <h3>實例覆寫與清空</h3><p>一般插槽在 prop 為 <code>undefined</code> 時使用目前 Theme 的預設值；提供新值即可覆寫，<code>null</code> 可清空支援此值的 illustSlot 或 decoration。IconButton 若未設定自己的 decoration，還會使用 Button 的預設 decoration。指定 slot 模式可替換對應圖示或指示器，其他模式保留原本的回饋內容。Decoration 為純裝飾區域，使用 aria-hidden、inert，互動操作應透過元件的內容或 actions 等正常插槽提供。 若主題使用 decoration 繪製按鈕底色或外框，請為實例清空或替換該插槽時提供可辨識的 CSS 底色與邊框。 Decoration 預設可超出元件範圍（例如外框的星星）；若裝飾會遮住相鄰元素，可在主題 CSS 設定 <code>--moe-decoration-overflow: clip</code>，裁切在元件範圍內，並沿用元件的圓角，例如 <code>.my-theme [data-moe-part='button'] { --moe-decoration-overflow: clip; }</code>。</p>
 <p>Tabs 的 ${type('TabOption')} 會提供給 <code>renderLabel</code>；若 Trigger 已指定 children，會直接使用 children。請確保標籤的文字及可存取名稱清楚。</p>
