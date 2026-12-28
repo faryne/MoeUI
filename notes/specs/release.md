@@ -26,7 +26,7 @@ npm run verify:public-assets
 - React、ReactDOM 由消費端提供，Radix 為 runtime dependencies。RJSF 依賴供示範使用。
 - `files` 白名單為 dist-lib；`sideEffects` 保留 CSS。
 - 公開入口為 `@faryne/moe-ui`、`@faryne/moe-ui/themes`、`@faryne/moe-ui/styles.css`、`@faryne/moe-ui/themes.css` 與 package.json。
-- 透過 `npm run pack:lib` 產生 `artifacts/faryne-moe-ui-0.1.0-alpha.0.tgz`，獨立 consumer 透過 file dependency 安裝實際 tarball。重新打包時同步兩份 consumer lockfile。
+- 透過 `npm run pack:lib` 產生 `artifacts/faryne-moe-ui-0.1.0-alpha.0.tgz`，獨立 consumer 透過 file dependency 安裝實際 tarball。兩份 consumer lockfile 不記錄這個本機 tarball 的 `integrity`：雜湊會隨 README、原始碼及作業系統的 gzip 實作改變，寫死後 `npm ci` 會在 CI 失敗。`npm install` 會重新寫入該欄位，提交前請移除。
 
 以 [Vite consumer](../../examples/consumer/) 驗證匯入、Theme、CSS、Bundler／NodeNext 型別及 production build；以 [Next.js consumer](../../examples/consumer/next/) 驗證 Server Component 頁面與 Client Component 互動。額外支援版本依實際驗證結果處理。
 
